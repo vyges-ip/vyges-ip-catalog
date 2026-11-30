@@ -339,7 +339,7 @@
   "defines": [],
   "upstream": {
     "repo": "https://github.com/lowRISC/ibex",
-    "commit": "041098fe2380124dea536a0985cb85469fb206c4"
+    "commit": "fc139e9338e791950174ad8dc66cb25901611c15"
   },
   "vyges_overlays": [
     {
