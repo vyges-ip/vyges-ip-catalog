@@ -1,12 +1,12 @@
 {
   "schema": "vyges-ip-catalog/index-v1",
-  "generated_at": "2026-12-05T00:35:15+00:00",
-  "generated_sha": "11daa722dcc932d94e4bea92182922c84607ef4b",
+  "generated_at": "2026-12-05T15:08:41+00:00",
+  "generated_sha": "dc5e35bcd9ab53e91c57e793f9a53369430f0a1e",
   "repo": "vyges-ip/vyges-ip-catalog",
   "org": "vyges-ip",
-  "repo_count": 164,
+  "repo_count": 170,
   "with_metadata": 159,
-  "without_metadata": 2,
+  "without_metadata": 8,
   "ips": [
     {
       "repo": "vyges-ip/32bit-risc-core",
@@ -46,7 +46,7 @@
       "repo": "vyges-ip/adams-bridge",
       "name": "adams-bridge",
       "version": "0.1.0",
-      "content_hash": "edff085c87e63a482c6e844a71796743c6ea8b56e7488de4b234461a9e2ca8a0",
+      "content_hash": "6051ac7249b03a2508860a862596114bd7d23e40a0fb7e708ad7e84a7f27d7c5",
       "default_branch": "main",
       "metadata_path": "metadata/adams-bridge.json",
       "manifest_url": "https://raw.githubusercontent.com/vyges-ip/adams-bridge/main/vyges-metadata.json",
@@ -69,7 +69,7 @@
         ],
         "maturity": "rtl_verified",
         "license": "Apache-2.0",
-        "summary": "Adams-Bridge is a silicon IP block designed for interfacing with AHB-Lite bus systems, providing robust data transfer capabilities and support for cryptographic"
+        "summary": "Adams Bridge: post-quantum cryptography hardware accelerator for ML-DSA-87 (FIPS 204) signatures and ML-KEM-1024 (FIPS 203) key encapsulation, with masked (side"
       }
     },
     {

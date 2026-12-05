@@ -3,7 +3,7 @@
   "x-version": "1.0.0",
   "name": "adams-bridge",
   "version": "0.1.0",
-  "description": "Adams-Bridge is a silicon IP block designed for interfacing with AHB-Lite bus systems, providing robust data transfer capabilities and support for cryptographic operations with masked arithmetic and Boolean functions.",
+  "description": "Adams Bridge: post-quantum cryptography hardware accelerator for ML-DSA-87 (FIPS 204) signatures and ML-KEM-1024 (FIPS 203) key encapsulation, with masked (side-channel protected) arithmetic. AHB-Lite interface. Apache-2.0, from the CHIPS Alliance Caliptra project.",
   "license": "Apache-2.0",
   "maturity": "rtl_verified",
   "target": [
@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-03-30T01:23:41Z",
-  "updated": "2026-04-02T04:30:00Z",
+  "updated": "2026-12-05T05:59:28Z",
   "source": {
     "type": "git",
     "url": "https://github.com/chipsalliance/adams-bridge",
@@ -208,11 +208,15 @@
     }
   ],
   "keywords": [
-    "AHB-Lite",
-    "interface",
+    "post-quantum",
+    "pqc",
+    "ml-dsa",
+    "ml-kem",
+    "fips-203",
+    "fips-204",
     "cryptography",
     "masked operations",
-    "peripheral"
+    "AHB-Lite"
   ],
   "trust": {
     "verification_level": "simulation_passing",
