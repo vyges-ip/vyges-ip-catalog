@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-19T06:12:10Z",
-  "updated": "2026-04-19T06:12:10Z",
+  "updated": "2026-12-06T22:09:23Z",
   "source": {
     "type": "git",
     "url": "https://github.com/lowRISC/opentitan",
@@ -54,5 +54,14 @@
     "schema": {
       "version": "1.0.0"
     }
-  }
+  },
+  "filesets": {
+    "lowrisc:ip:flash_ctrl_pkg": {
+      "type": "rtl",
+      "files": [
+        "rtl/flash_ctrl_pkg.sv"
+      ]
+    }
+  },
+  "dependencies": []
 }

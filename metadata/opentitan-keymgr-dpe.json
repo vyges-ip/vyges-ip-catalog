@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-19T06:12:16Z",
-  "updated": "2026-04-19T06:12:16Z",
+  "updated": "2026-12-06T22:09:23Z",
   "source": {
     "type": "git",
     "url": "https://github.com/lowRISC/opentitan",
@@ -50,100 +50,350 @@
       "description": "Active-low reset input"
     },
     {
-      "type": "signal",
-      "direction": "input",
-      "protocol": "generic",
-      "port": "adv_req_i",
-      "width": 1,
-      "description": "Advance request input"
-    },
-    {
-      "type": "signal",
-      "direction": "input",
-      "protocol": "generic",
-      "port": "gen_req_i",
-      "width": 1,
-      "description": "Key generation request input"
-    },
-    {
-      "type": "signal",
-      "direction": "input",
-      "protocol": "generic",
-      "port": "erase_req_i",
-      "width": 1,
-      "description": "Key erase request input"
-    },
-    {
-      "type": "signal",
-      "direction": "input",
-      "protocol": "generic",
-      "port": "dis_req_i",
-      "width": 1,
-      "description": "Disable request input"
-    },
-    {
-      "type": "signal",
-      "direction": "input",
-      "protocol": "generic",
-      "port": "load_req_i",
-      "width": 1,
-      "description": "Load root key request input"
-    },
-    {
-      "type": "signal",
+      "type": "interrupt",
       "direction": "output",
-      "protocol": "generic",
-      "port": "op_ack_o",
+      "protocol": "level",
+      "port": "intr_op_done_o",
       "width": 1,
-      "description": "Operation acknowledgment output"
+      "description": "Operation complete (event interrupt)"
     },
     {
-      "type": "signal",
-      "direction": "output",
-      "protocol": "generic",
-      "port": "op_busy_o",
-      "width": 1,
-      "description": "Operation busy status output"
-    },
-    {
-      "type": "signal",
-      "direction": "output",
-      "protocol": "generic",
-      "port": "op_update_o",
-      "width": 1,
-      "description": "Operation update signal output"
-    },
-    {
-      "type": "signal",
+      "name": "clk_edn_i",
+      "type": "clock",
       "direction": "input",
-      "protocol": "generic",
-      "port": "kmac_done_i",
-      "width": 1,
-      "description": "KMAC operation done input"
+      "description": "Clock",
+      "signals": [
+        {
+          "name": "clk_edn_i",
+          "direction": "input",
+          "width": 1
+        }
+      ]
     },
     {
-      "type": "signal",
-      "direction": "output",
-      "protocol": "generic",
-      "port": "adv_en_o",
-      "width": 1,
-      "description": "Advance enable output"
+      "name": "rst_edn_ni",
+      "type": "reset",
+      "direction": "input",
+      "description": "Active-low reset",
+      "signals": [
+        {
+          "name": "rst_edn_ni",
+          "direction": "input",
+          "width": 1
+        }
+      ]
     },
     {
-      "type": "signal",
-      "direction": "output",
-      "protocol": "generic",
-      "port": "gen_en_o",
-      "width": 1,
-      "description": "Key generation enable output"
+      "name": "rst_shadowed_ni",
+      "type": "reset",
+      "direction": "input",
+      "description": "Active-low reset of the shadowed registers",
+      "signals": [
+        {
+          "name": "rst_shadowed_ni",
+          "direction": "input",
+          "width": 1
+        }
+      ]
     },
     {
+      "name": "alerts",
+      "type": "alert",
+      "protocol": "prim_alert",
+      "description": "Alert senders: recov_operation_err, fatal_fault_err",
+      "signals": [
+        {
+          "name": "alert_rx_i",
+          "direction": "input",
+          "width": 8
+        },
+        {
+          "name": "alert_tx_o",
+          "direction": "output",
+          "width": 4
+        }
+      ]
+    },
+    {
+      "name": "edn",
       "type": "signal",
-      "direction": "output",
-      "protocol": "generic",
-      "port": "op_fsm_err_o",
-      "width": 1,
-      "description": "Operation FSM error output"
+      "protocol": "edn_pkg::edn",
+      "description": "Connection to the entropy distribution network, used to reseed the internal LFSR that provides the randomness for masking and decoy data.",
+      "signals": [
+        {
+          "name": "edn_i",
+          "direction": "input",
+          "width": 34
+        },
+        {
+          "name": "edn_o",
+          "direction": "output",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "aes_key",
+      "type": "signal",
+      "protocol": "keymgr_dpe_pkg::hw_key_req",
+      "description": "Sideload key interface for the AES IP block to sideload a 256-bit key in two shares.",
+      "signals": [
+        {
+          "name": "aes_key_o",
+          "direction": "output",
+          "width": 513
+        }
+      ]
+    },
+    {
+      "name": "kmac_key",
+      "type": "signal",
+      "protocol": "keymgr_dpe_pkg::hw_key_req",
+      "description": "Sideload key interface for the KMAC IP block to sideload a 256-bit key in two shares. If KMAC is used as KDF engine (`KdfEngineSel` is either `KdfEngineKmac` or `KdfEngineBoth`), the internal key replaces the sideload key on this interface during key derivation.",
+      "signals": [
+        {
+          "name": "kmac_key_o",
+          "direction": "output",
+          "width": 513
+        }
+      ]
+    },
+    {
+      "name": "hmac_key",
+      "type": "signal",
+      "protocol": "keymgr_dpe_pkg::wide_hw_key_req",
+      "description": "Sideload key interface for the HMAC IP block to sideload a 512-bit key in two shares.",
+      "signals": [
+        {
+          "name": "hmac_key_o",
+          "direction": "output",
+          "width": 1025
+        }
+      ]
+    },
+    {
+      "name": "otbn_key",
+      "type": "signal",
+      "protocol": "keymgr_dpe_pkg::wide_hw_key_req",
+      "description": "Sideload key interface for the OTBN IP block to sideload a 512-bit key in two shares. If OTBN is used as KDF engine (`KdfEngineSel` is either `KdfEngineOtbn` or `KdfEngineBoth`), the internal key (zero-extended to 512 bits) replaces the sideload key on this interface during key derivation.",
+      "signals": [
+        {
+          "name": "otbn_key_o",
+          "direction": "output",
+          "width": 1025
+        }
+      ]
+    },
+    {
+      "name": "kmac_app",
+      "type": "signal",
+      "protocol": "kmac_pkg::app",
+      "description": "KDF interface to KMAC's application interface. The request transfers the input message, the response returns the digest that becomes the derived key.",
+      "signals": [
+        {
+          "name": "kmac_app_i",
+          "direction": "input",
+          "width": 1028
+        },
+        {
+          "name": "kmac_app_o",
+          "direction": "output",
+          "width": 139
+        }
+      ]
+    },
+    {
+      "name": "kmac_sensitive_key",
+      "type": "signal",
+      "protocol": "prim_mubi_pkg::mubi4",
+      "description": "Signal to KMAC that the key applied to the sideload port (`kmac_key_o`) is sensitive. This restricts the usage of the key inside KMAC.",
+      "signals": [
+        {
+          "name": "kmac_sensitive_key_o",
+          "direction": "output",
+          "width": 4
+        }
+      ]
+    },
+    {
+      "name": "otbn_app",
+      "type": "signal",
+      "protocol": "kmac_pkg::app",
+      "description": "KDF interface to OTBN's application interface. The request transfers the input message, the response returns the digest that becomes the derived key.",
+      "signals": [
+        {
+          "name": "otbn_app_i",
+          "direction": "input",
+          "width": 1028
+        },
+        {
+          "name": "otbn_app_o",
+          "direction": "output",
+          "width": 139
+        }
+      ]
+    },
+    {
+      "name": "otbn_sensitive_key",
+      "type": "signal",
+      "protocol": "prim_mubi_pkg::mubi4",
+      "description": "Signal to OTBN that the key applied to the sideload port (`otbn_key_o`) is sensitive. This enforces additional security countermeasures inside OTBN.",
+      "signals": [
+        {
+          "name": "otbn_sensitive_key_o",
+          "direction": "output",
+          "width": 4
+        }
+      ]
+    },
+    {
+      "name": "creator_root_key",
+      "type": "signal",
+      "protocol": "keymgr_dpe_pkg::keymgr_dpe_creator_root_key",
+      "description": "384-bit creator root key provided by OTP in two shares, each with its own valid bit. It is the root secret of the primary DICE hierarchy.",
+      "signals": [
+        {
+          "name": "creator_root_key_i",
+          "direction": "input",
+          "width": 770
+        }
+      ]
+    },
+    {
+      "name": "secondary_root_key",
+      "type": "signal",
+      "protocol": "keymgr_dpe_pkg::keymgr_dpe_creator_root_key",
+      "description": "Optional 384-bit secondary root key provided in two shares, each with its own valid bit. Its source depends on the integration (e.g., OTP). If left unconnected, both shares are marked invalid.",
+      "signals": [
+        {
+          "name": "secondary_root_key_i",
+          "direction": "input",
+          "width": 770
+        }
+      ]
+    },
+    {
+      "name": "creator_seed",
+      "type": "signal",
+      "protocol": "keymgr_dpe_pkg::keymgr_dpe_creator_seed",
+      "description": "Unique 256-bit seed provided by non-volatile storage (RRAM / Flash / OTP). Provisioned by the Silicon Creator.",
+      "signals": [
+        {
+          "name": "creator_seed_i",
+          "direction": "input",
+          "width": 257
+        }
+      ]
+    },
+    {
+      "name": "owner_seed",
+      "type": "signal",
+      "protocol": "keymgr_dpe_pkg::keymgr_dpe_owner_seed",
+      "description": "Unique 256-bit seed provided by non-volatile storage (RRAM / Flash / OTP). Provisioned by the Silicon Owner.",
+      "signals": [
+        {
+          "name": "owner_seed_i",
+          "direction": "input",
+          "width": 257
+        }
+      ]
+    },
+    {
+      "name": "device_id",
+      "type": "signal",
+      "protocol": "keymgr_dpe_pkg::keymgr_dpe_device_id",
+      "description": "256-bit non-secret device identifier provided by OTP.",
+      "signals": [
+        {
+          "name": "device_id_i",
+          "direction": "input",
+          "width": 256
+        }
+      ]
+    },
+    {
+      "name": "field_entropy",
+      "type": "signal",
+      "protocol": "keymgr_dpe_pkg::keymgr_dpe_field_entropy",
+      "description": "256-bit secret with a valid bit, consumed when advancing from the `CreatorInt` boot stage (only if `NumBootStages` equals 4). If the secret is not marked as valid, the netlist constant `RndCnstFieldEntropySeed` is used instead.",
+      "signals": [
+        {
+          "name": "field_entropy_i",
+          "direction": "input",
+          "width": 257
+        }
+      ]
+    },
+    {
+      "name": "lc_keymgr_en",
+      "type": "signal",
+      "protocol": "lc_ctrl_pkg::lc_tx",
+      "description": "Enable signal for the keymgr_dpe, driven by the life cycle controller. When disabled, the internal key state is wiped and the keymgr_dpe becomes invalid.",
+      "signals": [
+        {
+          "name": "lc_keymgr_en_i",
+          "direction": "input",
+          "width": 4
+        }
+      ]
+    },
+    {
+      "name": "lc_keymgr_div",
+      "type": "signal",
+      "protocol": "lc_ctrl_pkg::lc_keymgr_div",
+      "description": "128-bit diversification constant that depends on the current life cycle state, driven by the life cycle controller.",
+      "signals": [
+        {
+          "name": "lc_keymgr_div_i",
+          "direction": "input",
+          "width": 128
+        }
+      ]
+    },
+    {
+      "name": "rom_digest",
+      "type": "signal",
+      "protocol": "rom_ctrl_pkg::keymgr_data",
+      "description": "`NumRomDigestInputs` 256-bit digests calculated over the ROM code provided by the rom_ctrl instance(s). The digests are concatenated into the KDF message.",
+      "signals": [
+        {
+          "name": "rom_digest_i",
+          "direction": "input",
+          "width": 257
+        }
+      ]
+    },
+    {
+      "name": "kmac_en_masking",
+      "type": "signal",
+      "protocol": "logic",
+      "description": "KMAC masking enable (only used for assertion checks).",
+      "signals": [
+        {
+          "name": "kmac_en_masking_i",
+          "direction": "input",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "tl",
+      "type": "bus",
+      "protocol": "TL-UL",
+      "direction": "slave",
+      "description": "TL-UL device port",
+      "signals": [
+        {
+          "name": "tl_i",
+          "direction": "input",
+          "width": 109
+        },
+        {
+          "name": "tl_o",
+          "direction": "output",
+          "width": 66
+        }
+      ]
     }
   ],
   "parameters": [
@@ -198,24 +448,83 @@
   },
   "dependencies": [
     {
-      "name": "keymgr_pkg",
-      "type": "library",
-      "description": "Key manager package for shared parameters and types"
+      "name": "opentitan-edn",
+      "type": "ip",
+      "fileset": "lowrisc:ip:edn_pkg"
     },
     {
-      "name": "prim_util_pkg",
-      "type": "library",
-      "description": "Primitive utilities package for common functions"
+      "name": "opentitan-kmac",
+      "type": "ip",
+      "fileset": "lowrisc:ip:kmac_pkg"
     },
     {
-      "name": "otp_ctrl_pkg",
-      "type": "library",
-      "description": "OTP controller package for device ID width"
+      "name": "opentitan-lc-ctrl",
+      "type": "ip",
+      "fileset": "lowrisc:ip:lc_ctrl_pkg"
     },
     {
-      "name": "lc_ctrl_pkg",
-      "type": "library",
-      "description": "Lifecycle controller package for key diversification"
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:count"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:edn_req"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:lc_sync"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:lfsr"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:msb_extend"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:mubi"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:sec_anchor"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:secded"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:sparse_fsm"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "rtl"
+    },
+    {
+      "name": "opentitan-rom-ctrl",
+      "type": "ip",
+      "fileset": "lowrisc:ip:rom_ctrl_pkg"
+    },
+    {
+      "name": "opentitan-tlul",
+      "type": "ip",
+      "fileset": "rtl"
+    },
+    {
+      "name": "lowrisc:virtual_constants:top_pkg",
+      "type": "virtual"
     }
   ],
   "test": {
@@ -259,5 +568,2333 @@
     "schema": {
       "version": "1.0.0"
     }
-  }
+  },
+  "registers": [
+    {
+      "name": "INTR_STATE",
+      "offset": "0x0",
+      "access": "RW1C",
+      "description": "Interrupt State Register",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "op_done",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "Operation complete"
+        }
+      ]
+    },
+    {
+      "name": "INTR_ENABLE",
+      "offset": "0x4",
+      "access": "RW",
+      "description": "Interrupt Enable Register",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "op_done",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable interrupt when !!INTR_STATE.op_done is set."
+        }
+      ]
+    },
+    {
+      "name": "INTR_TEST",
+      "offset": "0x8",
+      "access": "WO",
+      "description": "Interrupt Test Register",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "op_done",
+          "lsb": 0,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to force !!INTR_STATE.op_done to 1."
+        }
+      ]
+    },
+    {
+      "name": "ALERT_TEST",
+      "offset": "0xc",
+      "access": "MIXED",
+      "description": "Alert Test Register",
+      "width": 32,
+      "reset": "0x80000000",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "recov_operation_err",
+          "lsb": 0,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to trigger one alert event of this kind."
+        },
+        {
+          "name": "fatal_fault_err",
+          "lsb": 1,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to trigger one alert event of this kind."
+        },
+        {
+          "name": "regwen",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW0C",
+          "reset": "0x1",
+          "description": "Write 0 to disable alert testing until the next reset."
+        }
+      ]
+    },
+    {
+      "name": "CFG_REGWEN",
+      "offset": "0x10",
+      "access": "RO",
+      "description": "Key manager configuration enable",
+      "width": 32,
+      "reset": "0x1",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "EN",
+          "lsb": 0,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x1",
+          "description": "key manager configuration enable. When key manager operation is started (see CONTROL), registers protected by this EN are no longer modifiable until the operation completes."
+        }
+      ]
+    },
+    {
+      "name": "START",
+      "offset": "0x14",
+      "access": "RW",
+      "description": "Key manager operation start",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "CFG_REGWEN",
+      "fields": [
+        {
+          "name": "EN",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Start key manager operations",
+          "enum": [
+            {
+              "name": "Valid state",
+              "value": "0x1",
+              "description": "To trigger a start, this value must be programmed. All other values are considered no operation start."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CONTROL_SHADOWED",
+      "offset": "0x18",
+      "access": "RW",
+      "description": "Key manager operation controls",
+      "width": 32,
+      "reset": "0x10",
+      "shadowed": true,
+      "regwen": "CFG_REGWEN",
+      "fields": [
+        {
+          "name": "OPERATION",
+          "lsb": 4,
+          "width": 3,
+          "access": "RW",
+          "reset": "0x1",
+          "description": "Key manager DPE operation selection.",
+          "enum": [
+            {
+              "name": "Advance",
+              "value": "0x0",
+              "description": "Advances a key manager DPE slot."
+            },
+            {
+              "name": "Erase Slot",
+              "value": "0x1",
+              "description": "Erases the secrets and resets the valid bit of the destination slot."
+            },
+            {
+              "name": "Generate SW Output",
+              "value": "0x2",
+              "description": "Generates a key manager output that is visible to software from the current state."
+            },
+            {
+              "name": "Generate HW Output",
+              "value": "0x3",
+              "description": "Generates a cryptographic key that is visible only to hardware crypto blocks."
+            },
+            {
+              "name": "Disable",
+              "value": "0x4",
+              "description": "Moves key manager DPE to disabled state."
+            },
+            {
+              "name": "Load root key",
+              "value": "0x5",
+              "description": "Loads the root key into the key manager. Can be disabled by !!LOAD_ROOT_KEY_LOCK if needed."
+            },
+            {
+              "name": "Load secondary root key",
+              "value": "0x6",
+              "description": "Loads the secondary root key into the key manager. Can be disabled by !!LOAD_SECONDARY_ROOT_KEY_LOCK if needed."
+            }
+          ]
+        },
+        {
+          "name": "DEST_SEL",
+          "lsb": 11,
+          "width": 3,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "When the OPERATION field is programmed to generate output, this field selects the target cryptograhic use of the key.",
+          "enum": [
+            {
+              "name": "None",
+              "value": "0x0",
+              "description": "No target selected"
+            },
+            {
+              "name": "AES",
+              "value": "0x1",
+              "description": "AES selected"
+            },
+            {
+              "name": "KMAC",
+              "value": "0x2",
+              "description": "KMAC selected"
+            },
+            {
+              "name": "OTBN",
+              "value": "0x3",
+              "description": "OTBN selected. Note for OTBN hardware operations, the generated output is 512-bits."
+            },
+            {
+              "name": "HMAC",
+              "value": "0x4",
+              "description": "HMAC selected. Note for HMAC hardware operations, the generated output is 512-bits."
+            }
+          ]
+        },
+        {
+          "name": "SLOT_SRC_SEL",
+          "lsb": 14,
+          "width": 3,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "The source key slot to be used for the advance and generate operations."
+        },
+        {
+          "name": "SLOT_DST_SEL",
+          "lsb": 18,
+          "width": 3,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "The destination key slot to be used for the advance, erase, load root key and load secondary root key operations."
+        },
+        {
+          "name": "SW_BINDING_ONLY",
+          "lsb": 22,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Only apply software binding as a message input to the advance operation."
+        }
+      ]
+    },
+    {
+      "name": "SIDELOAD_CLEAR",
+      "offset": "0x1c",
+      "access": "RW",
+      "description": "sideload key slots clear",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "CFG_REGWEN",
+      "fields": [
+        {
+          "name": "VAL",
+          "lsb": 0,
+          "width": 3,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Depending on the value programmed, a different sideload key slot is cleared. If the value programmed is not one of the enumerated values below, ALL sideload key slots are continuously cleared. In order to stop continuous clearing, SW should toggle the clear bit again (i.e. disable continuous clearing).",
+          "enum": [
+            {
+              "name": "None",
+              "value": "0x0",
+              "description": "No sideload keys cleared."
+            },
+            {
+              "name": "AES",
+              "value": "0x1",
+              "description": "The AES sideload key is continuously cleared with entropy."
+            },
+            {
+              "name": "KMAC",
+              "value": "0x2",
+              "description": "The KMAC sideload key is continuously cleared with entropy."
+            },
+            {
+              "name": "OTBN",
+              "value": "0x3",
+              "description": "The OTBN sideload key is continuously cleared with entropy."
+            },
+            {
+              "name": "HMAC",
+              "value": "0x4",
+              "description": "The HMAC sideload key is continuously cleared with entropy."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "RESEED_INTERVAL_REGWEN",
+      "offset": "0x20",
+      "access": "RW0C",
+      "description": "regwen for reseed interval",
+      "width": 32,
+      "reset": "0x1",
+      "fields": [
+        {
+          "name": "EN",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW0C",
+          "reset": "0x1",
+          "description": "Configuration enable for reseed interval."
+        }
+      ]
+    },
+    {
+      "name": "RESEED_INTERVAL_SHADOWED",
+      "offset": "0x24",
+      "access": "RW",
+      "description": "Reseed interval for key manager entropy reseed",
+      "width": 32,
+      "reset": "0x100",
+      "shadowed": true,
+      "regwen": "RESEED_INTERVAL_REGWEN",
+      "fields": [
+        {
+          "name": "VAL",
+          "lsb": 0,
+          "width": 16,
+          "access": "RW",
+          "reset": "0x100",
+          "description": "Number of internal PRNG updates before a reseed is requested."
+        }
+      ]
+    },
+    {
+      "name": "KDF_ENGINE_REGWEN",
+      "offset": "0x28",
+      "access": "RW0C",
+      "description": "Register write enable for KDF_ENGINE",
+      "width": 32,
+      "reset": "0x1",
+      "fields": [
+        {
+          "name": "EN",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW0C",
+          "reset": "0x1",
+          "description": "Configuration enable for KDF_ENGINE."
+        }
+      ]
+    },
+    {
+      "name": "KDF_ENGINE_SHADOWED",
+      "offset": "0x2c",
+      "access": "RW",
+      "description": "Selects the engine used to perform key derivation if KdfEngineSel equals `KdfEngineBoth`, otherwise ignored.",
+      "width": 32,
+      "reset": "0x9",
+      "shadowed": true,
+      "regwen": "KDF_ENGINE_REGWEN",
+      "fields": [
+        {
+          "name": "SEL",
+          "lsb": 0,
+          "width": 4,
+          "access": "RW",
+          "reset": "0x9",
+          "description": "Selects the engine used for key derivation."
+        }
+      ]
+    },
+    {
+      "name": "SLOT_POLICY_REGWEN",
+      "offset": "0x30",
+      "access": "RW0C",
+      "description": "Register write enable for SLOT_POLICY",
+      "width": 32,
+      "reset": "0x1",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "EN",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW0C",
+          "reset": "0x1",
+          "description": "Locks SLOT_POLICY register."
+        }
+      ]
+    },
+    {
+      "name": "SLOT_POLICY",
+      "offset": "0x34",
+      "access": "RW",
+      "description": "Policy bits for the child DPE context",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "SLOT_POLICY_REGWEN",
+      "fields": [
+        {
+          "name": "ALLOW_CHILD",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Set whether this context allows derivation of further children."
+        },
+        {
+          "name": "EXPORTABLE",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Set whether the key for the target slot is exportable."
+        },
+        {
+          "name": "RETAIN_PARENT",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Set whether further advance operations force erasure of the slot."
+        },
+        {
+          "name": "ALLOW_KEYGEN",
+          "lsb": 3,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Set whether this context can be used to generate keys. This applies to both software and sideload key generation."
+        }
+      ]
+    },
+    {
+      "name": "SW_BINDING_REGWEN",
+      "offset": "0x38",
+      "access": "RW0C",
+      "description": "Register write enable for SOFTWARE_BINDING",
+      "width": 32,
+      "reset": "0x1",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "EN",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW0C",
+          "reset": "0x1",
+          "description": "Software binding register write enable. This is locked by software and unlocked by hardware upon a successful advance call."
+        }
+      ]
+    },
+    {
+      "name": "SW_BINDING_0",
+      "offset": "0x3c",
+      "access": "RW",
+      "description": "Software binding input of the key manager. This register is lockable and shared between key manager stages. This binding value is not considered secret, however its integrity is very important.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "SW_BINDING_REGWEN",
+      "fields": [
+        {
+          "name": "VAL_0",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Software binding value"
+        }
+      ]
+    },
+    {
+      "name": "SW_BINDING_1",
+      "offset": "0x40",
+      "access": "RW",
+      "description": "Software binding input of the key manager. This register is lockable and shared between key manager stages. This binding value is not considered secret, however its integrity is very important.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "SW_BINDING_REGWEN",
+      "fields": [
+        {
+          "name": "VAL_1",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For KEYMGR1"
+        }
+      ]
+    },
+    {
+      "name": "SW_BINDING_2",
+      "offset": "0x44",
+      "access": "RW",
+      "description": "Software binding input of the key manager. This register is lockable and shared between key manager stages. This binding value is not considered secret, however its integrity is very important.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "SW_BINDING_REGWEN",
+      "fields": [
+        {
+          "name": "VAL_2",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For KEYMGR2"
+        }
+      ]
+    },
+    {
+      "name": "SW_BINDING_3",
+      "offset": "0x48",
+      "access": "RW",
+      "description": "Software binding input of the key manager. This register is lockable and shared between key manager stages. This binding value is not considered secret, however its integrity is very important.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "SW_BINDING_REGWEN",
+      "fields": [
+        {
+          "name": "VAL_3",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For KEYMGR3"
+        }
+      ]
+    },
+    {
+      "name": "SW_BINDING_4",
+      "offset": "0x4c",
+      "access": "RW",
+      "description": "Software binding input of the key manager. This register is lockable and shared between key manager stages. This binding value is not considered secret, however its integrity is very important.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "SW_BINDING_REGWEN",
+      "fields": [
+        {
+          "name": "VAL_4",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For KEYMGR4"
+        }
+      ]
+    },
+    {
+      "name": "SW_BINDING_5",
+      "offset": "0x50",
+      "access": "RW",
+      "description": "Software binding input of the key manager. This register is lockable and shared between key manager stages. This binding value is not considered secret, however its integrity is very important.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "SW_BINDING_REGWEN",
+      "fields": [
+        {
+          "name": "VAL_5",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For KEYMGR5"
+        }
+      ]
+    },
+    {
+      "name": "SW_BINDING_6",
+      "offset": "0x54",
+      "access": "RW",
+      "description": "Software binding input of the key manager. This register is lockable and shared between key manager stages. This binding value is not considered secret, however its integrity is very important.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "SW_BINDING_REGWEN",
+      "fields": [
+        {
+          "name": "VAL_6",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For KEYMGR6"
+        }
+      ]
+    },
+    {
+      "name": "SW_BINDING_7",
+      "offset": "0x58",
+      "access": "RW",
+      "description": "Software binding input of the key manager. This register is lockable and shared between key manager stages. This binding value is not considered secret, however its integrity is very important.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "SW_BINDING_REGWEN",
+      "fields": [
+        {
+          "name": "VAL_7",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For KEYMGR7"
+        }
+      ]
+    },
+    {
+      "name": "SALT_0",
+      "offset": "0x5c",
+      "access": "RW",
+      "description": "Salt value used as part of output generation.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "CFG_REGWEN",
+      "fields": [
+        {
+          "name": "VAL_0",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Salt value"
+        }
+      ]
+    },
+    {
+      "name": "SALT_1",
+      "offset": "0x60",
+      "access": "RW",
+      "description": "Salt value used as part of output generation.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "CFG_REGWEN",
+      "fields": [
+        {
+          "name": "VAL_1",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For KEYMGR1"
+        }
+      ]
+    },
+    {
+      "name": "SALT_2",
+      "offset": "0x64",
+      "access": "RW",
+      "description": "Salt value used as part of output generation.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "CFG_REGWEN",
+      "fields": [
+        {
+          "name": "VAL_2",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For KEYMGR2"
+        }
+      ]
+    },
+    {
+      "name": "SALT_3",
+      "offset": "0x68",
+      "access": "RW",
+      "description": "Salt value used as part of output generation.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "CFG_REGWEN",
+      "fields": [
+        {
+          "name": "VAL_3",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For KEYMGR3"
+        }
+      ]
+    },
+    {
+      "name": "SALT_4",
+      "offset": "0x6c",
+      "access": "RW",
+      "description": "Salt value used as part of output generation.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "CFG_REGWEN",
+      "fields": [
+        {
+          "name": "VAL_4",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For KEYMGR4"
+        }
+      ]
+    },
+    {
+      "name": "SALT_5",
+      "offset": "0x70",
+      "access": "RW",
+      "description": "Salt value used as part of output generation.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "CFG_REGWEN",
+      "fields": [
+        {
+          "name": "VAL_5",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For KEYMGR5"
+        }
+      ]
+    },
+    {
+      "name": "SALT_6",
+      "offset": "0x74",
+      "access": "RW",
+      "description": "Salt value used as part of output generation.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "CFG_REGWEN",
+      "fields": [
+        {
+          "name": "VAL_6",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For KEYMGR6"
+        }
+      ]
+    },
+    {
+      "name": "SALT_7",
+      "offset": "0x78",
+      "access": "RW",
+      "description": "Salt value used as part of output generation.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "CFG_REGWEN",
+      "fields": [
+        {
+          "name": "VAL_7",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For KEYMGR7"
+        }
+      ]
+    },
+    {
+      "name": "KEY_VERSION",
+      "offset": "0x7c",
+      "access": "RW",
+      "description": "Version used as part of output generation.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "CFG_REGWEN",
+      "fields": [
+        {
+          "name": "VAL",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Key version"
+        }
+      ]
+    },
+    {
+      "name": "MAX_KEY_VER_REGWEN",
+      "offset": "0x80",
+      "access": "RW0C",
+      "description": "Register write enable for MAX_KEY_VERSION",
+      "width": 32,
+      "reset": "0x1",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "EN",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW0C",
+          "reset": "0x1",
+          "description": "MAX_KEY_VERSION configure enable."
+        }
+      ]
+    },
+    {
+      "name": "MAX_KEY_VER_SHADOWED",
+      "offset": "0x84",
+      "access": "RW",
+      "description": "Max key version",
+      "width": 32,
+      "reset": "0x0",
+      "shadowed": true,
+      "regwen": "MAX_KEY_VER_REGWEN",
+      "fields": [
+        {
+          "name": "VAL",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Max key version."
+        }
+      ]
+    },
+    {
+      "name": "SW_SHARE0_OUTPUT_0",
+      "offset": "0x88",
+      "access": "RC",
+      "description": "Key manager software output.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "VAL_0",
+          "lsb": 0,
+          "width": 32,
+          "access": "RC",
+          "reset": "0x0",
+          "description": "Software output value"
+        }
+      ]
+    },
+    {
+      "name": "SW_SHARE0_OUTPUT_1",
+      "offset": "0x8c",
+      "access": "RC",
+      "description": "Key manager software output.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "VAL_1",
+          "lsb": 0,
+          "width": 32,
+          "access": "RC",
+          "reset": "0x0",
+          "description": "For KEYMGR1"
+        }
+      ]
+    },
+    {
+      "name": "SW_SHARE0_OUTPUT_2",
+      "offset": "0x90",
+      "access": "RC",
+      "description": "Key manager software output.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "VAL_2",
+          "lsb": 0,
+          "width": 32,
+          "access": "RC",
+          "reset": "0x0",
+          "description": "For KEYMGR2"
+        }
+      ]
+    },
+    {
+      "name": "SW_SHARE0_OUTPUT_3",
+      "offset": "0x94",
+      "access": "RC",
+      "description": "Key manager software output.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "VAL_3",
+          "lsb": 0,
+          "width": 32,
+          "access": "RC",
+          "reset": "0x0",
+          "description": "For KEYMGR3"
+        }
+      ]
+    },
+    {
+      "name": "SW_SHARE0_OUTPUT_4",
+      "offset": "0x98",
+      "access": "RC",
+      "description": "Key manager software output.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "VAL_4",
+          "lsb": 0,
+          "width": 32,
+          "access": "RC",
+          "reset": "0x0",
+          "description": "For KEYMGR4"
+        }
+      ]
+    },
+    {
+      "name": "SW_SHARE0_OUTPUT_5",
+      "offset": "0x9c",
+      "access": "RC",
+      "description": "Key manager software output.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "VAL_5",
+          "lsb": 0,
+          "width": 32,
+          "access": "RC",
+          "reset": "0x0",
+          "description": "For KEYMGR5"
+        }
+      ]
+    },
+    {
+      "name": "SW_SHARE0_OUTPUT_6",
+      "offset": "0xa0",
+      "access": "RC",
+      "description": "Key manager software output.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "VAL_6",
+          "lsb": 0,
+          "width": 32,
+          "access": "RC",
+          "reset": "0x0",
+          "description": "For KEYMGR6"
+        }
+      ]
+    },
+    {
+      "name": "SW_SHARE0_OUTPUT_7",
+      "offset": "0xa4",
+      "access": "RC",
+      "description": "Key manager software output.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "VAL_7",
+          "lsb": 0,
+          "width": 32,
+          "access": "RC",
+          "reset": "0x0",
+          "description": "For KEYMGR7"
+        }
+      ]
+    },
+    {
+      "name": "SW_SHARE0_OUTPUT_8",
+      "offset": "0xa8",
+      "access": "RC",
+      "description": "Key manager software output.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "VAL_8",
+          "lsb": 0,
+          "width": 32,
+          "access": "RC",
+          "reset": "0x0",
+          "description": "For KEYMGR8"
+        }
+      ]
+    },
+    {
+      "name": "SW_SHARE0_OUTPUT_9",
+      "offset": "0xac",
+      "access": "RC",
+      "description": "Key manager software output.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "VAL_9",
+          "lsb": 0,
+          "width": 32,
+          "access": "RC",
+          "reset": "0x0",
+          "description": "For KEYMGR9"
+        }
+      ]
+    },
+    {
+      "name": "SW_SHARE0_OUTPUT_10",
+      "offset": "0xb0",
+      "access": "RC",
+      "description": "Key manager software output.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "VAL_10",
+          "lsb": 0,
+          "width": 32,
+          "access": "RC",
+          "reset": "0x0",
+          "description": "For KEYMGR10"
+        }
+      ]
+    },
+    {
+      "name": "SW_SHARE0_OUTPUT_11",
+      "offset": "0xb4",
+      "access": "RC",
+      "description": "Key manager software output.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "VAL_11",
+          "lsb": 0,
+          "width": 32,
+          "access": "RC",
+          "reset": "0x0",
+          "description": "For KEYMGR11"
+        }
+      ]
+    },
+    {
+      "name": "SW_SHARE1_OUTPUT_0",
+      "offset": "0xb8",
+      "access": "RC",
+      "description": "Key manager software output.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "VAL_0",
+          "lsb": 0,
+          "width": 32,
+          "access": "RC",
+          "reset": "0x0",
+          "description": "Software output value"
+        }
+      ]
+    },
+    {
+      "name": "SW_SHARE1_OUTPUT_1",
+      "offset": "0xbc",
+      "access": "RC",
+      "description": "Key manager software output.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "VAL_1",
+          "lsb": 0,
+          "width": 32,
+          "access": "RC",
+          "reset": "0x0",
+          "description": "For KEYMGR1"
+        }
+      ]
+    },
+    {
+      "name": "SW_SHARE1_OUTPUT_2",
+      "offset": "0xc0",
+      "access": "RC",
+      "description": "Key manager software output.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "VAL_2",
+          "lsb": 0,
+          "width": 32,
+          "access": "RC",
+          "reset": "0x0",
+          "description": "For KEYMGR2"
+        }
+      ]
+    },
+    {
+      "name": "SW_SHARE1_OUTPUT_3",
+      "offset": "0xc4",
+      "access": "RC",
+      "description": "Key manager software output.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "VAL_3",
+          "lsb": 0,
+          "width": 32,
+          "access": "RC",
+          "reset": "0x0",
+          "description": "For KEYMGR3"
+        }
+      ]
+    },
+    {
+      "name": "SW_SHARE1_OUTPUT_4",
+      "offset": "0xc8",
+      "access": "RC",
+      "description": "Key manager software output.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "VAL_4",
+          "lsb": 0,
+          "width": 32,
+          "access": "RC",
+          "reset": "0x0",
+          "description": "For KEYMGR4"
+        }
+      ]
+    },
+    {
+      "name": "SW_SHARE1_OUTPUT_5",
+      "offset": "0xcc",
+      "access": "RC",
+      "description": "Key manager software output.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "VAL_5",
+          "lsb": 0,
+          "width": 32,
+          "access": "RC",
+          "reset": "0x0",
+          "description": "For KEYMGR5"
+        }
+      ]
+    },
+    {
+      "name": "SW_SHARE1_OUTPUT_6",
+      "offset": "0xd0",
+      "access": "RC",
+      "description": "Key manager software output.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "VAL_6",
+          "lsb": 0,
+          "width": 32,
+          "access": "RC",
+          "reset": "0x0",
+          "description": "For KEYMGR6"
+        }
+      ]
+    },
+    {
+      "name": "SW_SHARE1_OUTPUT_7",
+      "offset": "0xd4",
+      "access": "RC",
+      "description": "Key manager software output.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "VAL_7",
+          "lsb": 0,
+          "width": 32,
+          "access": "RC",
+          "reset": "0x0",
+          "description": "For KEYMGR7"
+        }
+      ]
+    },
+    {
+      "name": "SW_SHARE1_OUTPUT_8",
+      "offset": "0xd8",
+      "access": "RC",
+      "description": "Key manager software output.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "VAL_8",
+          "lsb": 0,
+          "width": 32,
+          "access": "RC",
+          "reset": "0x0",
+          "description": "For KEYMGR8"
+        }
+      ]
+    },
+    {
+      "name": "SW_SHARE1_OUTPUT_9",
+      "offset": "0xdc",
+      "access": "RC",
+      "description": "Key manager software output.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "VAL_9",
+          "lsb": 0,
+          "width": 32,
+          "access": "RC",
+          "reset": "0x0",
+          "description": "For KEYMGR9"
+        }
+      ]
+    },
+    {
+      "name": "SW_SHARE1_OUTPUT_10",
+      "offset": "0xe0",
+      "access": "RC",
+      "description": "Key manager software output.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "VAL_10",
+          "lsb": 0,
+          "width": 32,
+          "access": "RC",
+          "reset": "0x0",
+          "description": "For KEYMGR10"
+        }
+      ]
+    },
+    {
+      "name": "SW_SHARE1_OUTPUT_11",
+      "offset": "0xe4",
+      "access": "RC",
+      "description": "Key manager software output.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "VAL_11",
+          "lsb": 0,
+          "width": 32,
+          "access": "RC",
+          "reset": "0x0",
+          "description": "For KEYMGR11"
+        }
+      ]
+    },
+    {
+      "name": "WORKING_STATE",
+      "offset": "0xe8",
+      "access": "RO",
+      "description": "Key manager working state.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "STATE",
+          "lsb": 0,
+          "width": 2,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "Key manager control state",
+          "enum": [
+            {
+              "name": "Reset",
+              "value": "0x0",
+              "description": "Key manager control is still in reset. Please wait for initialization complete before issuing operations"
+            },
+            {
+              "name": "Available",
+              "value": "0x1",
+              "description": "Key manager control has finished latching OTP root key and will now accept software commands."
+            },
+            {
+              "name": "Disabled",
+              "value": "0x2",
+              "description": "Key manager currently disabled. Please reset the key manager. Sideload keys are still valid."
+            },
+            {
+              "name": "Invalid",
+              "value": "0x3",
+              "description": "Key manager currently invalid. Please reset the key manager. Sideload keys are no longer valid."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "OP_STATUS",
+      "offset": "0xec",
+      "access": "RW1C",
+      "description": "Key manager status.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "STATUS",
+          "lsb": 0,
+          "width": 2,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "Operation status.",
+          "enum": [
+            {
+              "name": "Idle",
+              "value": "0x0",
+              "description": "Key manager is idle"
+            },
+            {
+              "name": "WIP",
+              "value": "0x1",
+              "description": "Work in progress. A key manager operation has been started and is ongoing."
+            },
+            {
+              "name": "DONE_SUCCESS",
+              "value": "0x2",
+              "description": "Operation finished without errors."
+            },
+            {
+              "name": "DONE_ERROR",
+              "value": "0x3",
+              "description": "Operation finished with errors, please see ERR_CODE register."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "METADATA_LOW_0",
+      "offset": "0xf0",
+      "access": "RO",
+      "description": "Read metadata (low word) for each HW slot.",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "MAX_KEY_VERSION_0",
+          "lsb": 0,
+          "width": 32,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "Maximum key version allowed for key derived from this DPE context."
+        }
+      ]
+    },
+    {
+      "name": "METADATA_LOW_1",
+      "offset": "0xf4",
+      "access": "RO",
+      "description": "Read metadata (low word) for each HW slot.",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "MAX_KEY_VERSION_1",
+          "lsb": 0,
+          "width": 32,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For KEYMGR1"
+        }
+      ]
+    },
+    {
+      "name": "METADATA_LOW_2",
+      "offset": "0xf8",
+      "access": "RO",
+      "description": "Read metadata (low word) for each HW slot.",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "MAX_KEY_VERSION_2",
+          "lsb": 0,
+          "width": 32,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For KEYMGR2"
+        }
+      ]
+    },
+    {
+      "name": "METADATA_LOW_3",
+      "offset": "0xfc",
+      "access": "RO",
+      "description": "Read metadata (low word) for each HW slot.",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "MAX_KEY_VERSION_3",
+          "lsb": 0,
+          "width": 32,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For KEYMGR3"
+        }
+      ]
+    },
+    {
+      "name": "METADATA_LOW_4",
+      "offset": "0x100",
+      "access": "RO",
+      "description": "Read metadata (low word) for each HW slot.",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "MAX_KEY_VERSION_4",
+          "lsb": 0,
+          "width": 32,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For KEYMGR4"
+        }
+      ]
+    },
+    {
+      "name": "METADATA_LOW_5",
+      "offset": "0x104",
+      "access": "RO",
+      "description": "Read metadata (low word) for each HW slot.",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "MAX_KEY_VERSION_5",
+          "lsb": 0,
+          "width": 32,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For KEYMGR5"
+        }
+      ]
+    },
+    {
+      "name": "METADATA_LOW_6",
+      "offset": "0x108",
+      "access": "RO",
+      "description": "Read metadata (low word) for each HW slot.",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "MAX_KEY_VERSION_6",
+          "lsb": 0,
+          "width": 32,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For KEYMGR6"
+        }
+      ]
+    },
+    {
+      "name": "METADATA_LOW_7",
+      "offset": "0x10c",
+      "access": "RO",
+      "description": "Read metadata (low word) for each HW slot.",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "MAX_KEY_VERSION_7",
+          "lsb": 0,
+          "width": 32,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For KEYMGR7"
+        }
+      ]
+    },
+    {
+      "name": "METADATA_HIGH_0",
+      "offset": "0x110",
+      "access": "RO",
+      "description": "Read metadata (high word) for each HW slot.",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "VALID_0",
+          "lsb": 0,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "Set if the DPE context held in this slot is valid."
+        },
+        {
+          "name": "BOOT_STAGE_0",
+          "lsb": 1,
+          "width": 3,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "Boot stage associated with the DPE context held in this slot."
+        },
+        {
+          "name": "ALLOW_CHILD_POLICY_0",
+          "lsb": 4,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "Read the `allow_child` policy applied to the DPE context in this slot."
+        },
+        {
+          "name": "EXPORTABLE_POLICY_0",
+          "lsb": 5,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "Read the `exportable` policy applied to the DPE context in this slot."
+        },
+        {
+          "name": "RETAIN_PARENT_POLICY_0",
+          "lsb": 6,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "Read the `retain_parent` policy applied to the DPE context in this slot."
+        },
+        {
+          "name": "ALLOW_KEYGEN_POLICY_0",
+          "lsb": 7,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "Read the `allow_keygen` policy applied to the DPE context in this slot."
+        }
+      ]
+    },
+    {
+      "name": "METADATA_HIGH_1",
+      "offset": "0x114",
+      "access": "RO",
+      "description": "Read metadata (high word) for each HW slot.",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "VALID_1",
+          "lsb": 0,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For KEYMGR1"
+        },
+        {
+          "name": "BOOT_STAGE_1",
+          "lsb": 1,
+          "width": 3,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For KEYMGR1"
+        },
+        {
+          "name": "ALLOW_CHILD_POLICY_1",
+          "lsb": 4,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For KEYMGR1"
+        },
+        {
+          "name": "EXPORTABLE_POLICY_1",
+          "lsb": 5,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For KEYMGR1"
+        },
+        {
+          "name": "RETAIN_PARENT_POLICY_1",
+          "lsb": 6,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For KEYMGR1"
+        },
+        {
+          "name": "ALLOW_KEYGEN_POLICY_1",
+          "lsb": 7,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For KEYMGR1"
+        }
+      ]
+    },
+    {
+      "name": "METADATA_HIGH_2",
+      "offset": "0x118",
+      "access": "RO",
+      "description": "Read metadata (high word) for each HW slot.",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "VALID_2",
+          "lsb": 0,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For KEYMGR2"
+        },
+        {
+          "name": "BOOT_STAGE_2",
+          "lsb": 1,
+          "width": 3,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For KEYMGR2"
+        },
+        {
+          "name": "ALLOW_CHILD_POLICY_2",
+          "lsb": 4,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For KEYMGR2"
+        },
+        {
+          "name": "EXPORTABLE_POLICY_2",
+          "lsb": 5,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For KEYMGR2"
+        },
+        {
+          "name": "RETAIN_PARENT_POLICY_2",
+          "lsb": 6,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For KEYMGR2"
+        },
+        {
+          "name": "ALLOW_KEYGEN_POLICY_2",
+          "lsb": 7,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For KEYMGR2"
+        }
+      ]
+    },
+    {
+      "name": "METADATA_HIGH_3",
+      "offset": "0x11c",
+      "access": "RO",
+      "description": "Read metadata (high word) for each HW slot.",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "VALID_3",
+          "lsb": 0,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For KEYMGR3"
+        },
+        {
+          "name": "BOOT_STAGE_3",
+          "lsb": 1,
+          "width": 3,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For KEYMGR3"
+        },
+        {
+          "name": "ALLOW_CHILD_POLICY_3",
+          "lsb": 4,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For KEYMGR3"
+        },
+        {
+          "name": "EXPORTABLE_POLICY_3",
+          "lsb": 5,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For KEYMGR3"
+        },
+        {
+          "name": "RETAIN_PARENT_POLICY_3",
+          "lsb": 6,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For KEYMGR3"
+        },
+        {
+          "name": "ALLOW_KEYGEN_POLICY_3",
+          "lsb": 7,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For KEYMGR3"
+        }
+      ]
+    },
+    {
+      "name": "METADATA_HIGH_4",
+      "offset": "0x120",
+      "access": "RO",
+      "description": "Read metadata (high word) for each HW slot.",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "VALID_4",
+          "lsb": 0,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For KEYMGR4"
+        },
+        {
+          "name": "BOOT_STAGE_4",
+          "lsb": 1,
+          "width": 3,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For KEYMGR4"
+        },
+        {
+          "name": "ALLOW_CHILD_POLICY_4",
+          "lsb": 4,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For KEYMGR4"
+        },
+        {
+          "name": "EXPORTABLE_POLICY_4",
+          "lsb": 5,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For KEYMGR4"
+        },
+        {
+          "name": "RETAIN_PARENT_POLICY_4",
+          "lsb": 6,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For KEYMGR4"
+        },
+        {
+          "name": "ALLOW_KEYGEN_POLICY_4",
+          "lsb": 7,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For KEYMGR4"
+        }
+      ]
+    },
+    {
+      "name": "METADATA_HIGH_5",
+      "offset": "0x124",
+      "access": "RO",
+      "description": "Read metadata (high word) for each HW slot.",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "VALID_5",
+          "lsb": 0,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For KEYMGR5"
+        },
+        {
+          "name": "BOOT_STAGE_5",
+          "lsb": 1,
+          "width": 3,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For KEYMGR5"
+        },
+        {
+          "name": "ALLOW_CHILD_POLICY_5",
+          "lsb": 4,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For KEYMGR5"
+        },
+        {
+          "name": "EXPORTABLE_POLICY_5",
+          "lsb": 5,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For KEYMGR5"
+        },
+        {
+          "name": "RETAIN_PARENT_POLICY_5",
+          "lsb": 6,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For KEYMGR5"
+        },
+        {
+          "name": "ALLOW_KEYGEN_POLICY_5",
+          "lsb": 7,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For KEYMGR5"
+        }
+      ]
+    },
+    {
+      "name": "METADATA_HIGH_6",
+      "offset": "0x128",
+      "access": "RO",
+      "description": "Read metadata (high word) for each HW slot.",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "VALID_6",
+          "lsb": 0,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For KEYMGR6"
+        },
+        {
+          "name": "BOOT_STAGE_6",
+          "lsb": 1,
+          "width": 3,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For KEYMGR6"
+        },
+        {
+          "name": "ALLOW_CHILD_POLICY_6",
+          "lsb": 4,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For KEYMGR6"
+        },
+        {
+          "name": "EXPORTABLE_POLICY_6",
+          "lsb": 5,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For KEYMGR6"
+        },
+        {
+          "name": "RETAIN_PARENT_POLICY_6",
+          "lsb": 6,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For KEYMGR6"
+        },
+        {
+          "name": "ALLOW_KEYGEN_POLICY_6",
+          "lsb": 7,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For KEYMGR6"
+        }
+      ]
+    },
+    {
+      "name": "METADATA_HIGH_7",
+      "offset": "0x12c",
+      "access": "RO",
+      "description": "Read metadata (high word) for each HW slot.",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "VALID_7",
+          "lsb": 0,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For KEYMGR7"
+        },
+        {
+          "name": "BOOT_STAGE_7",
+          "lsb": 1,
+          "width": 3,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For KEYMGR7"
+        },
+        {
+          "name": "ALLOW_CHILD_POLICY_7",
+          "lsb": 4,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For KEYMGR7"
+        },
+        {
+          "name": "EXPORTABLE_POLICY_7",
+          "lsb": 5,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For KEYMGR7"
+        },
+        {
+          "name": "RETAIN_PARENT_POLICY_7",
+          "lsb": 6,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For KEYMGR7"
+        },
+        {
+          "name": "ALLOW_KEYGEN_POLICY_7",
+          "lsb": 7,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For KEYMGR7"
+        }
+      ]
+    },
+    {
+      "name": "ERR_CODE",
+      "offset": "0x130",
+      "access": "RW1C",
+      "description": "Key manager error code. This register must be explicitly cleared by software.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "INVALID_OP",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "Invalid operation issued to key manager, synchronous error"
+        },
+        {
+          "name": "INVALID_KMAC_INPUT",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "Invalid data issued to kmac interface, synchronous error"
+        },
+        {
+          "name": "INVALID_SHADOW_UPDATE",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "An error observed during shadow register updates, asynchronous error"
+        }
+      ]
+    },
+    {
+      "name": "FAULT_STATUS",
+      "offset": "0x134",
+      "access": "RO",
+      "description": "This register represents both synchronous and asynchronous fatal faults.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "CMD",
+          "lsb": 0,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "A non-onehot command was seen in kmac, asynchronous fault."
+        },
+        {
+          "name": "KMAC_FSM",
+          "lsb": 1,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "The kmac transfer interface FSM is in an invalid state, asynchronous fault."
+        },
+        {
+          "name": "KMAC_DONE",
+          "lsb": 2,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "The kmac transfer interface encountered an unexpected done, asynchronous fault."
+        },
+        {
+          "name": "KMAC_OP",
+          "lsb": 3,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "KMAC reported an error during keymgr usage, this should never happen - synchronous fault."
+        },
+        {
+          "name": "KMAC_OUT",
+          "lsb": 4,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "KMAC data returned as all 0's or all 1's - synchronous fault"
+        },
+        {
+          "name": "REGFILE_INTG",
+          "lsb": 5,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "Register file integrity error, asynchronous fault"
+        },
+        {
+          "name": "SHADOW",
+          "lsb": 6,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "Shadow copy storage error, asynchronous fault"
+        },
+        {
+          "name": "CTRL_FSM_INTG",
+          "lsb": 7,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "Control FSM integrity error, asynchronous fault"
+        },
+        {
+          "name": "CTRL_FSM_CHK",
+          "lsb": 8,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "Control FSM cross check error, asynchronous fault"
+        },
+        {
+          "name": "CTRL_FSM_CNT",
+          "lsb": 9,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "Control FSM counter integrity error, asynchronous fault"
+        },
+        {
+          "name": "RESEED_CNT",
+          "lsb": 10,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "Reseed counter integrity error, asynchronous fault"
+        },
+        {
+          "name": "SIDE_CTRL_FSM",
+          "lsb": 11,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "Sideload control FSM integrity error, asynchronous fault"
+        },
+        {
+          "name": "SIDE_CTRL_SEL",
+          "lsb": 12,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "Sideload control key select error, synchronous fault"
+        },
+        {
+          "name": "KEY_ECC",
+          "lsb": 13,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "Secret key ecc error, asynchronous fault"
+        }
+      ]
+    },
+    {
+      "name": "DEBUG",
+      "offset": "0x138",
+      "access": "RW0C",
+      "description": "The register holds some debug information that may be convenient if keymgr misbehaves.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "INVALID_CREATOR_SEED",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW0C",
+          "reset": "0x0",
+          "description": "Creator seed was not marked valid or failed input checks during operation"
+        },
+        {
+          "name": "INVALID_OWNER_SEED",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW0C",
+          "reset": "0x0",
+          "description": "Owner seed was not marked valid or failed input checks during operation"
+        },
+        {
+          "name": "INVALID_DEV_ID",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW0C",
+          "reset": "0x0",
+          "description": "Device ID failed input checks during operation"
+        },
+        {
+          "name": "INVALID_HEALTH_STATE",
+          "lsb": 3,
+          "width": 1,
+          "access": "RW0C",
+          "reset": "0x0",
+          "description": "Health state failed input checks during operation"
+        },
+        {
+          "name": "INVALID_KEY_VERSION",
+          "lsb": 4,
+          "width": 1,
+          "access": "RW0C",
+          "reset": "0x0",
+          "description": "Key version failed input checks during operation"
+        },
+        {
+          "name": "INVALID_KEY",
+          "lsb": 5,
+          "width": 1,
+          "access": "RW0C",
+          "reset": "0x0",
+          "description": "Key fed to kmac failed input checks during operation"
+        },
+        {
+          "name": "INVALID_DIGEST",
+          "lsb": 6,
+          "width": 1,
+          "access": "RW0C",
+          "reset": "0x0",
+          "description": "ROM digest failed input checks during operation"
+        },
+        {
+          "name": "INVALID_ROOT_KEY",
+          "lsb": 7,
+          "width": 1,
+          "access": "RW0C",
+          "reset": "0x0",
+          "description": "OTP root key was invalid during the first advance or during a `load root key` operation"
+        },
+        {
+          "name": "INACTIVE_LC_EN",
+          "lsb": 8,
+          "width": 1,
+          "access": "RW0C",
+          "reset": "0x0",
+          "description": "Enable signal from LC ctrl is deactivated"
+        },
+        {
+          "name": "INVALID_SECONDARY_ROOT_KEY",
+          "lsb": 9,
+          "width": 1,
+          "access": "RW0C",
+          "reset": "0x0",
+          "description": "Secondary root key was invalid during a `load secondary root key` operation"
+        },
+        {
+          "name": "INVALID_FIELD_ENTROPY",
+          "lsb": 10,
+          "width": 1,
+          "access": "RW0C",
+          "reset": "0x0",
+          "description": "Field entropy (or, if not marked valid, the netlist constant substitute) failed input checks. Only evaluated when `NumBootStages` equals 4, as the field entropy is not consumed otherwise."
+        }
+      ]
+    },
+    {
+      "name": "LOAD_ROOT_KEY_LOCK",
+      "offset": "0x13c",
+      "access": "RW1S",
+      "description": "Register lock for the `load root key` operation, see !!CONTROL_SHADOWED.OPERATION.",
+      "width": 32,
+      "reset": "0x9",
+      "fields": [
+        {
+          "name": "LOCK",
+          "lsb": 0,
+          "width": 4,
+          "access": "RW1S",
+          "reset": "0x9",
+          "description": "Write `kMultiBitBool4True` to disable the `load root key` operation until the next reset. However, all encodings except `kMultiBitBool4False` will be treated as locked."
+        }
+      ]
+    },
+    {
+      "name": "LOAD_SECONDARY_ROOT_KEY_LOCK",
+      "offset": "0x140",
+      "access": "RW1S",
+      "description": "Register lock for the `load secondary root key` operation, see !!CONTROL_SHADOWED.OPERATION.",
+      "width": 32,
+      "reset": "0x9",
+      "fields": [
+        {
+          "name": "LOCK",
+          "lsb": 0,
+          "width": 4,
+          "access": "RW1S",
+          "reset": "0x9",
+          "description": "Write `kMultiBitBool4True` to disable the `load secondary root key` operation until the next reset. However, all encodings except `kMultiBitBool4False` will be treated as locked."
+        }
+      ]
+    },
+    {
+      "name": "ENFORCE_SW_BINDING",
+      "offset": "0x144",
+      "access": "RW1S",
+      "description": "Enforce the software binding value as the only advance input message until the next reset",
+      "width": 32,
+      "reset": "0x9",
+      "fields": [
+        {
+          "name": "ENFORCE",
+          "lsb": 0,
+          "width": 4,
+          "access": "RW1S",
+          "reset": "0x9",
+          "description": "Enforce using only sw binding value for context derivation."
+        }
+      ]
+    },
+    {
+      "name": "METADATA_READ_LOCK",
+      "offset": "0x148",
+      "access": "RW1S",
+      "description": "Disable software read access to the slot metadata until the next reset",
+      "width": 32,
+      "reset": "0x9",
+      "fields": [
+        {
+          "name": "LOCK",
+          "lsb": 0,
+          "width": 4,
+          "access": "RW1S",
+          "reset": "0x9",
+          "description": "Write `kMultiBitBool4True` to disable reading !!METADATA_LOW and !!METADATA_HIGH until the next reset. Once locked, both registers read as zero."
+        }
+      ]
+    }
+  ],
+  "filesets": {
+    "rtl": {
+      "type": "rtl",
+      "files": [
+        "rtl/keymgr_dpe.sv",
+        "rtl/keymgr_dpe_ctrl.sv",
+        "rtl/keymgr_dpe_cfg_en.sv",
+        "rtl/keymgr_dpe_reseed_ctrl.sv",
+        "rtl/keymgr_dpe_sideload_key.sv",
+        "rtl/keymgr_dpe_sideload_key_ctrl.sv",
+        "rtl/keymgr_dpe_data_en_state.sv",
+        "rtl/keymgr_dpe_kmac_if.sv",
+        "rtl/keymgr_dpe_input_checks.sv",
+        "rtl/keymgr_dpe_err.sv",
+        "rtl/keymgr_dpe_op_state_ctrl.sv",
+        "rtl/keymgr_dpe_reg_top.sv"
+      ],
+      "depends": [
+        "opentitan-prim",
+        "lowrisc:prim:count",
+        "lowrisc:prim:edn_req",
+        "lowrisc:prim:lc_sync",
+        "lowrisc:prim:lfsr",
+        "lowrisc:prim:msb_extend",
+        "lowrisc:prim:mubi",
+        "lowrisc:prim:sec_anchor",
+        "lowrisc:prim:secded",
+        "lowrisc:prim:sparse_fsm",
+        "lowrisc:ip:keymgr_dpe_pkg",
+        "lowrisc:ip:kmac_pkg",
+        "lowrisc:ip:lc_ctrl_pkg",
+        "lowrisc:ip:rom_ctrl_pkg",
+        "opentitan-tlul"
+      ]
+    },
+    "lowrisc:ip:keymgr_dpe_pkg": {
+      "type": "rtl",
+      "files": [
+        "rtl/keymgr_dpe_reg_pkg.sv",
+        "rtl/keymgr_dpe_pkg.sv"
+      ],
+      "depends": [
+        "lowrisc:virtual_constants:top_pkg",
+        "lowrisc:ip:edn_pkg"
+      ]
+    }
+  },
+  "top_module": "keymgr_dpe"
 }

@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-19T06:12:27Z",
-  "updated": "2026-04-19T06:12:27Z",
+  "updated": "2026-12-06T22:09:23Z",
   "source": {
     "type": "git",
     "url": "https://github.com/lowRISC/opentitan",
@@ -152,24 +152,43 @@
   },
   "dependencies": [
     {
-      "name": "prim_assert",
-      "type": "library",
-      "description": "Assertion library for OpenTitan"
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:lc_sync"
     },
     {
-      "name": "tlul_pkg",
-      "type": "library",
-      "description": "TileLink Ultra-Lite protocol package"
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:ram_1p_adv"
     },
     {
-      "name": "otp_macro_reg_pkg",
-      "type": "library",
-      "description": "Package containing OTP macro register definitions"
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:secded"
     },
     {
-      "name": "top_racl_pkg",
-      "type": "library",
-      "description": "Package containing RACL policy definitions"
+      "name": "lowrisc:prim:clock_gating",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:prim:clock_inv",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:systems:ast_pkg",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:virtual_constants:top_racl_pkg",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:virtual_ip:otp_ctrl_macro_pkg",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:virtual_ip:otp_ctrl_top_specific_pkg",
+      "type": "virtual"
     }
   ],
   "test": {
@@ -213,6 +232,34 @@
     },
     "schema": {
       "version": "1.0.0"
+    }
+  },
+  "filesets": {
+    "rtl": {
+      "type": "rtl",
+      "files": [
+        "rtl/otp_macro_reg_pkg.sv",
+        "rtl/otp_macro_prim_reg_top.sv",
+        "rtl/otp_macro.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:clock_gating",
+        "lowrisc:prim:clock_inv",
+        "lowrisc:prim:lc_sync",
+        "lowrisc:prim:ram_1p_adv",
+        "lowrisc:prim:secded",
+        "lowrisc:ip:otp_macro_pkg",
+        "lowrisc:virtual_ip:otp_ctrl_macro_pkg",
+        "lowrisc:virtual_constants:top_racl_pkg",
+        "lowrisc:systems:ast_pkg",
+        "lowrisc:virtual_ip:otp_ctrl_top_specific_pkg"
+      ]
+    },
+    "lowrisc:ip:otp_macro_pkg": {
+      "type": "rtl",
+      "files": [
+        "rtl/otp_macro_pkg.sv"
+      ]
     }
   }
 }

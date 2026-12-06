@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-19T06:12:48Z",
-  "updated": "2026-04-19T06:12:48Z",
+  "updated": "2026-12-06T22:09:23Z",
   "source": {
     "type": "git",
     "url": "https://github.com/lowRISC/opentitan",
@@ -70,7 +70,7 @@
       "direction": "slave",
       "protocol": "TL-UL",
       "port": "tl_i",
-      "width": 1,
+      "width": 109,
       "description": "TileLink host-to-device interface."
     },
     {
@@ -78,24 +78,16 @@
       "direction": "master",
       "protocol": "TL-UL",
       "port": "tl_o",
-      "width": 1,
+      "width": 66,
       "description": "TileLink device-to-host interface."
     },
     {
       "type": "interrupt",
       "direction": "output",
-      "protocol": "custom",
+      "protocol": "level",
       "port": "intr_event_detected_o",
       "width": 1,
-      "description": "Event interrupt to PLIC, on bus clock."
-    },
-    {
-      "type": "interrupt",
-      "direction": "output",
-      "protocol": "custom",
-      "port": "wkup_req_o",
-      "width": 1,
-      "description": "Wakeup request to power manager, on AON clock."
+      "description": "Common interrupt triggered by combo or keyboard events. (status interrupt)"
     },
     {
       "type": "reset",
@@ -232,6 +224,141 @@
       "port": "cio_z3_wakeup_o",
       "width": 1,
       "description": "Signal to exit from Z4 sleep mode and enter Z3 mode."
+    },
+    {
+      "name": "alerts",
+      "type": "alert",
+      "protocol": "prim_alert",
+      "description": "Alert senders: fatal_fault",
+      "signals": [
+        {
+          "name": "alert_rx_i",
+          "direction": "input",
+          "width": 4
+        },
+        {
+          "name": "alert_tx_o",
+          "direction": "output",
+          "width": 2
+        }
+      ]
+    },
+    {
+      "name": "ec_rst_l",
+      "type": "io",
+      "direction": "inout",
+      "description": "ec_rst_l as an inout to/from the open drain IO",
+      "signals": [
+        {
+          "name": "cio_ec_rst_l_en_o",
+          "direction": "output",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "flash_wp_l",
+      "type": "io",
+      "direction": "inout",
+      "description": "flash_wp_l as an inout to/from the open drain IO",
+      "signals": [
+        {
+          "name": "cio_flash_wp_l_en_o",
+          "direction": "output",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "bat_disable",
+      "type": "io",
+      "direction": "output",
+      "description": "Battery is disconnected",
+      "signals": [
+        {
+          "name": "cio_bat_disable_en_o",
+          "direction": "output",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "key0_out",
+      "type": "io",
+      "direction": "output",
+      "description": "Passthrough from key0_in, can be configured to invert",
+      "signals": [
+        {
+          "name": "cio_key0_out_en_o",
+          "direction": "output",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "key1_out",
+      "type": "io",
+      "direction": "output",
+      "description": "Passthrough from key1_in, can be configured to invert",
+      "signals": [
+        {
+          "name": "cio_key1_out_en_o",
+          "direction": "output",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "key2_out",
+      "type": "io",
+      "direction": "output",
+      "description": "Passthrough from key2_in, can be configured to invert",
+      "signals": [
+        {
+          "name": "cio_key2_out_en_o",
+          "direction": "output",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "pwrb_out",
+      "type": "io",
+      "direction": "output",
+      "description": "Passthrough from pwrb_in, can be configured to invert",
+      "signals": [
+        {
+          "name": "cio_pwrb_out_en_o",
+          "direction": "output",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "z3_wakeup",
+      "type": "io",
+      "direction": "output",
+      "description": "To enter Z3 mode and exit from Z4 sleep mode",
+      "signals": [
+        {
+          "name": "cio_z3_wakeup_en_o",
+          "direction": "output",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "wkup_req",
+      "type": "signal",
+      "protocol": "logic",
+      "description": "uni req",
+      "signals": [
+        {
+          "name": "wkup_req_o",
+          "direction": "output",
+          "width": 1
+        }
+      ]
     }
   ],
   "parameters": [
@@ -274,14 +401,18 @@
   },
   "dependencies": [
     {
-      "name": "prim_alert_pkg",
-      "type": "library",
-      "description": "Primitive alert package for alert handling."
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "rtl"
     },
     {
-      "name": "tlul_pkg",
-      "type": "library",
-      "description": "TileLink Ultra-Lite protocol package."
+      "name": "opentitan-tlul",
+      "type": "ip",
+      "fileset": "rtl"
+    },
+    {
+      "name": "lowrisc:virtual_constants:top_pkg",
+      "type": "virtual"
     }
   ],
   "test": {
@@ -326,5 +457,1854 @@
     "schema": {
       "version": "1.0.0"
     }
-  }
+  },
+  "registers": [
+    {
+      "name": "INTR_STATE",
+      "offset": "0x0",
+      "access": "RO",
+      "description": "Interrupt State Register",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "event_detected",
+          "lsb": 0,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "Common interrupt triggered by combo or keyboard events."
+        }
+      ]
+    },
+    {
+      "name": "INTR_ENABLE",
+      "offset": "0x4",
+      "access": "RW",
+      "description": "Interrupt Enable Register",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "event_detected",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable interrupt when !!INTR_STATE.event_detected is set."
+        }
+      ]
+    },
+    {
+      "name": "INTR_TEST",
+      "offset": "0x8",
+      "access": "WO",
+      "description": "Interrupt Test Register",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "event_detected",
+          "lsb": 0,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to force !!INTR_STATE.event_detected to 1."
+        }
+      ]
+    },
+    {
+      "name": "ALERT_TEST",
+      "offset": "0xc",
+      "access": "MIXED",
+      "description": "Alert Test Register",
+      "width": 32,
+      "reset": "0x80000000",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "fatal_fault",
+          "lsb": 0,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to trigger one alert event of this kind."
+        },
+        {
+          "name": "regwen",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW0C",
+          "reset": "0x1",
+          "description": "Write 0 to disable alert testing until the next reset."
+        }
+      ]
+    },
+    {
+      "name": "REGWEN",
+      "offset": "0x10",
+      "access": "RW0C",
+      "description": "Configuration write enable control register",
+      "width": 32,
+      "reset": "0x1",
+      "fields": [
+        {
+          "name": "write_en",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW0C",
+          "reset": "0x1",
+          "description": "config write enable. 0: cfg is locked(not writable); 1: cfg is not locked(writable)"
+        }
+      ]
+    },
+    {
+      "name": "EC_RST_CTL",
+      "offset": "0x14",
+      "access": "RW",
+      "description": "EC reset control register",
+      "width": 32,
+      "reset": "0x7d0",
+      "regwen": "REGWEN",
+      "fields": [
+        {
+          "name": "ec_rst_pulse",
+          "lsb": 0,
+          "width": 16,
+          "access": "RW",
+          "reset": "0x7d0",
+          "description": "Configure the pulse width of ec_rst_l. Each step is 5 us for a 200 kHz clock."
+        }
+      ]
+    },
+    {
+      "name": "ULP_AC_DEBOUNCE_CTL",
+      "offset": "0x18",
+      "access": "RW",
+      "description": "Ultra low power AC debounce control register",
+      "width": 32,
+      "reset": "0x1f40",
+      "regwen": "REGWEN",
+      "fields": [
+        {
+          "name": "ulp_ac_debounce_timer",
+          "lsb": 0,
+          "width": 16,
+          "access": "RW",
+          "reset": "0x1f40",
+          "description": "Configure the debounce timer for the AC input in number of clock cycles. Each step is 5 us for a 200 kHz clock. The signal must exceed the debounce time by at least one clock cycle to be detected."
+        }
+      ]
+    },
+    {
+      "name": "ULP_LID_DEBOUNCE_CTL",
+      "offset": "0x1c",
+      "access": "RW",
+      "description": "Ultra low power lid debounce control register",
+      "width": 32,
+      "reset": "0x1f40",
+      "regwen": "REGWEN",
+      "fields": [
+        {
+          "name": "ulp_lid_debounce_timer",
+          "lsb": 0,
+          "width": 16,
+          "access": "RW",
+          "reset": "0x1f40",
+          "description": "Configure the debounce timer for the lid in number of clock cycles. Each step is 5 us for a 200 kHz clock. The signal must exceed the debounce time by at least one clock cycle to be detected."
+        }
+      ]
+    },
+    {
+      "name": "ULP_PWRB_DEBOUNCE_CTL",
+      "offset": "0x20",
+      "access": "RW",
+      "description": "Ultra low power pwrb debounce control register",
+      "width": 32,
+      "reset": "0x1f40",
+      "regwen": "REGWEN",
+      "fields": [
+        {
+          "name": "ulp_pwrb_debounce_timer",
+          "lsb": 0,
+          "width": 16,
+          "access": "RW",
+          "reset": "0x1f40",
+          "description": "Configure the debounce timer for the power button in number of clock cycles. Each step is 5 us for a 200 kHz clock. The signal must exceed the debounce time by at least one clock cycle to be detected."
+        }
+      ]
+    },
+    {
+      "name": "ULP_CTL",
+      "offset": "0x24",
+      "access": "RW",
+      "description": "Ultra low power control register",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "ulp_enable",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: disable ULP wakeup feature and reset the ULP FSM; 1: enable ULP wakeup feature"
+        }
+      ]
+    },
+    {
+      "name": "ULP_STATUS",
+      "offset": "0x28",
+      "access": "RW1C",
+      "description": "Ultra low power status",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "ulp_wakeup",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "0: ULP wakeup not detected; 1: ULP wakeup event is detected"
+        }
+      ]
+    },
+    {
+      "name": "WKUP_STATUS",
+      "offset": "0x2c",
+      "access": "RW1C",
+      "description": "wakeup status",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "wakeup_sts",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "0: wakeup event not detected; 1: wakeup event is detected"
+        }
+      ]
+    },
+    {
+      "name": "KEY_INVERT_CTL",
+      "offset": "0x30",
+      "access": "RW",
+      "description": "configure key input output invert property",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "REGWEN",
+      "fields": [
+        {
+          "name": "key0_in",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: don't invert; 1: invert"
+        },
+        {
+          "name": "key0_out",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: don't invert; 1: invert"
+        },
+        {
+          "name": "key1_in",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: don't invert; 1: invert"
+        },
+        {
+          "name": "key1_out",
+          "lsb": 3,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: don't invert; 1: invert"
+        },
+        {
+          "name": "key2_in",
+          "lsb": 4,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: don't invert; 1: invert"
+        },
+        {
+          "name": "key2_out",
+          "lsb": 5,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: don't invert; 1: invert"
+        },
+        {
+          "name": "pwrb_in",
+          "lsb": 6,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: don't invert; 1: invert"
+        },
+        {
+          "name": "pwrb_out",
+          "lsb": 7,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: don't invert; 1: invert"
+        },
+        {
+          "name": "ac_present",
+          "lsb": 8,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: don't invert; 1: invert"
+        },
+        {
+          "name": "bat_disable",
+          "lsb": 9,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: don't invert; 1: invert"
+        },
+        {
+          "name": "lid_open",
+          "lsb": 10,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: don't invert; 1: invert"
+        },
+        {
+          "name": "z3_wakeup",
+          "lsb": 11,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: don't invert; 1: invert"
+        }
+      ]
+    },
+    {
+      "name": "PIN_ALLOWED_CTL",
+      "offset": "0x34",
+      "access": "RW",
+      "description": "This register determines which override values are allowed for a given output. If an override value programmed via !!PIN_OUT_VALUE is not configured as an allowed value, it will not have any effect.",
+      "width": 32,
+      "reset": "0x82",
+      "regwen": "REGWEN",
+      "fields": [
+        {
+          "name": "bat_disable_0",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: not allowed; 1: allowed"
+        },
+        {
+          "name": "ec_rst_l_0",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x1",
+          "description": "0: not allowed; 1: allowed"
+        },
+        {
+          "name": "pwrb_out_0",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: not allowed; 1: allowed"
+        },
+        {
+          "name": "key0_out_0",
+          "lsb": 3,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: not allowed; 1: allowed"
+        },
+        {
+          "name": "key1_out_0",
+          "lsb": 4,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: not allowed; 1: allowed"
+        },
+        {
+          "name": "key2_out_0",
+          "lsb": 5,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: not allowed; 1: allowed"
+        },
+        {
+          "name": "z3_wakeup_0",
+          "lsb": 6,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: not allowed; 1: allowed"
+        },
+        {
+          "name": "flash_wp_l_0",
+          "lsb": 7,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x1",
+          "description": "0: not allowed; 1: allowed"
+        },
+        {
+          "name": "bat_disable_1",
+          "lsb": 8,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: not allowed; 1: allowed"
+        },
+        {
+          "name": "ec_rst_l_1",
+          "lsb": 9,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: not allowed; 1: allowed"
+        },
+        {
+          "name": "pwrb_out_1",
+          "lsb": 10,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: not allowed; 1: allowed"
+        },
+        {
+          "name": "key0_out_1",
+          "lsb": 11,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: not allowed; 1: allowed"
+        },
+        {
+          "name": "key1_out_1",
+          "lsb": 12,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: not allowed; 1: allowed"
+        },
+        {
+          "name": "key2_out_1",
+          "lsb": 13,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: not allowed; 1: allowed"
+        },
+        {
+          "name": "z3_wakeup_1",
+          "lsb": 14,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: not allowed; 1: allowed"
+        },
+        {
+          "name": "flash_wp_l_1",
+          "lsb": 15,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: not allowed; 1: allowed"
+        }
+      ]
+    },
+    {
+      "name": "PIN_OUT_CTL",
+      "offset": "0x38",
+      "access": "RW",
+      "description": "Enables the override function for a specific pin.",
+      "width": 32,
+      "reset": "0x82",
+      "fields": [
+        {
+          "name": "bat_disable",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: disable override; 1: enable override"
+        },
+        {
+          "name": "ec_rst_l",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x1",
+          "description": "0: disable override; 1: enable override"
+        },
+        {
+          "name": "pwrb_out",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: disable override; 1: enable override"
+        },
+        {
+          "name": "key0_out",
+          "lsb": 3,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: disable override; 1: enable override"
+        },
+        {
+          "name": "key1_out",
+          "lsb": 4,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: disable override; 1: enable override"
+        },
+        {
+          "name": "key2_out",
+          "lsb": 5,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: disable override; 1: enable override"
+        },
+        {
+          "name": "z3_wakeup",
+          "lsb": 6,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: disable override; 1: enable override"
+        },
+        {
+          "name": "flash_wp_l",
+          "lsb": 7,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x1",
+          "description": "0: disable override; 1: enable override"
+        }
+      ]
+    },
+    {
+      "name": "PIN_OUT_VALUE",
+      "offset": "0x3c",
+      "access": "RW",
+      "description": "Sets the pin override value. Note that only the values configured as 'allowed' in !!PIN_ALLOWED_CTL will have an effect. Otherwise the pin value will not be overridden.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "bat_disable",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: override to 1b0; 1: override to 1b1"
+        },
+        {
+          "name": "ec_rst_l",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: override to 1b0; 1: override to 1b1"
+        },
+        {
+          "name": "pwrb_out",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: override to 1b0; 1: override to 1b1"
+        },
+        {
+          "name": "key0_out",
+          "lsb": 3,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: override to 1b0; 1: override to 1b1"
+        },
+        {
+          "name": "key1_out",
+          "lsb": 4,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: override to 1b0; 1: override to 1b1"
+        },
+        {
+          "name": "key2_out",
+          "lsb": 5,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: override to 1b0; 1: override to 1b1"
+        },
+        {
+          "name": "z3_wakeup",
+          "lsb": 6,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: override to 1b0; 1: override to 1b1"
+        },
+        {
+          "name": "flash_wp_l",
+          "lsb": 7,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: override to 1b0; 1: override to 1b1"
+        }
+      ]
+    },
+    {
+      "name": "PIN_IN_VALUE",
+      "offset": "0x40",
+      "access": "RO",
+      "description": "For SW to read the sysrst_ctrl inputs like GPIO",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "pwrb_in",
+          "lsb": 0,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "raw pwrb_in value; before the invert logic"
+        },
+        {
+          "name": "key0_in",
+          "lsb": 1,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "raw key0_in value; before the invert logic"
+        },
+        {
+          "name": "key1_in",
+          "lsb": 2,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "raw key1_in value; before the invert logic"
+        },
+        {
+          "name": "key2_in",
+          "lsb": 3,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "raw key2_in value; before the invert logic"
+        },
+        {
+          "name": "lid_open",
+          "lsb": 4,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "raw lid_open value; before the invert logic"
+        },
+        {
+          "name": "ac_present",
+          "lsb": 5,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "raw ac_present value; before the invert logic"
+        },
+        {
+          "name": "ec_rst_l",
+          "lsb": 6,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "raw ec_rst_l value; before the invert logic"
+        },
+        {
+          "name": "flash_wp_l",
+          "lsb": 7,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "raw flash_wp_l value; before the invert logic"
+        }
+      ]
+    },
+    {
+      "name": "KEY_INTR_CTL",
+      "offset": "0x44",
+      "access": "RW",
+      "description": "Define the keys or inputs that can trigger the interrupt",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "REGWEN",
+      "fields": [
+        {
+          "name": "pwrb_in_H2L",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: disable, 1: enable"
+        },
+        {
+          "name": "key0_in_H2L",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: disable, 1: enable"
+        },
+        {
+          "name": "key1_in_H2L",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: disable, 1: enable"
+        },
+        {
+          "name": "key2_in_H2L",
+          "lsb": 3,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: disable, 1: enable"
+        },
+        {
+          "name": "ac_present_H2L",
+          "lsb": 4,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: disable, 1: enable"
+        },
+        {
+          "name": "ec_rst_l_H2L",
+          "lsb": 5,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: disable, 1: enable"
+        },
+        {
+          "name": "flash_wp_l_H2L",
+          "lsb": 6,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: disable, 1: enable"
+        },
+        {
+          "name": "pwrb_in_L2H",
+          "lsb": 7,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: disable, 1: enable"
+        },
+        {
+          "name": "key0_in_L2H",
+          "lsb": 8,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: disable, 1: enable"
+        },
+        {
+          "name": "key1_in_L2H",
+          "lsb": 9,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: disable, 1: enable"
+        },
+        {
+          "name": "key2_in_L2H",
+          "lsb": 10,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: disable, 1: enable"
+        },
+        {
+          "name": "ac_present_L2H",
+          "lsb": 11,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: disable, 1: enable"
+        },
+        {
+          "name": "ec_rst_l_L2H",
+          "lsb": 12,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: disable, 1: enable"
+        },
+        {
+          "name": "flash_wp_l_L2H",
+          "lsb": 13,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: disable, 1: enable"
+        }
+      ]
+    },
+    {
+      "name": "KEY_INTR_DEBOUNCE_CTL",
+      "offset": "0x48",
+      "access": "RW",
+      "description": "Debounce timer control register for key-triggered interrupt",
+      "width": 32,
+      "reset": "0x7d0",
+      "regwen": "REGWEN",
+      "fields": [
+        {
+          "name": "debounce_timer",
+          "lsb": 0,
+          "width": 16,
+          "access": "RW",
+          "reset": "0x7d0",
+          "description": "Define the timer value so that the key or input is not oscillating in clock cycles. Each step is 5 us for a 200 kHz clock. The signal must exceed the debounce time by at least one clock cycle to be detected."
+        }
+      ]
+    },
+    {
+      "name": "AUTO_BLOCK_DEBOUNCE_CTL",
+      "offset": "0x4c",
+      "access": "RW",
+      "description": "Debounce timer control register for pwrb_in H2L transition",
+      "width": 32,
+      "reset": "0x7d0",
+      "regwen": "REGWEN",
+      "fields": [
+        {
+          "name": "debounce_timer",
+          "lsb": 0,
+          "width": 16,
+          "access": "RW",
+          "reset": "0x7d0",
+          "description": "Define the timer value so that the pwrb_in is not oscillating in clock cycles. Each step is 5 us for a 200 kHz clock. The signal must exceed the debounce time by at least one clock cycle to be detected."
+        },
+        {
+          "name": "auto_block_enable",
+          "lsb": 16,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: disable, 1: enable"
+        }
+      ]
+    },
+    {
+      "name": "AUTO_BLOCK_OUT_CTL",
+      "offset": "0x50",
+      "access": "RW",
+      "description": "configure the key outputs to auto-override and their value",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "REGWEN",
+      "fields": [
+        {
+          "name": "key0_out_sel",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: disable auto-block; 1: enable auto-block"
+        },
+        {
+          "name": "key1_out_sel",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: disable auto-block; 1: enable auto-block"
+        },
+        {
+          "name": "key2_out_sel",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: disable auto-block; 1: enable auto-block"
+        },
+        {
+          "name": "key0_out_value",
+          "lsb": 4,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: override to 1'b0; 1: override to 1'b1"
+        },
+        {
+          "name": "key1_out_value",
+          "lsb": 5,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: override to 1'b0; 1: override to 1'b1"
+        },
+        {
+          "name": "key2_out_value",
+          "lsb": 6,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: override to 1'b0; 1: override to 1'b1"
+        }
+      ]
+    },
+    {
+      "name": "COM_PRE_SEL_CTL_0",
+      "offset": "0x54",
+      "access": "RW",
+      "description": "To define the keys that define the pre-condition of the combo [0]: key0_in_sel [1]: key1_in_sel [2]: key2_in_sel [3]: pwrb_in_sel [4]: ac_present_sel HW will start matching the combo as defined by !!COM_SEL_CTL if this precondition is fulfilled.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "REGWEN",
+      "fields": [
+        {
+          "name": "key0_in_sel_0",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: disable, 1: enable"
+        },
+        {
+          "name": "key1_in_sel_0",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: disable, 1: enable"
+        },
+        {
+          "name": "key2_in_sel_0",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: disable, 1: enable"
+        },
+        {
+          "name": "pwrb_in_sel_0",
+          "lsb": 3,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: disable, 1: enable"
+        },
+        {
+          "name": "ac_present_sel_0",
+          "lsb": 4,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: disable, 1: enable"
+        }
+      ]
+    },
+    {
+      "name": "COM_PRE_SEL_CTL_1",
+      "offset": "0x58",
+      "access": "RW",
+      "description": "To define the keys that define the pre-condition of the combo [0]: key0_in_sel [1]: key1_in_sel [2]: key2_in_sel [3]: pwrb_in_sel [4]: ac_present_sel HW will start matching the combo as defined by !!COM_SEL_CTL if this precondition is fulfilled.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "REGWEN",
+      "fields": [
+        {
+          "name": "key0_in_sel_1",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For sysrst_ctrl1"
+        },
+        {
+          "name": "key1_in_sel_1",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For sysrst_ctrl1"
+        },
+        {
+          "name": "key2_in_sel_1",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For sysrst_ctrl1"
+        },
+        {
+          "name": "pwrb_in_sel_1",
+          "lsb": 3,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For sysrst_ctrl1"
+        },
+        {
+          "name": "ac_present_sel_1",
+          "lsb": 4,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For sysrst_ctrl1"
+        }
+      ]
+    },
+    {
+      "name": "COM_PRE_SEL_CTL_2",
+      "offset": "0x5c",
+      "access": "RW",
+      "description": "To define the keys that define the pre-condition of the combo [0]: key0_in_sel [1]: key1_in_sel [2]: key2_in_sel [3]: pwrb_in_sel [4]: ac_present_sel HW will start matching the combo as defined by !!COM_SEL_CTL if this precondition is fulfilled.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "REGWEN",
+      "fields": [
+        {
+          "name": "key0_in_sel_2",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For sysrst_ctrl2"
+        },
+        {
+          "name": "key1_in_sel_2",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For sysrst_ctrl2"
+        },
+        {
+          "name": "key2_in_sel_2",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For sysrst_ctrl2"
+        },
+        {
+          "name": "pwrb_in_sel_2",
+          "lsb": 3,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For sysrst_ctrl2"
+        },
+        {
+          "name": "ac_present_sel_2",
+          "lsb": 4,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For sysrst_ctrl2"
+        }
+      ]
+    },
+    {
+      "name": "COM_PRE_SEL_CTL_3",
+      "offset": "0x60",
+      "access": "RW",
+      "description": "To define the keys that define the pre-condition of the combo [0]: key0_in_sel [1]: key1_in_sel [2]: key2_in_sel [3]: pwrb_in_sel [4]: ac_present_sel HW will start matching the combo as defined by !!COM_SEL_CTL if this precondition is fulfilled.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "REGWEN",
+      "fields": [
+        {
+          "name": "key0_in_sel_3",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For sysrst_ctrl3"
+        },
+        {
+          "name": "key1_in_sel_3",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For sysrst_ctrl3"
+        },
+        {
+          "name": "key2_in_sel_3",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For sysrst_ctrl3"
+        },
+        {
+          "name": "pwrb_in_sel_3",
+          "lsb": 3,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For sysrst_ctrl3"
+        },
+        {
+          "name": "ac_present_sel_3",
+          "lsb": 4,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For sysrst_ctrl3"
+        }
+      ]
+    },
+    {
+      "name": "COM_PRE_DET_CTL_0",
+      "offset": "0x64",
+      "access": "RW",
+      "description": "To define the duration that the combo pre-condition should be pressed 0-60s, each step is 5us(200KHz clock)",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "REGWEN",
+      "fields": [
+        {
+          "name": "precondition_timer_0",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0-60s, each step is 5us(200KHz clock)"
+        }
+      ]
+    },
+    {
+      "name": "COM_PRE_DET_CTL_1",
+      "offset": "0x68",
+      "access": "RW",
+      "description": "To define the duration that the combo pre-condition should be pressed 0-60s, each step is 5us(200KHz clock)",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "REGWEN",
+      "fields": [
+        {
+          "name": "precondition_timer_1",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For sysrst_ctrl1"
+        }
+      ]
+    },
+    {
+      "name": "COM_PRE_DET_CTL_2",
+      "offset": "0x6c",
+      "access": "RW",
+      "description": "To define the duration that the combo pre-condition should be pressed 0-60s, each step is 5us(200KHz clock)",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "REGWEN",
+      "fields": [
+        {
+          "name": "precondition_timer_2",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For sysrst_ctrl2"
+        }
+      ]
+    },
+    {
+      "name": "COM_PRE_DET_CTL_3",
+      "offset": "0x70",
+      "access": "RW",
+      "description": "To define the duration that the combo pre-condition should be pressed 0-60s, each step is 5us(200KHz clock)",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "REGWEN",
+      "fields": [
+        {
+          "name": "precondition_timer_3",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For sysrst_ctrl3"
+        }
+      ]
+    },
+    {
+      "name": "COM_SEL_CTL_0",
+      "offset": "0x74",
+      "access": "RW",
+      "description": "To define the keys that trigger the combo [0]: key0_in_sel [1]: key1_in_sel [2]: key2_in_sel [3]: pwrb_in_sel [4]: ac_present_sel HW will detect H2L transition in the combo use case.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "REGWEN",
+      "fields": [
+        {
+          "name": "key0_in_sel_0",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: disable, 1: enable"
+        },
+        {
+          "name": "key1_in_sel_0",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: disable, 1: enable"
+        },
+        {
+          "name": "key2_in_sel_0",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: disable, 1: enable"
+        },
+        {
+          "name": "pwrb_in_sel_0",
+          "lsb": 3,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: disable, 1: enable"
+        },
+        {
+          "name": "ac_present_sel_0",
+          "lsb": 4,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: disable, 1: enable"
+        }
+      ]
+    },
+    {
+      "name": "COM_SEL_CTL_1",
+      "offset": "0x78",
+      "access": "RW",
+      "description": "To define the keys that trigger the combo [0]: key0_in_sel [1]: key1_in_sel [2]: key2_in_sel [3]: pwrb_in_sel [4]: ac_present_sel HW will detect H2L transition in the combo use case.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "REGWEN",
+      "fields": [
+        {
+          "name": "key0_in_sel_1",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For sysrst_ctrl1"
+        },
+        {
+          "name": "key1_in_sel_1",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For sysrst_ctrl1"
+        },
+        {
+          "name": "key2_in_sel_1",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For sysrst_ctrl1"
+        },
+        {
+          "name": "pwrb_in_sel_1",
+          "lsb": 3,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For sysrst_ctrl1"
+        },
+        {
+          "name": "ac_present_sel_1",
+          "lsb": 4,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For sysrst_ctrl1"
+        }
+      ]
+    },
+    {
+      "name": "COM_SEL_CTL_2",
+      "offset": "0x7c",
+      "access": "RW",
+      "description": "To define the keys that trigger the combo [0]: key0_in_sel [1]: key1_in_sel [2]: key2_in_sel [3]: pwrb_in_sel [4]: ac_present_sel HW will detect H2L transition in the combo use case.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "REGWEN",
+      "fields": [
+        {
+          "name": "key0_in_sel_2",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For sysrst_ctrl2"
+        },
+        {
+          "name": "key1_in_sel_2",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For sysrst_ctrl2"
+        },
+        {
+          "name": "key2_in_sel_2",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For sysrst_ctrl2"
+        },
+        {
+          "name": "pwrb_in_sel_2",
+          "lsb": 3,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For sysrst_ctrl2"
+        },
+        {
+          "name": "ac_present_sel_2",
+          "lsb": 4,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For sysrst_ctrl2"
+        }
+      ]
+    },
+    {
+      "name": "COM_SEL_CTL_3",
+      "offset": "0x80",
+      "access": "RW",
+      "description": "To define the keys that trigger the combo [0]: key0_in_sel [1]: key1_in_sel [2]: key2_in_sel [3]: pwrb_in_sel [4]: ac_present_sel HW will detect H2L transition in the combo use case.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "REGWEN",
+      "fields": [
+        {
+          "name": "key0_in_sel_3",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For sysrst_ctrl3"
+        },
+        {
+          "name": "key1_in_sel_3",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For sysrst_ctrl3"
+        },
+        {
+          "name": "key2_in_sel_3",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For sysrst_ctrl3"
+        },
+        {
+          "name": "pwrb_in_sel_3",
+          "lsb": 3,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For sysrst_ctrl3"
+        },
+        {
+          "name": "ac_present_sel_3",
+          "lsb": 4,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For sysrst_ctrl3"
+        }
+      ]
+    },
+    {
+      "name": "COM_DET_CTL_0",
+      "offset": "0x84",
+      "access": "RW",
+      "description": "To define the duration that the combo should be pressed 0-60s, each step is 5us(200KHz clock)",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "REGWEN",
+      "fields": [
+        {
+          "name": "detection_timer_0",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0-60s, each step is 5us(200KHz clock)"
+        }
+      ]
+    },
+    {
+      "name": "COM_DET_CTL_1",
+      "offset": "0x88",
+      "access": "RW",
+      "description": "To define the duration that the combo should be pressed 0-60s, each step is 5us(200KHz clock)",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "REGWEN",
+      "fields": [
+        {
+          "name": "detection_timer_1",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For sysrst_ctrl1"
+        }
+      ]
+    },
+    {
+      "name": "COM_DET_CTL_2",
+      "offset": "0x8c",
+      "access": "RW",
+      "description": "To define the duration that the combo should be pressed 0-60s, each step is 5us(200KHz clock)",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "REGWEN",
+      "fields": [
+        {
+          "name": "detection_timer_2",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For sysrst_ctrl2"
+        }
+      ]
+    },
+    {
+      "name": "COM_DET_CTL_3",
+      "offset": "0x90",
+      "access": "RW",
+      "description": "To define the duration that the combo should be pressed 0-60s, each step is 5us(200KHz clock)",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "REGWEN",
+      "fields": [
+        {
+          "name": "detection_timer_3",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For sysrst_ctrl3"
+        }
+      ]
+    },
+    {
+      "name": "COM_OUT_CTL_0",
+      "offset": "0x94",
+      "access": "RW",
+      "description": "To define the actions once the combo is detected [0]: bat_disable [1]: interrupt (to OpenTitan processor) [2]: ec_rst (for Embedded Controller) [3]: rst_req (to OpenTitan reset manager)",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "REGWEN",
+      "fields": [
+        {
+          "name": "bat_disable_0",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: disable, 1: enable"
+        },
+        {
+          "name": "interrupt_0",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: disable, 1: enable"
+        },
+        {
+          "name": "ec_rst_0",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: disable, 1: enable"
+        },
+        {
+          "name": "rst_req_0",
+          "lsb": 3,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: disable, 1: enable"
+        }
+      ]
+    },
+    {
+      "name": "COM_OUT_CTL_1",
+      "offset": "0x98",
+      "access": "RW",
+      "description": "To define the actions once the combo is detected [0]: bat_disable [1]: interrupt (to OpenTitan processor) [2]: ec_rst (for Embedded Controller) [3]: rst_req (to OpenTitan reset manager)",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "REGWEN",
+      "fields": [
+        {
+          "name": "bat_disable_1",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For sysrst_ctrl1"
+        },
+        {
+          "name": "interrupt_1",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For sysrst_ctrl1"
+        },
+        {
+          "name": "ec_rst_1",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For sysrst_ctrl1"
+        },
+        {
+          "name": "rst_req_1",
+          "lsb": 3,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For sysrst_ctrl1"
+        }
+      ]
+    },
+    {
+      "name": "COM_OUT_CTL_2",
+      "offset": "0x9c",
+      "access": "RW",
+      "description": "To define the actions once the combo is detected [0]: bat_disable [1]: interrupt (to OpenTitan processor) [2]: ec_rst (for Embedded Controller) [3]: rst_req (to OpenTitan reset manager)",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "REGWEN",
+      "fields": [
+        {
+          "name": "bat_disable_2",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For sysrst_ctrl2"
+        },
+        {
+          "name": "interrupt_2",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For sysrst_ctrl2"
+        },
+        {
+          "name": "ec_rst_2",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For sysrst_ctrl2"
+        },
+        {
+          "name": "rst_req_2",
+          "lsb": 3,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For sysrst_ctrl2"
+        }
+      ]
+    },
+    {
+      "name": "COM_OUT_CTL_3",
+      "offset": "0xa0",
+      "access": "RW",
+      "description": "To define the actions once the combo is detected [0]: bat_disable [1]: interrupt (to OpenTitan processor) [2]: ec_rst (for Embedded Controller) [3]: rst_req (to OpenTitan reset manager)",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "REGWEN",
+      "fields": [
+        {
+          "name": "bat_disable_3",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For sysrst_ctrl3"
+        },
+        {
+          "name": "interrupt_3",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For sysrst_ctrl3"
+        },
+        {
+          "name": "ec_rst_3",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For sysrst_ctrl3"
+        },
+        {
+          "name": "rst_req_3",
+          "lsb": 3,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For sysrst_ctrl3"
+        }
+      ]
+    },
+    {
+      "name": "COMBO_INTR_STATUS",
+      "offset": "0xa4",
+      "access": "RW1C",
+      "description": "Combo interrupt source. These registers will only be set if the interrupt action is configured in the corresponding !!COM_OUT_CTL register.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "combo0_H2L",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "0: case not detected;1: case detected"
+        },
+        {
+          "name": "combo1_H2L",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "0: case not detected;1: case detected"
+        },
+        {
+          "name": "combo2_H2L",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "0: case not detected;1: case detected"
+        },
+        {
+          "name": "combo3_H2L",
+          "lsb": 3,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "0: case not detected;1: case detected"
+        }
+      ]
+    },
+    {
+      "name": "KEY_INTR_STATUS",
+      "offset": "0xa8",
+      "access": "RW1C",
+      "description": "key interrupt source",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "pwrb_H2L",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "0: case not detected;1: case detected"
+        },
+        {
+          "name": "key0_in_H2L",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "0: case not detected;1: case detected"
+        },
+        {
+          "name": "key1_in_H2L",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "0: case not detected;1: case detected"
+        },
+        {
+          "name": "key2_in_H2L",
+          "lsb": 3,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "0: case not detected;1: case detected"
+        },
+        {
+          "name": "ac_present_H2L",
+          "lsb": 4,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "0: case not detected;1: case detected"
+        },
+        {
+          "name": "ec_rst_l_H2L",
+          "lsb": 5,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "0: case not detected;1: case detected"
+        },
+        {
+          "name": "flash_wp_l_H2L",
+          "lsb": 6,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "0: case not detected;1: case detected"
+        },
+        {
+          "name": "pwrb_L2H",
+          "lsb": 7,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "0: case not detected;1: case detected"
+        },
+        {
+          "name": "key0_in_L2H",
+          "lsb": 8,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "0: case not detected;1: case detected"
+        },
+        {
+          "name": "key1_in_L2H",
+          "lsb": 9,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "0: case not detected;1: case detected"
+        },
+        {
+          "name": "key2_in_L2H",
+          "lsb": 10,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "0: case not detected;1: case detected"
+        },
+        {
+          "name": "ac_present_L2H",
+          "lsb": 11,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "0: case not detected;1: case detected"
+        },
+        {
+          "name": "ec_rst_l_L2H",
+          "lsb": 12,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "0: case not detected;1: case detected"
+        },
+        {
+          "name": "flash_wp_l_L2H",
+          "lsb": 13,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "0: case not detected;1: case detected"
+        }
+      ]
+    }
+  ],
+  "filesets": {
+    "rtl": {
+      "type": "rtl",
+      "files": [
+        "rtl/sysrst_ctrl_reg_pkg.sv",
+        "rtl/sysrst_ctrl_reg_top.sv",
+        "rtl/sysrst_ctrl_pkg.sv",
+        "rtl/sysrst_ctrl_autoblock.sv",
+        "rtl/sysrst_ctrl_comboact.sv",
+        "rtl/sysrst_ctrl_pin.sv",
+        "rtl/sysrst_ctrl_keyintr.sv",
+        "rtl/sysrst_ctrl_detect.sv",
+        "rtl/sysrst_ctrl_combo.sv",
+        "rtl/sysrst_ctrl_ulp.sv",
+        "rtl/sysrst_ctrl_intr.sv",
+        "rtl/sysrst_ctrl.sv"
+      ],
+      "depends": [
+        "lowrisc:virtual_constants:top_pkg",
+        "opentitan-prim",
+        "opentitan-tlul"
+      ]
+    }
+  },
+  "top_module": "sysrst_ctrl"
 }

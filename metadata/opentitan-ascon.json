@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-19T06:12:01Z",
-  "updated": "2026-04-19T06:12:01Z",
+  "updated": "2026-12-06T22:09:23Z",
   "source": {
     "type": "git",
     "url": "https://github.com/lowRISC/opentitan",
@@ -160,24 +160,39 @@
   },
   "dependencies": [
     {
-      "name": "prim_assert",
-      "type": "library",
-      "description": "Assertion library for design verification."
+      "name": "opentitan-edn",
+      "type": "ip",
+      "fileset": "lowrisc:ip:edn_pkg"
     },
     {
-      "name": "tlul_pkg",
-      "type": "bus",
-      "description": "TileLink Ultra-Lite package for bus communication."
+      "name": "opentitan-keymgr-dpe",
+      "type": "ip",
+      "fileset": "lowrisc:ip:keymgr_dpe_pkg"
     },
     {
-      "name": "ascon_pkg",
-      "type": "library",
-      "description": "ASCON package containing cryptographic utilities."
+      "name": "opentitan-lc-ctrl",
+      "type": "ip",
+      "fileset": "lowrisc:ip:lc_ctrl_pkg"
     },
     {
-      "name": "ascon_reg_pkg",
-      "type": "library",
-      "description": "ASCON register package for data structure definitions."
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:lc_sync"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:prim_ascon"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "rtl"
+    },
+    {
+      "name": "opentitan-tlul",
+      "type": "ip",
+      "fileset": "rtl"
     }
   ],
   "test": {
@@ -221,6 +236,27 @@
     },
     "schema": {
       "version": "1.0.0"
+    }
+  },
+  "filesets": {
+    "rtl": {
+      "type": "rtl",
+      "files": [
+        "rtl/ascon_pkg.sv",
+        "rtl/ascon_reg_pkg.sv",
+        "rtl/ascon_reg_top.sv",
+        "rtl/ascon_core.sv",
+        "rtl/ascon.sv"
+      ],
+      "depends": [
+        "opentitan-prim",
+        "lowrisc:prim:prim_ascon",
+        "lowrisc:prim:lc_sync",
+        "opentitan-tlul",
+        "lowrisc:ip:lc_ctrl_pkg",
+        "lowrisc:ip:edn_pkg",
+        "lowrisc:ip:keymgr_dpe_pkg"
+      ]
     }
   }
 }

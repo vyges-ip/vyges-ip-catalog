@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-20T02:05:31Z",
-  "updated": "2026-06-09T21:40:43Z",
+  "updated": "2026-12-06T22:09:23Z",
   "source": {
     "type": "git",
     "url": "https://github.com/lowRISC/opentitan",
@@ -106,19 +106,114 @@
   },
   "dependencies": [
     {
-      "name": "prim_secded_pkg",
-      "type": "library",
-      "description": "Package for SECDED error correction."
+      "name": "opentitan-edn",
+      "type": "ip",
+      "fileset": "lowrisc:ip:edn_pkg"
     },
     {
-      "name": "prim_subreg_pkg",
-      "type": "library",
-      "description": "Package for register access specifications."
+      "name": "opentitan-lc-ctrl",
+      "type": "ip",
+      "fileset": "lowrisc:ip:lc_ctrl_pkg"
     },
     {
-      "name": "prim_count_pkg",
-      "type": "library",
-      "description": "Package for counting and action masks."
+      "name": "lowrisc:prim:and2",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:prim:buf",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:prim:clock_gating",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:prim:clock_inv",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:prim:clock_mux2",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:prim:const",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:prim:const_sec",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:prim:flop",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:prim:flop_2sync",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:prim:flop_en",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:prim:flop_no_rst",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:prim:inv",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:prim:pad_wrapper",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:prim:ram_1p",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:prim:ram_1p_pkg",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:prim:ram_1r1w",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:prim:ram_1r1w_pkg",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:prim:ram_2p",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:prim:ram_2p_pkg",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:prim:rom",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:prim:rom_pkg",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:prim:rst_sync",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:prim:xnor2",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:prim:xor2",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:virtual_constants:top_racl_pkg",
+      "type": "virtual"
     }
   ],
   "test": {
@@ -162,6 +257,837 @@
     },
     "schema": {
       "version": "1.0.0"
+    }
+  },
+  "filesets": {
+    "rtl": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_clock_gating_sync.sv",
+        "rtl/prim_hpc2.sv",
+        "rtl/prim_hpc3.sv",
+        "rtl/prim_sram_arbiter.sv",
+        "rtl/prim_slicer.sv",
+        "rtl/prim_sync_reqack_data.sv",
+        "rtl/prim_sync_slow_fast.sv",
+        "rtl/prim_keccak.sv",
+        "rtl/prim_packer.sv",
+        "rtl/prim_packer_fifo.sv",
+        "rtl/prim_gate_gen.sv",
+        "rtl/prim_filter.sv",
+        "rtl/prim_filter_ctr.sv",
+        "rtl/prim_flop_x.sv",
+        "rtl/prim_intr_hw.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:assert",
+        "lowrisc:prim:util",
+        "lowrisc:prim:diff_decode",
+        "lowrisc:prim:pad_wrapper",
+        "lowrisc:prim:clock_mux2",
+        "lowrisc:prim:clock_inv",
+        "lowrisc:prim:clock_gating",
+        "lowrisc:prim:const",
+        "lowrisc:prim:const_sec",
+        "lowrisc:prim:buf",
+        "lowrisc:prim:flop",
+        "lowrisc:prim:flop_en",
+        "lowrisc:prim:flop_2sync",
+        "lowrisc:prim:flop_no_rst",
+        "lowrisc:prim:rst_sync",
+        "lowrisc:prim:pulse_sync",
+        "lowrisc:prim:sync_reqack",
+        "lowrisc:prim:arbiter",
+        "lowrisc:prim:count",
+        "lowrisc:prim:fifo",
+        "lowrisc:prim:alert",
+        "lowrisc:prim:esc",
+        "lowrisc:prim:subreg",
+        "lowrisc:prim:cipher_pkg",
+        "lowrisc:prim:cipher",
+        "lowrisc:prim:xor2",
+        "lowrisc:prim:xnor2",
+        "lowrisc:prim:and2",
+        "lowrisc:prim:inv",
+        "lowrisc:prim:reg_we_check",
+        "lowrisc:prim:sha2"
+      ]
+    },
+    "lowrisc:prim:alert": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_alert_pkg.sv",
+        "rtl/prim_alert_receiver.sv",
+        "rtl/prim_alert_sender.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:assert",
+        "lowrisc:prim:diff_decode",
+        "lowrisc:prim:sec_anchor",
+        "lowrisc:prim:mubi_pkg"
+      ]
+    },
+    "lowrisc:prim:alert_to_diff": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_alert_to_diff.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:diff_encode",
+        "lowrisc:prim:alert",
+        "lowrisc:prim:mubi_pkg"
+      ]
+    },
+    "lowrisc:prim:arbiter": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_arbiter_fixed.sv",
+        "rtl/prim_arbiter_ppc.sv",
+        "rtl/prim_arbiter_tree.sv",
+        "rtl/prim_arbiter_tree_dup.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:util",
+        "lowrisc:prim:assert",
+        "lowrisc:prim:buf",
+        "lowrisc:prim:leading_one_ppc"
+      ]
+    },
+    "lowrisc:prim:prim_ascon": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_ascon_round.sv",
+        "rtl/prim_ascon_sbox.sv",
+        "rtl/prim_ascon_pkg.sv",
+        "rtl/prim_ascon_duplex.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:sparse_fsm",
+        "lowrisc:prim:assert",
+        "lowrisc:prim:count",
+        "lowrisc:prim:mubi_pkg"
+      ]
+    },
+    "lowrisc:prim:assert": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_assert.sv",
+        "rtl/prim_assert_dummy_macros.svh",
+        "rtl/prim_assert_yosys_macros.svh",
+        "rtl/prim_assert_standard_macros.svh",
+        "rtl/prim_assert_sec_cm.svh",
+        "rtl/prim_flop_macros.sv"
+      ],
+      "incdirs": [
+        "rtl"
+      ]
+    },
+    "lowrisc:prim:blanker": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_blanker.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:and2"
+      ]
+    },
+    "lowrisc:prim:cdc_rand_delay": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_cdc_rand_delay.sv"
+      ]
+    },
+    "lowrisc:prim:cipher": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_subst_perm.sv",
+        "rtl/prim_present.sv",
+        "rtl/prim_prince.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:assert",
+        "lowrisc:prim:cipher_pkg"
+      ]
+    },
+    "lowrisc:prim:cipher_pkg": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_cipher_pkg.sv"
+      ]
+    },
+    "lowrisc:prim:measure": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_clock_meas.sv",
+        "rtl/prim_clock_timeout.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:flop_2sync",
+        "lowrisc:prim:assert",
+        "lowrisc:prim:flop",
+        "lowrisc:prim:pulse_sync",
+        "lowrisc:prim:sync_reqack",
+        "lowrisc:prim:util"
+      ]
+    },
+    "lowrisc:prim:count": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_count_pkg.sv",
+        "rtl/prim_count.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:assert",
+        "lowrisc:prim:flop"
+      ]
+    },
+    "lowrisc:prim:crc32": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_crc32.sv"
+      ]
+    },
+    "lowrisc:prim:diff_decode": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_diff_decode.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:assert",
+        "lowrisc:prim:util",
+        "lowrisc:prim:flop_2sync",
+        "lowrisc:prim:xnor2"
+      ]
+    },
+    "lowrisc:prim:diff_encode": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_diff_encode.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:flop",
+        "lowrisc:prim:sec_anchor"
+      ]
+    },
+    "lowrisc:prim:diff_to_alert": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_diff_to_alert.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:flop_2sync",
+        "lowrisc:prim:alert",
+        "lowrisc:prim:sec_anchor"
+      ]
+    },
+    "lowrisc:prim:prim_dom_and_2share": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_dom_and_2share.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:assert",
+        "lowrisc:prim:flop_en",
+        "lowrisc:prim:xor2"
+      ]
+    },
+    "lowrisc:prim:double_lfsr": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_double_lfsr.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:assert",
+        "lowrisc:prim:lfsr",
+        "lowrisc:prim:buf"
+      ]
+    },
+    "lowrisc:prim:edge_detector": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_edge_detector.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:flop_2sync"
+      ]
+    },
+    "lowrisc:prim:edn_req": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_edn_req.sv"
+      ],
+      "depends": [
+        "rtl",
+        "lowrisc:prim:assert",
+        "lowrisc:ip:edn_pkg",
+        "lowrisc:prim:alert"
+      ]
+    },
+    "lowrisc:prim:esc": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_esc_pkg.sv",
+        "rtl/prim_esc_receiver.sv",
+        "rtl/prim_esc_sender.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:assert",
+        "lowrisc:prim:diff_decode",
+        "lowrisc:prim:buf",
+        "lowrisc:prim:count",
+        "lowrisc:prim:sec_anchor"
+      ]
+    },
+    "lowrisc:prim:fifo": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_fifo_async_sram_adapter.sv",
+        "rtl/prim_fifo_async_simple.sv",
+        "rtl/prim_fifo_async.sv",
+        "rtl/prim_fifo_sync.sv",
+        "rtl/prim_fifo_sync_cnt.sv",
+        "rtl/prim_fifo_sync_redundant.sv",
+        "rtl/prim_fifo_assert.svh"
+      ],
+      "incdirs": [
+        "rtl"
+      ],
+      "depends": [
+        "lowrisc:prim:assert",
+        "lowrisc:prim:util",
+        "lowrisc:prim:flop",
+        "lowrisc:prim:flop_2sync",
+        "lowrisc:prim:count",
+        "lowrisc:prim:sync_reqack"
+      ]
+    },
+    "lowrisc:prim:gf_mult": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_gf_mult.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:assert"
+      ]
+    },
+    "lowrisc:prim:lc_and_hardened": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_lc_and_hardened.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:assert",
+        "lowrisc:prim:lc_sync",
+        "lowrisc:ip:lc_ctrl_pkg"
+      ]
+    },
+    "lowrisc:prim:lc_combine": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_lc_combine.sv"
+      ],
+      "depends": [
+        "lowrisc:ip:lc_ctrl_pkg"
+      ]
+    },
+    "lowrisc:prim:lc_dec": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_lc_dec.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:buf",
+        "lowrisc:ip:lc_ctrl_pkg"
+      ]
+    },
+    "lowrisc:prim:lc_or_hardened": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_lc_or_hardened.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:assert",
+        "lowrisc:prim:lc_sync",
+        "lowrisc:ip:lc_ctrl_pkg"
+      ]
+    },
+    "lowrisc:prim:lc_sender": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_lc_sender.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:sec_anchor",
+        "lowrisc:ip:lc_ctrl_pkg"
+      ]
+    },
+    "lowrisc:prim:lc_sync": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_lc_sync.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:assert",
+        "lowrisc:prim:flop_2sync",
+        "lowrisc:prim:sec_anchor",
+        "lowrisc:ip:lc_ctrl_pkg"
+      ]
+    },
+    "lowrisc:prim:leading_one_ppc": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_leading_one_ppc.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:util"
+      ]
+    },
+    "lowrisc:prim:lfsr": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_lfsr.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:assert",
+        "lowrisc:prim:cipher_pkg"
+      ]
+    },
+    "lowrisc:prim:macros": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_macros.svh"
+      ],
+      "incdirs": [
+        "rtl"
+      ]
+    },
+    "lowrisc:prim:max_tree": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_max_tree.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:assert"
+      ]
+    },
+    "lowrisc:prim:msb_extend": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_msb_extend.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:assert"
+      ]
+    },
+    "lowrisc:prim:mubi": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_mubi4_sender.sv",
+        "rtl/prim_mubi4_sync.sv",
+        "rtl/prim_mubi4_dec.sv",
+        "rtl/prim_mubi8_sender.sv",
+        "rtl/prim_mubi8_sync.sv",
+        "rtl/prim_mubi8_dec.sv",
+        "rtl/prim_mubi12_sender.sv",
+        "rtl/prim_mubi12_sync.sv",
+        "rtl/prim_mubi12_dec.sv",
+        "rtl/prim_mubi16_sender.sv",
+        "rtl/prim_mubi16_sync.sv",
+        "rtl/prim_mubi16_dec.sv",
+        "rtl/prim_mubi20_sender.sv",
+        "rtl/prim_mubi20_sync.sv",
+        "rtl/prim_mubi20_dec.sv",
+        "rtl/prim_mubi24_sender.sv",
+        "rtl/prim_mubi24_sync.sv",
+        "rtl/prim_mubi24_dec.sv",
+        "rtl/prim_mubi28_sender.sv",
+        "rtl/prim_mubi28_sync.sv",
+        "rtl/prim_mubi28_dec.sv",
+        "rtl/prim_mubi32_sender.sv",
+        "rtl/prim_mubi32_sync.sv",
+        "rtl/prim_mubi32_dec.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:assert",
+        "lowrisc:prim:buf",
+        "lowrisc:prim:flop",
+        "lowrisc:prim:flop_2sync",
+        "lowrisc:prim:xor2",
+        "lowrisc:prim:sec_anchor",
+        "lowrisc:prim:mubi_pkg"
+      ]
+    },
+    "lowrisc:prim:mubi_pkg": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_mubi_pkg.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:assert"
+      ]
+    },
+    "lowrisc:prim:multibit_sync": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_multibit_sync.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:assert",
+        "lowrisc:prim:flop_2sync"
+      ]
+    },
+    "lowrisc:prim:onehot": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_onehot_enc.sv",
+        "rtl/prim_onehot_mux.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:assert",
+        "lowrisc:prim:and2"
+      ]
+    },
+    "lowrisc:prim:onehot_check": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_onehot_check.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:assert"
+      ]
+    },
+    "lowrisc:prim:pad_wrapper_pkg": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_pad_wrapper_pkg.sv"
+      ]
+    },
+    "lowrisc:prim:pulse_sync": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_pulse_sync.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:assert",
+        "lowrisc:prim:flop_2sync"
+      ]
+    },
+    "lowrisc:prim:racl_error_arb": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_racl_error_arb.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:arbiter",
+        "lowrisc:virtual_constants:top_racl_pkg"
+      ]
+    },
+    "lowrisc:prim:ram_1p_adv": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_ram_1p_adv.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:assert",
+        "lowrisc:prim:util",
+        "lowrisc:prim:buf",
+        "lowrisc:prim:flop",
+        "lowrisc:prim:mubi_pkg",
+        "lowrisc:prim:secded",
+        "lowrisc:prim:ram_1p",
+        "lowrisc:prim:ram_1p_pkg"
+      ]
+    },
+    "lowrisc:prim:ram_1p_scr": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_ram_1p_scr.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:assert",
+        "lowrisc:prim:util",
+        "lowrisc:prim:mubi_pkg",
+        "lowrisc:prim:ram_1p_adv",
+        "lowrisc:prim:buf",
+        "lowrisc:prim:flop",
+        "lowrisc:prim:cipher",
+        "lowrisc:prim:util_get_scramble_params",
+        "lowrisc:prim:ram_1p_pkg"
+      ]
+    },
+    "lowrisc:prim:ram_1r1w_adv": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_ram_1r1w_adv.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:ram_1r1w_async_adv",
+        "lowrisc:prim:util",
+        "lowrisc:prim:ram_1r1w_pkg"
+      ]
+    },
+    "lowrisc:prim:ram_1r1w_async_adv": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_ram_1r1w_async_adv.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:assert",
+        "lowrisc:prim:util",
+        "lowrisc:prim:secded",
+        "lowrisc:prim:ram_1r1w",
+        "lowrisc:prim:ram_1r1w_pkg"
+      ]
+    },
+    "lowrisc:prim:ram_2p_adv": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_ram_2p_adv.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:ram_2p_async_adv",
+        "lowrisc:prim:util",
+        "lowrisc:prim:ram_2p_pkg"
+      ]
+    },
+    "lowrisc:prim:ram_2p_async_adv": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_ram_2p_async_adv.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:assert",
+        "lowrisc:prim:util",
+        "lowrisc:prim:secded",
+        "lowrisc:prim:ram_2p",
+        "lowrisc:prim:ram_2p_pkg"
+      ]
+    },
+    "lowrisc:prim:reg_we_check": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_reg_we_check.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:util",
+        "lowrisc:prim:buf",
+        "lowrisc:prim:onehot_check"
+      ]
+    },
+    "lowrisc:prim:rom_adv": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_rom_adv.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:assert",
+        "lowrisc:prim:rom",
+        "lowrisc:prim:rom_pkg"
+      ]
+    },
+    "lowrisc:prim:sdc_example": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_sdc_example.sv"
+      ],
+      "depends": [
+        "lowrisc:ip:lc_ctrl_pkg",
+        "lowrisc:prim:clock_gating",
+        "lowrisc:prim:lc_sender",
+        "lowrisc:prim:lc_sync",
+        "lowrisc:prim:and2",
+        "lowrisc:prim:buf",
+        "lowrisc:prim:clock_mux2",
+        "lowrisc:prim:const",
+        "lowrisc:prim:const_sec",
+        "lowrisc:prim:flop",
+        "lowrisc:prim:flop_en",
+        "lowrisc:prim:flop_no_rst",
+        "lowrisc:prim:inv",
+        "lowrisc:prim:mubi",
+        "lowrisc:prim:mubi_pkg",
+        "lowrisc:prim:xnor2",
+        "lowrisc:prim:xor2"
+      ]
+    },
+    "lowrisc:prim:sec_anchor": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_sec_anchor_buf.sv",
+        "rtl/prim_sec_anchor_const.sv",
+        "rtl/prim_sec_anchor_flop.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:buf",
+        "lowrisc:prim:const_sec",
+        "lowrisc:prim:flop"
+      ]
+    },
+    "lowrisc:prim:secded": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_secded_pkg.sv",
+        "rtl/prim_secded_22_16_dec.sv",
+        "rtl/prim_secded_22_16_enc.sv",
+        "rtl/prim_secded_28_22_dec.sv",
+        "rtl/prim_secded_28_22_enc.sv",
+        "rtl/prim_secded_39_32_dec.sv",
+        "rtl/prim_secded_39_32_enc.sv",
+        "rtl/prim_secded_64_57_dec.sv",
+        "rtl/prim_secded_64_57_enc.sv",
+        "rtl/prim_secded_72_64_dec.sv",
+        "rtl/prim_secded_72_64_enc.sv",
+        "rtl/prim_secded_137_128_dec.sv",
+        "rtl/prim_secded_137_128_enc.sv",
+        "rtl/prim_secded_hamming_22_16_dec.sv",
+        "rtl/prim_secded_hamming_22_16_enc.sv",
+        "rtl/prim_secded_hamming_39_32_dec.sv",
+        "rtl/prim_secded_hamming_39_32_enc.sv",
+        "rtl/prim_secded_hamming_72_64_dec.sv",
+        "rtl/prim_secded_hamming_72_64_enc.sv",
+        "rtl/prim_secded_hamming_76_68_dec.sv",
+        "rtl/prim_secded_hamming_76_68_enc.sv",
+        "rtl/prim_secded_hamming_137_128_dec.sv",
+        "rtl/prim_secded_hamming_137_128_enc.sv",
+        "rtl/prim_secded_inv_22_16_dec.sv",
+        "rtl/prim_secded_inv_22_16_enc.sv",
+        "rtl/prim_secded_inv_28_22_dec.sv",
+        "rtl/prim_secded_inv_28_22_enc.sv",
+        "rtl/prim_secded_inv_39_32_dec.sv",
+        "rtl/prim_secded_inv_39_32_enc.sv",
+        "rtl/prim_secded_inv_64_57_dec.sv",
+        "rtl/prim_secded_inv_64_57_enc.sv",
+        "rtl/prim_secded_inv_72_64_dec.sv",
+        "rtl/prim_secded_inv_72_64_enc.sv",
+        "rtl/prim_secded_inv_137_128_dec.sv",
+        "rtl/prim_secded_inv_137_128_enc.sv",
+        "rtl/prim_secded_inv_hamming_22_16_dec.sv",
+        "rtl/prim_secded_inv_hamming_22_16_enc.sv",
+        "rtl/prim_secded_inv_hamming_39_32_dec.sv",
+        "rtl/prim_secded_inv_hamming_39_32_enc.sv",
+        "rtl/prim_secded_inv_hamming_72_64_dec.sv",
+        "rtl/prim_secded_inv_hamming_72_64_enc.sv",
+        "rtl/prim_secded_inv_hamming_76_68_dec.sv",
+        "rtl/prim_secded_inv_hamming_76_68_enc.sv",
+        "rtl/prim_secded_inv_hamming_137_128_dec.sv",
+        "rtl/prim_secded_inv_hamming_137_128_enc.sv",
+        "rtl/prim_secded_inc.svh"
+      ],
+      "incdirs": [
+        "rtl"
+      ]
+    },
+    "lowrisc:prim:sha2": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_sha2_pad.sv",
+        "rtl/prim_sha2.sv",
+        "rtl/prim_sha2_32.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:assert",
+        "lowrisc:prim:sha2_pkg"
+      ]
+    },
+    "lowrisc:prim:sha2_pkg": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_sha2_pkg.sv"
+      ]
+    },
+    "lowrisc:prim:sparse_fsm": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_sparse_fsm_flop.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:assert",
+        "lowrisc:prim:flop"
+      ]
+    },
+    "lowrisc:prim:subreg": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_subreg_pkg.sv",
+        "rtl/prim_reg_cdc.sv",
+        "rtl/prim_reg_cdc_arb.sv",
+        "rtl/prim_subreg.sv",
+        "rtl/prim_subreg_arb.sv",
+        "rtl/prim_subreg_ext.sv",
+        "rtl/prim_subreg_shadow.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:assert",
+        "lowrisc:prim:pulse_sync",
+        "lowrisc:prim:sync_reqack",
+        "lowrisc:prim:mubi_pkg"
+      ]
+    },
+    "lowrisc:prim:sum_tree": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_sum_tree.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:assert"
+      ]
+    },
+    "lowrisc:prim:sync_reqack": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_sync_reqack.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:assert",
+        "lowrisc:prim:flop_2sync"
+      ]
+    },
+    "lowrisc:prim:trivium": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_trivium_pkg.sv",
+        "rtl/prim_trivium.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:assert",
+        "lowrisc:prim:util"
+      ]
+    },
+    "lowrisc:prim:util": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_util_pkg.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:assert"
+      ]
+    },
+    "lowrisc:prim:util_get_scramble_params": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_util_get_scramble_params.svh"
+      ],
+      "incdirs": [
+        "rtl"
+      ]
+    },
+    "lowrisc:prim:util_memload": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_util_memload.svh"
+      ],
+      "incdirs": [
+        "rtl"
+      ]
+    },
+    "lowrisc:prim:xoshiro256pp": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_xoshiro256pp.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:assert"
+      ]
     }
   }
 }

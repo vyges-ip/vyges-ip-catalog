@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-19T06:12:44Z",
-  "updated": "2026-04-19T06:12:44Z",
+  "updated": "2026-12-06T22:09:23Z",
   "source": {
     "type": "git",
     "url": "https://github.com/lowRISC/opentitan",
@@ -226,29 +226,38 @@
   },
   "dependencies": [
     {
-      "name": "prim_alert_pkg",
-      "type": "library",
-      "description": "Primary alert package for alert signal handling."
+      "name": "opentitan-lc-ctrl",
+      "type": "ip",
+      "fileset": "lowrisc:ip:lc_ctrl_pkg"
     },
     {
-      "name": "lc_ctrl_pkg",
-      "type": "library",
-      "description": "Lifecycle controller package for lifecycle state management."
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:edge_detector"
     },
     {
-      "name": "tlul_pkg",
-      "type": "library",
-      "description": "TL-UL protocol package for bus communication."
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:mubi"
     },
     {
-      "name": "pwrmgr_pkg",
-      "type": "library",
-      "description": "Power manager package for boot status signals."
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "rtl"
     },
     {
-      "name": "rom_ctrl_pkg",
-      "type": "library",
-      "description": "ROM controller package for boot continuation signals."
+      "name": "opentitan-rom-ctrl",
+      "type": "ip",
+      "fileset": "lowrisc:ip:rom_ctrl_pkg"
+    },
+    {
+      "name": "opentitan-tlul",
+      "type": "ip",
+      "fileset": "rtl"
+    },
+    {
+      "name": "lowrisc:prim:flop_en",
+      "type": "virtual"
     }
   ],
   "test": {
@@ -293,6 +302,44 @@
     },
     "schema": {
       "version": "1.0.0"
+    }
+  },
+  "filesets": {
+    "rtl": {
+      "type": "rtl",
+      "files": [
+        "rtl/soc_dbg_ctrl_reg_pkg.sv",
+        "rtl/soc_dbg_ctrl_core_reg_top.sv",
+        "rtl/soc_dbg_ctrl_jtag_reg_top.sv",
+        "rtl/soc_dbg_ctrl.sv"
+      ],
+      "depends": [
+        "opentitan-prim",
+        "opentitan-tlul",
+        "lowrisc:ip:rom_ctrl_pkg",
+        "lowrisc:ip:soc_dbg_ctrl_pkg",
+        "lowrisc:ip:lc_ctrl_pkg"
+      ]
+    },
+    "lowrisc:ip:soc_dbg_ctrl_decode": {
+      "type": "rtl",
+      "files": [
+        "rtl/soc_dbg_ctrl_decode.sv"
+      ],
+      "depends": [
+        "lowrisc:ip:soc_dbg_ctrl_pkg",
+        "lowrisc:prim:flop_en",
+        "lowrisc:prim:edge_detector"
+      ]
+    },
+    "lowrisc:ip:soc_dbg_ctrl_pkg": {
+      "type": "rtl",
+      "files": [
+        "rtl/soc_dbg_ctrl_pkg.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:mubi"
+      ]
     }
   }
 }

@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-19T06:12:26Z",
-  "updated": "2026-04-19T06:12:26Z",
+  "updated": "2026-12-06T22:09:23Z",
   "source": {
     "type": "git",
     "url": "https://github.com/lowRISC/opentitan",
@@ -166,14 +166,14 @@
   },
   "dependencies": [
     {
-      "name": "lc_ctrl_state_pkg",
-      "type": "library",
-      "description": "Lifecycle control state package for OTP lifecycle management."
+      "name": "opentitan-keymgr-dpe",
+      "type": "ip",
+      "fileset": "lowrisc:ip:keymgr_dpe_pkg"
     },
     {
-      "name": "lc_ctrl_pkg",
-      "type": "library",
-      "description": "Lifecycle control package for OTP lifecycle management."
+      "name": "opentitan-lc-ctrl",
+      "type": "ip",
+      "fileset": "lowrisc:ip:lc_ctrl_pkg"
     }
   ],
   "test": {
@@ -216,6 +216,18 @@
     },
     "schema": {
       "version": "1.0.0"
+    }
+  },
+  "filesets": {
+    "lowrisc:ip:otp_ctrl_pkg": {
+      "type": "rtl",
+      "files": [
+        "rtl/otp_ctrl_pkg.sv"
+      ],
+      "depends": [
+        "lowrisc:ip:lc_ctrl_pkg",
+        "lowrisc:ip:keymgr_dpe_pkg"
+      ]
     }
   }
 }

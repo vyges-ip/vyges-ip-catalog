@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-19T06:12:20Z",
-  "updated": "2026-04-19T06:12:20Z",
+  "updated": "2026-12-06T22:33:39Z",
   "source": {
     "type": "git",
     "url": "https://github.com/lowRISC/opentitan",
@@ -182,9 +182,74 @@
   },
   "dependencies": [
     {
-      "name": "ibex_pkg",
-      "type": "library",
-      "description": "Package containing Ibex-specific types and constants."
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:assert"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:count"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:fifo"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:lfsr"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:mubi"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:onehot"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:ram_1p_scr"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:secded"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:util"
+    },
+    {
+      "name": "opentitan-prim-generic",
+      "type": "ip",
+      "fileset": "rtl"
+    },
+    {
+      "name": "lowrisc:prim:and2",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:prim:buf",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:prim:clock_gating",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:prim:clock_mux2",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:prim:flop",
+      "type": "virtual"
     }
   ],
   "test": {
@@ -226,6 +291,124 @@
     },
     "schema": {
       "version": "1.0.0"
+    }
+  },
+  "filesets": {
+    "lowrisc:ibex:ibex_core": {
+      "type": "rtl",
+      "files": [
+        "rtl/ibex_cheriot_ex.sv",
+        "rtl/ibex_alu.sv",
+        "rtl/ibex_branch_predict.sv",
+        "rtl/ibex_compressed_decoder.sv",
+        "rtl/ibex_controller.sv",
+        "rtl/ibex_cs_registers.sv",
+        "rtl/ibex_csr.sv",
+        "rtl/ibex_counter.sv",
+        "rtl/ibex_decoder.sv",
+        "rtl/ibex_ex_block.sv",
+        "rtl/ibex_fetch_fifo.sv",
+        "rtl/ibex_id_stage.sv",
+        "rtl/ibex_if_stage.sv",
+        "rtl/ibex_load_store_unit.sv",
+        "rtl/ibex_multdiv_fast.sv",
+        "rtl/ibex_multdiv_slow.sv",
+        "rtl/ibex_prefetch_buffer.sv",
+        "rtl/ibex_pmp.sv",
+        "rtl/ibex_wb_stage.sv",
+        "rtl/ibex_dummy_instr.sv",
+        "rtl/ibex_core.sv",
+        "rtl/dv_fcov_macros.svh"
+      ],
+      "depends": [
+        "lowrisc:prim:assert",
+        "lowrisc:prim:clock_gating",
+        "lowrisc:prim:lfsr",
+        "lowrisc:prim:mubi",
+        "lowrisc:ibex:ibex_pkg",
+        "lowrisc:ibex:ibex_icache"
+      ],
+      "incdirs": [
+        "rtl"
+      ]
+    },
+    "lowrisc:ibex:ibex_icache": {
+      "type": "rtl",
+      "files": [
+        "rtl/ibex_icache.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:secded",
+        "lowrisc:prim:assert",
+        "lowrisc:ibex:ibex_pkg"
+      ]
+    },
+    "lowrisc:ibex:ibex_multdiv": {
+      "type": "rtl",
+      "files": [
+        "rtl/ibex_multdiv_fast.sv",
+        "rtl/ibex_multdiv_slow.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:assert",
+        "lowrisc:ibex:ibex_pkg"
+      ]
+    },
+    "lowrisc:ibex:ibex_pkg": {
+      "type": "rtl",
+      "files": [
+        "rtl/ibex_pkg.sv",
+        "rtl/ibex_cheriot_pkg.sv"
+      ]
+    },
+    "lowrisc:ibex:ibex_top": {
+      "type": "rtl",
+      "files": [
+        "rtl/ibex_register_file_ff.sv",
+        "rtl/ibex_register_file_fpga.sv",
+        "rtl/ibex_register_file_latch.sv",
+        "rtl/ibex_trvk.sv",
+        "rtl/ibex_lockstep.sv",
+        "rtl/ibex_top.sv"
+      ],
+      "depends": [
+        "lowrisc:ibex:ibex_pkg",
+        "lowrisc:ibex:ibex_core",
+        "lowrisc:prim:and2",
+        "lowrisc:prim:assert",
+        "lowrisc:prim:buf",
+        "lowrisc:prim:clock_mux2",
+        "lowrisc:prim:count",
+        "lowrisc:prim:flop",
+        "lowrisc:prim:mubi",
+        "lowrisc:prim:ram_1p_scr",
+        "lowrisc:prim:onehot",
+        "lowrisc:prim:util",
+        "lowrisc:prim:fifo",
+        "lowrisc:prim:secded"
+      ]
+    },
+    "lowrisc:ibex:ibex_top_tracing": {
+      "type": "rtl",
+      "files": [
+        "rtl/ibex_top_tracing.sv"
+      ],
+      "depends": [
+        "lowrisc:ibex:ibex_top",
+        "lowrisc:ibex:ibex_tracer",
+        "opentitan-prim-generic"
+      ]
+    },
+    "lowrisc:ibex:ibex_tracer": {
+      "type": "rtl",
+      "files": [
+        "rtl/ibex_tracer_pkg.sv",
+        "rtl/ibex_tracer.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:assert",
+        "lowrisc:ibex:ibex_pkg"
+      ]
     }
   }
 }

@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-20T01:20:51Z",
-  "updated": "2026-04-20T01:20:51Z",
+  "updated": "2026-12-06T22:09:23Z",
   "source": {
     "type": "git",
     "url": "https://github.com/lowRISC/opentitan",
@@ -50,43 +50,11 @@
       "description": "Active-low reset signal"
     },
     {
-      "type": "bus",
-      "direction": "slave",
-      "protocol": "TL-UL",
-      "port": "tl_i",
-      "width": 32,
-      "description": "TileLink UL host-to-device interface"
-    },
-    {
-      "type": "bus",
-      "direction": "master",
-      "protocol": "TL-UL",
-      "port": "tl_o",
-      "width": 32,
-      "description": "TileLink UL device-to-host interface"
-    },
-    {
-      "type": "data",
-      "direction": "output",
-      "protocol": "custom",
-      "port": "reg2hw",
-      "width": 32,
-      "description": "DMA register-to-hardware interface for write operations"
-    },
-    {
-      "type": "data",
-      "direction": "input",
-      "protocol": "custom",
-      "port": "hw2reg",
-      "width": 32,
-      "description": "DMA hardware-to-register interface for read operations"
-    },
-    {
       "type": "data",
       "direction": "input",
       "protocol": "custom",
       "port": "racl_policies_i",
-      "width": 63,
+      "width": 4,
       "description": "RACL policy vector input"
     },
     {
@@ -94,16 +62,158 @@
       "direction": "output",
       "protocol": "custom",
       "port": "racl_error_o",
-      "width": 1,
+      "width": 37,
       "description": "RACL error log output"
     },
     {
       "type": "interrupt",
       "direction": "output",
-      "protocol": "custom",
-      "port": "intg_err_o",
+      "protocol": "level",
+      "port": "intr_dma_done_o",
       "width": 1,
-      "description": "Integrity check error output"
+      "description": "DMA operation has been completed. (status interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_dma_chunk_done_o",
+      "width": 1,
+      "description": "Indicates the transfer of a single chunk has been completed. (status interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_dma_error_o",
+      "width": 1,
+      "description": "DMA error has occurred. DMA_STATUS.error_code register shows the details. (status interrupt)"
+    },
+    {
+      "name": "scanmode_i",
+      "type": "signal",
+      "direction": "input",
+      "description": "Scan mode (test)",
+      "signals": [
+        {
+          "name": "scanmode_i",
+          "direction": "input",
+          "width": 4
+        }
+      ]
+    },
+    {
+      "name": "alerts",
+      "type": "alert",
+      "protocol": "prim_alert",
+      "description": "Alert senders: fatal_fault",
+      "signals": [
+        {
+          "name": "alert_rx_i",
+          "direction": "input",
+          "width": 4
+        },
+        {
+          "name": "alert_tx_o",
+          "direction": "output",
+          "width": 2
+        }
+      ]
+    },
+    {
+      "name": "lsio_trigger",
+      "type": "signal",
+      "protocol": "dma_pkg::lsio_trigger",
+      "description": "uni rcv",
+      "signals": [
+        {
+          "name": "lsio_trigger_i",
+          "direction": "input",
+          "width": 11
+        }
+      ]
+    },
+    {
+      "name": "sys",
+      "type": "signal",
+      "protocol": "dma_pkg::sys",
+      "description": "SoC System Bus (requests and responses), synchronous",
+      "signals": [
+        {
+          "name": "sys_i",
+          "direction": "input",
+          "width": 40
+        },
+        {
+          "name": "sys_o",
+          "direction": "output",
+          "width": 184
+        }
+      ]
+    },
+    {
+      "name": "ctn_tl_h2d",
+      "type": "signal",
+      "protocol": "tlul_pkg::tl_h2d",
+      "description": "TL-UL host port for egress into CTN (request part), synchronous",
+      "signals": [
+        {
+          "name": "ctn_tl_h2d_o",
+          "direction": "output",
+          "width": 109
+        }
+      ]
+    },
+    {
+      "name": "ctn_tl_d2h",
+      "type": "signal",
+      "protocol": "tlul_pkg::tl_d2h",
+      "description": "TL-UL host port for egress into CTN (response part), synchronous",
+      "signals": [
+        {
+          "name": "ctn_tl_d2h_i",
+          "direction": "input",
+          "width": 66
+        }
+      ]
+    },
+    {
+      "name": "host_tl_h",
+      "type": "bus",
+      "protocol": "TL-UL",
+      "direction": "master",
+      "description": "TL-UL host port",
+      "signals": [
+        {
+          "name": "host_tl_h_i",
+          "direction": "input",
+          "width": 66
+        },
+        {
+          "name": "host_tl_h_o",
+          "direction": "output",
+          "width": 109
+        }
+      ]
+    },
+    {
+      "name": "tl_d",
+      "type": "bus",
+      "protocol": "TL-UL",
+      "direction": "slave",
+      "description": "TL-UL device port",
+      "signals": [
+        {
+          "name": "tl_d_i",
+          "direction": "input",
+          "width": 109
+        },
+        {
+          "name": "tl_d_o",
+          "direction": "output",
+          "width": 66
+        }
+      ]
     }
   ],
   "parameters": [
@@ -152,39 +262,32 @@
   },
   "dependencies": [
     {
-      "name": "tlul_pkg",
-      "type": "bus",
-      "description": "TileLink UL protocol package"
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "rtl"
     },
     {
-      "name": "dma_reg_pkg",
-      "type": "library",
-      "description": "DMA register package containing register definitions and types"
+      "name": "opentitan-tlul",
+      "type": "ip",
+      "fileset": "lowrisc:tlul:adapter_host"
     },
     {
-      "name": "prim_assert",
-      "type": "library",
-      "description": "Primitive assertion library for OpenTitan"
+      "name": "opentitan-tlul",
+      "type": "ip",
+      "fileset": "lowrisc:tlul:headers"
     },
     {
-      "name": "prim_reg_we_check",
-      "type": "library",
-      "description": "Primitive module for write enable checking"
+      "name": "opentitan-tlul",
+      "type": "ip",
+      "fileset": "rtl"
     },
     {
-      "name": "tlul_adapter_reg",
-      "type": "bus",
-      "description": "TileLink UL adapter for register interface"
+      "name": "lowrisc:prim:clock_gating",
+      "type": "virtual"
     },
     {
-      "name": "tlul_cmd_intg_chk",
-      "type": "library",
-      "description": "TileLink UL command integrity checker"
-    },
-    {
-      "name": "tlul_rsp_intg_gen",
-      "type": "library",
-      "description": "TileLink UL response integrity generator"
+      "name": "lowrisc:virtual_constants:top_racl_pkg",
+      "type": "virtual"
     }
   ],
   "test": {
@@ -228,5 +331,1500 @@
     "schema": {
       "version": "1.0.0"
     }
-  }
+  },
+  "registers": [
+    {
+      "name": "INTR_STATE",
+      "offset": "0x0",
+      "access": "RO",
+      "description": "Interrupt State Register",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "dma_done",
+          "lsb": 0,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "DMA operation has been completed."
+        },
+        {
+          "name": "dma_chunk_done",
+          "lsb": 1,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "Indicates the transfer of a single chunk has been completed."
+        },
+        {
+          "name": "dma_error",
+          "lsb": 2,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "DMA error has occurred. DMA_STATUS.error_code register shows the details."
+        }
+      ]
+    },
+    {
+      "name": "INTR_ENABLE",
+      "offset": "0x4",
+      "access": "RW",
+      "description": "Interrupt Enable Register",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "dma_done",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable interrupt when !!INTR_STATE.dma_done is set."
+        },
+        {
+          "name": "dma_chunk_done",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable interrupt when !!INTR_STATE.dma_chunk_done is set."
+        },
+        {
+          "name": "dma_error",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable interrupt when !!INTR_STATE.dma_error is set."
+        }
+      ]
+    },
+    {
+      "name": "INTR_TEST",
+      "offset": "0x8",
+      "access": "WO",
+      "description": "Interrupt Test Register",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "dma_done",
+          "lsb": 0,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to force !!INTR_STATE.dma_done to 1."
+        },
+        {
+          "name": "dma_chunk_done",
+          "lsb": 1,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to force !!INTR_STATE.dma_chunk_done to 1."
+        },
+        {
+          "name": "dma_error",
+          "lsb": 2,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to force !!INTR_STATE.dma_error to 1."
+        }
+      ]
+    },
+    {
+      "name": "ALERT_TEST",
+      "offset": "0xc",
+      "access": "MIXED",
+      "description": "Alert Test Register",
+      "width": 32,
+      "reset": "0x80000000",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "fatal_fault",
+          "lsb": 0,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to trigger one alert event of this kind."
+        },
+        {
+          "name": "regwen",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW0C",
+          "reset": "0x1",
+          "description": "Write 0 to disable alert testing until the next reset."
+        }
+      ]
+    },
+    {
+      "name": "SRC_ADDR_LO",
+      "offset": "0x10",
+      "access": "RW",
+      "description": "Lower 32 bits of the physical or virtual address of memory location within SoC memory address map or physical address within OT non-secure memory space. Data is read from this location in a copy operation. The address may be an IO virtual address. Must be aligned to the transfer width.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "CFG_REGWEN",
+      "fields": [
+        {
+          "name": "src_addr_lo",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Lower 32 bits of the source address. Must be aligned to the transfer width."
+        }
+      ]
+    },
+    {
+      "name": "SRC_ADDR_HI",
+      "offset": "0x14",
+      "access": "RW",
+      "description": "Upper 32 bits of the source address. Must be aligned to the transfer width. Source and destination address must have the same alignment.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "CFG_REGWEN",
+      "fields": [
+        {
+          "name": "src_addr_hi",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Upper 32 bits of the physical or virtual address of memory location within SoC memory address map or physical address within OT non-secure memory space. Must be aligned to the transfer width. Source and destination address must have the same alignment."
+        }
+      ]
+    },
+    {
+      "name": "DST_ADDR_LO",
+      "offset": "0x18",
+      "access": "RW",
+      "description": "Lower 32 bits of the physical or virtual address of memory location within SoC memory address map or physical address within OT non-secure memory space. Data is written to this location in a copy operation. The address may be an IO virtual address. Must be aligned to the transfer width. Source and destination address must have the same alignment.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "CFG_REGWEN",
+      "fields": [
+        {
+          "name": "dst_addr_lo",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Lower 32 bits of the destination address. Must be aligned to the transfer width. Source and destination address must have the same alignment."
+        }
+      ]
+    },
+    {
+      "name": "DST_ADDR_HI",
+      "offset": "0x1c",
+      "access": "RW",
+      "description": "Upper 32 bits of the destination address. Must be aligned to the transfer width. Source and destination address must have the same alignment.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "CFG_REGWEN",
+      "fields": [
+        {
+          "name": "dst_addr_hi",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Upper 32 bits of the physical or virtual address of memory location within SoC memory address map or physical address within OT non-secure memory space. Must be aligned to the transfer width. Source and destination address must have the same alignment."
+        }
+      ]
+    },
+    {
+      "name": "ADDR_SPACE_ID",
+      "offset": "0x20",
+      "access": "RW",
+      "description": "Address spaces that source and destination pointers refer to.",
+      "width": 32,
+      "reset": "0x77",
+      "regwen": "CFG_REGWEN",
+      "fields": [
+        {
+          "name": "src_asid",
+          "lsb": 0,
+          "width": 4,
+          "access": "RW",
+          "reset": "0x7",
+          "description": "Target address space that the source address pointer refers to.",
+          "enum": [
+            {
+              "name": "OT_ADDR",
+              "value": "0x7",
+              "description": "OpenTitan 32-bit internal bus."
+            },
+            {
+              "name": "SOC_ADDR",
+              "value": "0xa",
+              "description": "SoC control register bus using 32-bit (or 64 bits if configured by an SoC) control port."
+            },
+            {
+              "name": "SYS_ADDR",
+              "value": "0x9",
+              "description": "SoC system address bus using 64 bit SYS port."
+            }
+          ]
+        },
+        {
+          "name": "dst_asid",
+          "lsb": 4,
+          "width": 4,
+          "access": "RW",
+          "reset": "0x7",
+          "description": "Target address space that the destination address pointer refers to.",
+          "enum": [
+            {
+              "name": "OT_ADDR",
+              "value": "0x7",
+              "description": "OpenTitan 32-bit internal bus."
+            },
+            {
+              "name": "SOC_ADDR",
+              "value": "0xa",
+              "description": "SoC control register bus using 32-bit (or 64 bits if configured by an SoC) control port."
+            },
+            {
+              "name": "SYS_ADDR",
+              "value": "0x9",
+              "description": "SoC system address bus using 64 bit SYS port."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ENABLED_MEMORY_RANGE_BASE",
+      "offset": "0x24",
+      "access": "RW",
+      "description": "Base Address to mark the start of the DMA enabled memory range within the OT internal memory space.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "RANGE_REGWEN",
+      "fields": [
+        {
+          "name": "base",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Base Address to mark the start of the DMA enabled memory range within the OT internal memory space."
+        }
+      ]
+    },
+    {
+      "name": "ENABLED_MEMORY_RANGE_LIMIT",
+      "offset": "0x28",
+      "access": "RW",
+      "description": "Limit Address to mark the end of the DMA enabled memory range within the OT internal memory space; address is inclusive.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "RANGE_REGWEN",
+      "fields": [
+        {
+          "name": "limit",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Limit Address to mark the end of the DMA enabled memory range within the OT internal memory space; inclusive."
+        }
+      ]
+    },
+    {
+      "name": "RANGE_VALID",
+      "offset": "0x2c",
+      "access": "RW",
+      "description": "Indicates that the ENABLED_MEMORY_RANGE_BASE and _LIMIT registers have been programmed to restrict DMA accesses within the OT internal address space.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "RANGE_REGWEN",
+      "fields": [
+        {
+          "name": "range_valid",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Once set the enabled memory base and limit registers are valid."
+        }
+      ]
+    },
+    {
+      "name": "RANGE_REGWEN",
+      "offset": "0x30",
+      "access": "RW0C",
+      "description": "Used to lock the DMA enabled memory range configuration registers.",
+      "width": 32,
+      "reset": "0x6",
+      "fields": [
+        {
+          "name": "regwen",
+          "lsb": 0,
+          "width": 4,
+          "access": "RW0C",
+          "reset": "0x6",
+          "description": "Used by firmware to lock the DMA enabled memory range configuration registers from further modification. Once this register is set to kMultiBitBool4False, it can only be set to kMultiBitBool4True through a reset event."
+        }
+      ]
+    },
+    {
+      "name": "CFG_REGWEN",
+      "offset": "0x34",
+      "access": "RO",
+      "description": "Indicates whether the configuration registers are locked because the DMA controller is operating. In the idle state, this register is set to kMultiBitBool4True. When the DMA is performing an operation, i.e. the DMA is busy, this register is set to kMultiBitBool4False. During the DMA operation, the CONTROL and STATUS registers remain usable. The comportable registers (the interrupt and alert configuration) are NOT locked during the DMA operation and can still be updated. When the DMA reaches an interrupt or alert condition, it will perform the action according to the current register configuration.",
+      "width": 32,
+      "reset": "0x6",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "regwen",
+          "lsb": 0,
+          "width": 4,
+          "access": "RO",
+          "reset": "0x6",
+          "description": "Used by hardware to lock the DMA configuration registers. This register is purely managed by hardware and only software readable."
+        }
+      ]
+    },
+    {
+      "name": "TOTAL_DATA_SIZE",
+      "offset": "0x38",
+      "access": "RW",
+      "description": "Total size (in bytes) of the data to be transferred.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "CFG_REGWEN",
+      "fields": [
+        {
+          "name": "data_size",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Total size (in bytes) of the data to be transferred. The complete transfer operation may consist of multiple chunks of data as specified by the CHUNK_DATA_SIZE register."
+        }
+      ]
+    },
+    {
+      "name": "CHUNK_DATA_SIZE",
+      "offset": "0x3c",
+      "access": "RW",
+      "description": "Number of bytes to be transferred in response to each interrupt/firmware request.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "CFG_REGWEN",
+      "fields": [
+        {
+          "name": "data_size",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Size (in bytes) for a single DMA transfer. In hardware handshake mode, the DMA reads in chunks of CHUNK_DATA_SIZE from the peripheral. For a single memory transfer CHUNK_DATA_SIZE and TOTAL_DATA_SIZE are set to the same value."
+        }
+      ]
+    },
+    {
+      "name": "TRANSFER_WIDTH",
+      "offset": "0x40",
+      "access": "RW",
+      "description": "Denotes the width of each transaction that the DMA shall issue.",
+      "width": 32,
+      "reset": "0x2",
+      "regwen": "CFG_REGWEN",
+      "fields": [
+        {
+          "name": "transaction_width",
+          "lsb": 0,
+          "width": 2,
+          "access": "RW",
+          "reset": "0x2",
+          "description": "Denotes the width of each transaction that the DMA shall issue during the data movement.",
+          "enum": [
+            {
+              "name": "ONE_BYTE",
+              "value": "0x0",
+              "description": "One byte per transaction."
+            },
+            {
+              "name": "TWO_BYTE",
+              "value": "0x1",
+              "description": "Two bytes per transaction."
+            },
+            {
+              "name": "FOUR_BYTE",
+              "value": "0x2",
+              "description": "Four bytes per transaction. Default value after reset."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CONTROL",
+      "offset": "0x44",
+      "access": "MIXED",
+      "description": "Control register for DMA data movement.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "opcode",
+          "lsb": 0,
+          "width": 4,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Defines the type of DMA operations.",
+          "enum": [
+            {
+              "name": "COPY",
+              "value": "0x0",
+              "description": "Copy Operation, Simple copy from source to destination."
+            },
+            {
+              "name": "SHA256",
+              "value": "0x1",
+              "description": "Perform inline hashing using SHA256."
+            },
+            {
+              "name": "SHA384",
+              "value": "0x2",
+              "description": "Perform inline hashing using SHA384."
+            },
+            {
+              "name": "SHA512",
+              "value": "0x3",
+              "description": "Perform inline hashing using SHA512."
+            }
+          ]
+        },
+        {
+          "name": "hardware_handshake_enable",
+          "lsb": 4,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable hardware handshake mode. Used to clear FIFOs from low speed IO peripherals receiving data, e.g., I3C receive buffer. Listen to an input trigger signal. Read data from source address location. Copy to destination address. Number of bytes specified in size register. Note assumption is the peripheral lowers input once FIFO is cleared. No explicit clearing necessary."
+        },
+        {
+          "name": "digest_swap",
+          "lsb": 5,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Digest register byte swap."
+        },
+        {
+          "name": "initial_transfer",
+          "lsb": 8,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Marks the initial transfer to initialize the DMA and SHA engine for one transfer that can span over multiple single DMA transfers. Used for hardware handshake and ordinary transfers, in which multiple transfers contribute to a final digest. Note, for non-handshake transfers with inline hashing mode enabled, this bit must be set to also mark the first transfer."
+        },
+        {
+          "name": "abort",
+          "lsb": 27,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Aborts the DMA operation if this bit is set. Sets the corresponding bit in the status register once abort operation is complete. Any OpenTitan-internal transactions are guaranteed to complete, but there are no guarantees on the SoC interface."
+        },
+        {
+          "name": "go",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Setting this bit triggers the DMA operation. For normal operation, the DMA engine clears the `go` bit automatically after the configured operation is complete. For Hardware handshake operation, DMA engine does not auto clear the Go bit. Firmware shall clear the Go bit when it intends to stop the hardware handshake operation."
+        }
+      ]
+    },
+    {
+      "name": "SRC_CONFIG",
+      "offset": "0x48",
+      "access": "RW",
+      "description": "Defines the addressing behavior of the DMA for the source address.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "CFG_REGWEN",
+      "fields": [
+        {
+          "name": "increment",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Defines the increment behavior after every DMA read. When 0: Source address is not changed. All reads are done from the same address. When 1: Source address is incremented by transfer_width after each read."
+        },
+        {
+          "name": "wrap",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "When 0: Chunks occupy contiguous ascending addresses. When 1: Source address wraps back to the starting address when finishing a chunk."
+        }
+      ]
+    },
+    {
+      "name": "DST_CONFIG",
+      "offset": "0x4c",
+      "access": "RW",
+      "description": "Defines the addressing behavior of the DMA for the destination address.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "CFG_REGWEN",
+      "fields": [
+        {
+          "name": "increment",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Defines the increment behavior after every DMA write. When 0: Destination address is not changed. All writes are done to the same address. When 1: Destination address is incremented by transfer_width after each write."
+        },
+        {
+          "name": "wrap",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "When 0: Chunks occupy contiguous ascending addresses. When 1: Destination address wraps back to the starting address when finishing a chunk."
+        }
+      ]
+    },
+    {
+      "name": "STATUS",
+      "offset": "0x50",
+      "access": "MIXED",
+      "description": "Status indication for DMA data movement.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "busy",
+          "lsb": 0,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "DMA operation is active if this bit is set. DMA engine clears this bit when operation is complete. This bit may be set as long as hardware handshake mode is active and triggered."
+        },
+        {
+          "name": "done",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "Configured DMA operation is complete. Cleared automatically by the hardware when starting a new transfer."
+        },
+        {
+          "name": "aborted",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "Set once the abort takes effect. A bus request of the aborted transfer may still be awaiting its response."
+        },
+        {
+          "name": "error",
+          "lsb": 3,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "Error occurred during the operation. ERROR_CODE register denotes the source of the error."
+        },
+        {
+          "name": "sha2_digest_valid",
+          "lsb": 4,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "Indicates whether the SHA2_DIGEST register contains a valid digest. This value is cleared on the initial transfer and set when the digest is written."
+        },
+        {
+          "name": "chunk_done",
+          "lsb": 5,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "Transfer of a single chunk is complete. Only raised for multi-chunk memory-to-memory transfers. Cleared automatically by the hardware when starting the transfer of a new chunk."
+        }
+      ]
+    },
+    {
+      "name": "ERROR_CODE",
+      "offset": "0x54",
+      "access": "RO",
+      "description": "Denotes the source of the operational error. The error is cleared by writing the RW1C STATUS.error register.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "src_addr_error",
+          "lsb": 0,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "Source address is invalid."
+        },
+        {
+          "name": "dst_addr_error",
+          "lsb": 1,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "Destination address is invalid."
+        },
+        {
+          "name": "opcode_error",
+          "lsb": 2,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "Opcode is invalid."
+        },
+        {
+          "name": "size_error",
+          "lsb": 3,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "TRANSFER_WIDTH encodes an invalid value, TOTAL_DATA_SIZE or CHUNK_SIZE are zero, or inline hashing is not using 32-bit transfer width"
+        },
+        {
+          "name": "bus_error",
+          "lsb": 4,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "The bus transfer returned an error."
+        },
+        {
+          "name": "base_limit_error",
+          "lsb": 5,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "The base and limit addresses contain an invalid value."
+        },
+        {
+          "name": "range_valid_error",
+          "lsb": 6,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "The DMA enabled memory range is not configured."
+        },
+        {
+          "name": "asid_error",
+          "lsb": 7,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "The source or destination ASID contains an invalid value."
+        }
+      ]
+    },
+    {
+      "name": "SHA2_DIGEST_0",
+      "offset": "0x58",
+      "access": "RO",
+      "description": "Digest register for the inline hashing operation. Depending on the used hashing mode, not all registers are used. SHA256: Digest is stored in registers 0 to 7 SHA384: Digest is stored in registers 0 to 11 SHA512: Digest is stored in registers 0 to 15",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "data_0",
+          "lsb": 0,
+          "width": 32,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "SHA2 digest data"
+        }
+      ]
+    },
+    {
+      "name": "SHA2_DIGEST_1",
+      "offset": "0x5c",
+      "access": "RO",
+      "description": "Digest register for the inline hashing operation. Depending on the used hashing mode, not all registers are used. SHA256: Digest is stored in registers 0 to 7 SHA384: Digest is stored in registers 0 to 11 SHA512: Digest is stored in registers 0 to 15",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "data_1",
+          "lsb": 0,
+          "width": 32,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For DMA1"
+        }
+      ]
+    },
+    {
+      "name": "SHA2_DIGEST_2",
+      "offset": "0x60",
+      "access": "RO",
+      "description": "Digest register for the inline hashing operation. Depending on the used hashing mode, not all registers are used. SHA256: Digest is stored in registers 0 to 7 SHA384: Digest is stored in registers 0 to 11 SHA512: Digest is stored in registers 0 to 15",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "data_2",
+          "lsb": 0,
+          "width": 32,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For DMA2"
+        }
+      ]
+    },
+    {
+      "name": "SHA2_DIGEST_3",
+      "offset": "0x64",
+      "access": "RO",
+      "description": "Digest register for the inline hashing operation. Depending on the used hashing mode, not all registers are used. SHA256: Digest is stored in registers 0 to 7 SHA384: Digest is stored in registers 0 to 11 SHA512: Digest is stored in registers 0 to 15",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "data_3",
+          "lsb": 0,
+          "width": 32,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For DMA3"
+        }
+      ]
+    },
+    {
+      "name": "SHA2_DIGEST_4",
+      "offset": "0x68",
+      "access": "RO",
+      "description": "Digest register for the inline hashing operation. Depending on the used hashing mode, not all registers are used. SHA256: Digest is stored in registers 0 to 7 SHA384: Digest is stored in registers 0 to 11 SHA512: Digest is stored in registers 0 to 15",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "data_4",
+          "lsb": 0,
+          "width": 32,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For DMA4"
+        }
+      ]
+    },
+    {
+      "name": "SHA2_DIGEST_5",
+      "offset": "0x6c",
+      "access": "RO",
+      "description": "Digest register for the inline hashing operation. Depending on the used hashing mode, not all registers are used. SHA256: Digest is stored in registers 0 to 7 SHA384: Digest is stored in registers 0 to 11 SHA512: Digest is stored in registers 0 to 15",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "data_5",
+          "lsb": 0,
+          "width": 32,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For DMA5"
+        }
+      ]
+    },
+    {
+      "name": "SHA2_DIGEST_6",
+      "offset": "0x70",
+      "access": "RO",
+      "description": "Digest register for the inline hashing operation. Depending on the used hashing mode, not all registers are used. SHA256: Digest is stored in registers 0 to 7 SHA384: Digest is stored in registers 0 to 11 SHA512: Digest is stored in registers 0 to 15",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "data_6",
+          "lsb": 0,
+          "width": 32,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For DMA6"
+        }
+      ]
+    },
+    {
+      "name": "SHA2_DIGEST_7",
+      "offset": "0x74",
+      "access": "RO",
+      "description": "Digest register for the inline hashing operation. Depending on the used hashing mode, not all registers are used. SHA256: Digest is stored in registers 0 to 7 SHA384: Digest is stored in registers 0 to 11 SHA512: Digest is stored in registers 0 to 15",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "data_7",
+          "lsb": 0,
+          "width": 32,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For DMA7"
+        }
+      ]
+    },
+    {
+      "name": "SHA2_DIGEST_8",
+      "offset": "0x78",
+      "access": "RO",
+      "description": "Digest register for the inline hashing operation. Depending on the used hashing mode, not all registers are used. SHA256: Digest is stored in registers 0 to 7 SHA384: Digest is stored in registers 0 to 11 SHA512: Digest is stored in registers 0 to 15",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "data_8",
+          "lsb": 0,
+          "width": 32,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For DMA8"
+        }
+      ]
+    },
+    {
+      "name": "SHA2_DIGEST_9",
+      "offset": "0x7c",
+      "access": "RO",
+      "description": "Digest register for the inline hashing operation. Depending on the used hashing mode, not all registers are used. SHA256: Digest is stored in registers 0 to 7 SHA384: Digest is stored in registers 0 to 11 SHA512: Digest is stored in registers 0 to 15",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "data_9",
+          "lsb": 0,
+          "width": 32,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For DMA9"
+        }
+      ]
+    },
+    {
+      "name": "SHA2_DIGEST_10",
+      "offset": "0x80",
+      "access": "RO",
+      "description": "Digest register for the inline hashing operation. Depending on the used hashing mode, not all registers are used. SHA256: Digest is stored in registers 0 to 7 SHA384: Digest is stored in registers 0 to 11 SHA512: Digest is stored in registers 0 to 15",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "data_10",
+          "lsb": 0,
+          "width": 32,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For DMA10"
+        }
+      ]
+    },
+    {
+      "name": "SHA2_DIGEST_11",
+      "offset": "0x84",
+      "access": "RO",
+      "description": "Digest register for the inline hashing operation. Depending on the used hashing mode, not all registers are used. SHA256: Digest is stored in registers 0 to 7 SHA384: Digest is stored in registers 0 to 11 SHA512: Digest is stored in registers 0 to 15",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "data_11",
+          "lsb": 0,
+          "width": 32,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For DMA11"
+        }
+      ]
+    },
+    {
+      "name": "SHA2_DIGEST_12",
+      "offset": "0x88",
+      "access": "RO",
+      "description": "Digest register for the inline hashing operation. Depending on the used hashing mode, not all registers are used. SHA256: Digest is stored in registers 0 to 7 SHA384: Digest is stored in registers 0 to 11 SHA512: Digest is stored in registers 0 to 15",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "data_12",
+          "lsb": 0,
+          "width": 32,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For DMA12"
+        }
+      ]
+    },
+    {
+      "name": "SHA2_DIGEST_13",
+      "offset": "0x8c",
+      "access": "RO",
+      "description": "Digest register for the inline hashing operation. Depending on the used hashing mode, not all registers are used. SHA256: Digest is stored in registers 0 to 7 SHA384: Digest is stored in registers 0 to 11 SHA512: Digest is stored in registers 0 to 15",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "data_13",
+          "lsb": 0,
+          "width": 32,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For DMA13"
+        }
+      ]
+    },
+    {
+      "name": "SHA2_DIGEST_14",
+      "offset": "0x90",
+      "access": "RO",
+      "description": "Digest register for the inline hashing operation. Depending on the used hashing mode, not all registers are used. SHA256: Digest is stored in registers 0 to 7 SHA384: Digest is stored in registers 0 to 11 SHA512: Digest is stored in registers 0 to 15",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "data_14",
+          "lsb": 0,
+          "width": 32,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For DMA14"
+        }
+      ]
+    },
+    {
+      "name": "SHA2_DIGEST_15",
+      "offset": "0x94",
+      "access": "RO",
+      "description": "Digest register for the inline hashing operation. Depending on the used hashing mode, not all registers are used. SHA256: Digest is stored in registers 0 to 7 SHA384: Digest is stored in registers 0 to 11 SHA512: Digest is stored in registers 0 to 15",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "data_15",
+          "lsb": 0,
+          "width": 32,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For DMA15"
+        }
+      ]
+    },
+    {
+      "name": "HANDSHAKE_INTR_ENABLE",
+      "offset": "0x98",
+      "access": "RW",
+      "description": "Enable bits for incoming handshake interrupt wires.",
+      "width": 32,
+      "reset": "0x7ff",
+      "regwen": "CFG_REGWEN",
+      "fields": [
+        {
+          "name": "mask",
+          "lsb": 0,
+          "width": 11,
+          "access": "RW",
+          "reset": "0x7ff",
+          "description": "Enable bits for incoming handshake interrupt wires."
+        }
+      ]
+    },
+    {
+      "name": "CLEAR_INTR_SRC",
+      "offset": "0x9c",
+      "access": "RW",
+      "description": "Valid bits for which interrupt sources need clearing. When HANDSHAKE_INTR_ENABLE is non-zero and corresponding lsio_trigger becomes set, DMA issues writes with address from INTR_SRC_ADDR and write value from INTR_SRC_WR_VAL corresponding to each bit set in this register.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "CFG_REGWEN",
+      "fields": [
+        {
+          "name": "source",
+          "lsb": 0,
+          "width": 11,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Source N needs interrupt cleared"
+        }
+      ]
+    },
+    {
+      "name": "CLEAR_INTR_BUS",
+      "offset": "0xa0",
+      "access": "RW",
+      "description": "Bus selection bit where the clearing command should be performed.\" 0: CTN/System fabric 1: OT-internal crossbar",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "CFG_REGWEN",
+      "fields": [
+        {
+          "name": "bus",
+          "lsb": 0,
+          "width": 11,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Bus selection bit for source N."
+        }
+      ]
+    },
+    {
+      "name": "INTR_SRC_ADDR_0",
+      "offset": "0xa4",
+      "access": "RW",
+      "description": "Destination address for interrupt source clearing write.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "CFG_REGWEN",
+      "fields": [
+        {
+          "name": "addr_0",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Destination address for interrupt source clearing write."
+        }
+      ]
+    },
+    {
+      "name": "INTR_SRC_ADDR_1",
+      "offset": "0xa8",
+      "access": "RW",
+      "description": "Destination address for interrupt source clearing write.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "CFG_REGWEN",
+      "fields": [
+        {
+          "name": "addr_1",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For ADDR1"
+        }
+      ]
+    },
+    {
+      "name": "INTR_SRC_ADDR_2",
+      "offset": "0xac",
+      "access": "RW",
+      "description": "Destination address for interrupt source clearing write.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "CFG_REGWEN",
+      "fields": [
+        {
+          "name": "addr_2",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For ADDR2"
+        }
+      ]
+    },
+    {
+      "name": "INTR_SRC_ADDR_3",
+      "offset": "0xb0",
+      "access": "RW",
+      "description": "Destination address for interrupt source clearing write.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "CFG_REGWEN",
+      "fields": [
+        {
+          "name": "addr_3",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For ADDR3"
+        }
+      ]
+    },
+    {
+      "name": "INTR_SRC_ADDR_4",
+      "offset": "0xb4",
+      "access": "RW",
+      "description": "Destination address for interrupt source clearing write.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "CFG_REGWEN",
+      "fields": [
+        {
+          "name": "addr_4",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For ADDR4"
+        }
+      ]
+    },
+    {
+      "name": "INTR_SRC_ADDR_5",
+      "offset": "0xb8",
+      "access": "RW",
+      "description": "Destination address for interrupt source clearing write.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "CFG_REGWEN",
+      "fields": [
+        {
+          "name": "addr_5",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For ADDR5"
+        }
+      ]
+    },
+    {
+      "name": "INTR_SRC_ADDR_6",
+      "offset": "0xbc",
+      "access": "RW",
+      "description": "Destination address for interrupt source clearing write.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "CFG_REGWEN",
+      "fields": [
+        {
+          "name": "addr_6",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For ADDR6"
+        }
+      ]
+    },
+    {
+      "name": "INTR_SRC_ADDR_7",
+      "offset": "0xc0",
+      "access": "RW",
+      "description": "Destination address for interrupt source clearing write.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "CFG_REGWEN",
+      "fields": [
+        {
+          "name": "addr_7",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For ADDR7"
+        }
+      ]
+    },
+    {
+      "name": "INTR_SRC_ADDR_8",
+      "offset": "0xc4",
+      "access": "RW",
+      "description": "Destination address for interrupt source clearing write.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "CFG_REGWEN",
+      "fields": [
+        {
+          "name": "addr_8",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For ADDR8"
+        }
+      ]
+    },
+    {
+      "name": "INTR_SRC_ADDR_9",
+      "offset": "0xc8",
+      "access": "RW",
+      "description": "Destination address for interrupt source clearing write.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "CFG_REGWEN",
+      "fields": [
+        {
+          "name": "addr_9",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For ADDR9"
+        }
+      ]
+    },
+    {
+      "name": "INTR_SRC_ADDR_10",
+      "offset": "0xcc",
+      "access": "RW",
+      "description": "Destination address for interrupt source clearing write.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "CFG_REGWEN",
+      "fields": [
+        {
+          "name": "addr_10",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For ADDR10"
+        }
+      ]
+    },
+    {
+      "name": "INTR_SRC_WR_VAL_0",
+      "offset": "0x124",
+      "access": "RW",
+      "description": "Write value for interrupt clearing write.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "CFG_REGWEN",
+      "fields": [
+        {
+          "name": "wr_val_0",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Write value for interrupt clearing write."
+        }
+      ]
+    },
+    {
+      "name": "INTR_SRC_WR_VAL_1",
+      "offset": "0x128",
+      "access": "RW",
+      "description": "Write value for interrupt clearing write.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "CFG_REGWEN",
+      "fields": [
+        {
+          "name": "wr_val_1",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For WRVAL1"
+        }
+      ]
+    },
+    {
+      "name": "INTR_SRC_WR_VAL_2",
+      "offset": "0x12c",
+      "access": "RW",
+      "description": "Write value for interrupt clearing write.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "CFG_REGWEN",
+      "fields": [
+        {
+          "name": "wr_val_2",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For WRVAL2"
+        }
+      ]
+    },
+    {
+      "name": "INTR_SRC_WR_VAL_3",
+      "offset": "0x130",
+      "access": "RW",
+      "description": "Write value for interrupt clearing write.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "CFG_REGWEN",
+      "fields": [
+        {
+          "name": "wr_val_3",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For WRVAL3"
+        }
+      ]
+    },
+    {
+      "name": "INTR_SRC_WR_VAL_4",
+      "offset": "0x134",
+      "access": "RW",
+      "description": "Write value for interrupt clearing write.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "CFG_REGWEN",
+      "fields": [
+        {
+          "name": "wr_val_4",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For WRVAL4"
+        }
+      ]
+    },
+    {
+      "name": "INTR_SRC_WR_VAL_5",
+      "offset": "0x138",
+      "access": "RW",
+      "description": "Write value for interrupt clearing write.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "CFG_REGWEN",
+      "fields": [
+        {
+          "name": "wr_val_5",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For WRVAL5"
+        }
+      ]
+    },
+    {
+      "name": "INTR_SRC_WR_VAL_6",
+      "offset": "0x13c",
+      "access": "RW",
+      "description": "Write value for interrupt clearing write.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "CFG_REGWEN",
+      "fields": [
+        {
+          "name": "wr_val_6",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For WRVAL6"
+        }
+      ]
+    },
+    {
+      "name": "INTR_SRC_WR_VAL_7",
+      "offset": "0x140",
+      "access": "RW",
+      "description": "Write value for interrupt clearing write.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "CFG_REGWEN",
+      "fields": [
+        {
+          "name": "wr_val_7",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For WRVAL7"
+        }
+      ]
+    },
+    {
+      "name": "INTR_SRC_WR_VAL_8",
+      "offset": "0x144",
+      "access": "RW",
+      "description": "Write value for interrupt clearing write.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "CFG_REGWEN",
+      "fields": [
+        {
+          "name": "wr_val_8",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For WRVAL8"
+        }
+      ]
+    },
+    {
+      "name": "INTR_SRC_WR_VAL_9",
+      "offset": "0x148",
+      "access": "RW",
+      "description": "Write value for interrupt clearing write.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "CFG_REGWEN",
+      "fields": [
+        {
+          "name": "wr_val_9",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For WRVAL9"
+        }
+      ]
+    },
+    {
+      "name": "INTR_SRC_WR_VAL_10",
+      "offset": "0x14c",
+      "access": "RW",
+      "description": "Write value for interrupt clearing write.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "CFG_REGWEN",
+      "fields": [
+        {
+          "name": "wr_val_10",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For WRVAL10"
+        }
+      ]
+    }
+  ],
+  "filesets": {
+    "rtl": {
+      "type": "rtl",
+      "files": [
+        "rtl/dma_reg_top.sv",
+        "rtl/dma.sv"
+      ],
+      "depends": [
+        "opentitan-prim",
+        "lowrisc:prim:clock_gating",
+        "lowrisc:tlul:headers",
+        "lowrisc:tlul:adapter_host",
+        "opentitan-tlul",
+        "lowrisc:ip:dma_pkg",
+        "lowrisc:virtual_constants:top_racl_pkg"
+      ]
+    },
+    "lowrisc:ip:dma_pkg": {
+      "type": "rtl",
+      "files": [
+        "rtl/dma_reg_pkg.sv",
+        "rtl/dma_pkg.sv"
+      ],
+      "depends": [
+        "lowrisc:virtual_constants:top_racl_pkg"
+      ]
+    }
+  },
+  "top_module": "dma"
 }

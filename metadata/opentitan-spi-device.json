@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-19T06:12:45Z",
-  "updated": "2026-04-19T06:12:45Z",
+  "updated": "2026-12-06T22:09:23Z",
   "source": {
     "type": "git",
     "url": "https://github.com/lowRISC/opentitan",
@@ -38,7 +38,7 @@
       "direction": "slave",
       "protocol": "TL-UL",
       "port": "tl_i",
-      "width": 72,
+      "width": 109,
       "description": "TL-UL host-to-device interface for incoming transactions."
     },
     {
@@ -46,7 +46,7 @@
       "direction": "master",
       "protocol": "TL-UL",
       "port": "tl_o",
-      "width": 72,
+      "width": 66,
       "description": "TL-UL device-to-host interface for outgoing responses."
     },
     {
@@ -66,43 +66,11 @@
       "description": "Active-low reset input for the SPI device."
     },
     {
-      "type": "bus",
-      "direction": "master",
-      "protocol": "TL-UL",
-      "port": "tl_win_o",
-      "width": 72,
-      "description": "TL-UL master interface for windowed operations."
-    },
-    {
-      "type": "bus",
-      "direction": "slave",
-      "protocol": "TL-UL",
-      "port": "tl_win_i",
-      "width": 72,
-      "description": "TL-UL slave interface for windowed operations."
-    },
-    {
-      "type": "custom",
-      "direction": "output",
-      "protocol": "spi_device_reg_pkg::spi_device_reg2hw_t",
-      "port": "reg2hw",
-      "width": 512,
-      "description": "Output port for register-to-hardware communication."
-    },
-    {
-      "type": "custom",
-      "direction": "input",
-      "protocol": "spi_device_reg_pkg::spi_device_hw2reg_t",
-      "port": "hw2reg",
-      "width": 512,
-      "description": "Input port for hardware-to-register communication."
-    },
-    {
       "type": "custom",
       "direction": "input",
       "protocol": "top_racl_pkg::racl_policy_vec_t",
       "port": "racl_policies_i",
-      "width": 128,
+      "width": 4,
       "description": "Input for RACL policy vector."
     },
     {
@@ -110,16 +78,271 @@
       "direction": "output",
       "protocol": "top_racl_pkg::racl_error_log_t",
       "port": "racl_error_o",
-      "width": 32,
+      "width": 37,
       "description": "Output for RACL error logging."
     },
     {
       "type": "interrupt",
       "direction": "output",
-      "protocol": "generic",
-      "port": "intg_err_o",
+      "protocol": "level",
+      "port": "intr_upload_cmdfifo_not_empty_o",
       "width": 1,
-      "description": "Output for integrity check error signal."
+      "description": "Upload Command FIFO is not empty. (event interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_upload_payload_not_empty_o",
+      "width": 1,
+      "description": "Upload payload is not empty. (event interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_upload_payload_overflow_o",
+      "width": 1,
+      "description": "Upload payload overflow event. (event interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_readbuf_watermark_o",
+      "width": 1,
+      "description": "Read Buffer Threshold event. (event interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_readbuf_flip_o",
+      "width": 1,
+      "description": "Read buffer flipped event. (event interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_tpm_header_not_empty_o",
+      "width": 1,
+      "description": "TPM Header(Command/Address) buffer available (status interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_tpm_rdfifo_cmd_end_o",
+      "width": 1,
+      "description": "TPM RdFIFO command ended. (event interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_tpm_rdfifo_drop_o",
+      "width": 1,
+      "description": "TPM RdFIFO data dropped. (event interrupt)"
+    },
+    {
+      "name": "scan_clk_i",
+      "type": "clock",
+      "direction": "input",
+      "description": "Clock",
+      "signals": [
+        {
+          "name": "scan_clk_i",
+          "direction": "input",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "scanmode_i",
+      "type": "signal",
+      "direction": "input",
+      "description": "Scan mode (test)",
+      "signals": [
+        {
+          "name": "scanmode_i",
+          "direction": "input",
+          "width": 4
+        }
+      ]
+    },
+    {
+      "name": "scan_rst_ni",
+      "type": "reset",
+      "direction": "input",
+      "description": "Scan reset (test)",
+      "signals": [
+        {
+          "name": "scan_rst_ni",
+          "direction": "input",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "alerts",
+      "type": "alert",
+      "protocol": "prim_alert",
+      "description": "Alert senders: fatal_fault",
+      "signals": [
+        {
+          "name": "alert_rx_i",
+          "direction": "input",
+          "width": 4
+        },
+        {
+          "name": "alert_tx_o",
+          "direction": "output",
+          "width": 2
+        }
+      ]
+    },
+    {
+      "name": "sd",
+      "type": "io",
+      "direction": "inout",
+      "description": "SPI IO, IO2/IO3 has multi-purpose (/WP, /HOLD)",
+      "signals": [
+        {
+          "name": "cio_sd_i",
+          "direction": "input",
+          "width": 4
+        },
+        {
+          "name": "cio_sd_o",
+          "direction": "output",
+          "width": 4
+        },
+        {
+          "name": "cio_sd_en_o",
+          "direction": "output",
+          "width": 4
+        }
+      ]
+    },
+    {
+      "name": "sck",
+      "type": "io",
+      "direction": "input",
+      "description": "SPI Clock",
+      "signals": [
+        {
+          "name": "cio_sck_i",
+          "direction": "input",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "csb",
+      "type": "io",
+      "direction": "input",
+      "description": "Chip Select#",
+      "signals": [
+        {
+          "name": "cio_csb_i",
+          "direction": "input",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "tpm_csb",
+      "type": "io",
+      "direction": "input",
+      "description": "TPM Chip Select#",
+      "signals": [
+        {
+          "name": "cio_tpm_csb_i",
+          "direction": "input",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "ram_cfg_sys2spi",
+      "type": "signal",
+      "protocol": "prim_ram_1r1w_pkg::ram_1r1w_cfg",
+      "description": "req_rsp rsp",
+      "signals": [
+        {
+          "name": "ram_cfg_sys2spi_i",
+          "direction": "input",
+          "width": 10
+        },
+        {
+          "name": "ram_cfg_sys2spi_o",
+          "direction": "output",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "ram_cfg_spi2sys",
+      "type": "signal",
+      "protocol": "prim_ram_1r1w_pkg::ram_1r1w_cfg",
+      "description": "req_rsp rsp",
+      "signals": [
+        {
+          "name": "ram_cfg_spi2sys_i",
+          "direction": "input",
+          "width": 10
+        },
+        {
+          "name": "ram_cfg_spi2sys_o",
+          "direction": "output",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "passthrough",
+      "type": "signal",
+      "protocol": "spi_device_pkg::passthrough",
+      "description": "req_rsp req",
+      "signals": [
+        {
+          "name": "passthrough_i",
+          "direction": "input",
+          "width": 4
+        },
+        {
+          "name": "passthrough_o",
+          "direction": "output",
+          "width": 13
+        }
+      ]
+    },
+    {
+      "name": "mbist_en",
+      "type": "signal",
+      "protocol": "logic",
+      "description": "uni rcv",
+      "signals": [
+        {
+          "name": "mbist_en_i",
+          "direction": "input",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "sck_monitor",
+      "type": "signal",
+      "protocol": "logic",
+      "description": "uni req",
+      "signals": [
+        {
+          "name": "sck_monitor_o",
+          "direction": "output",
+          "width": 1
+        }
+      ]
     }
   ],
   "parameters": [
@@ -171,39 +394,77 @@
   },
   "dependencies": [
     {
-      "name": "tlul_pkg",
-      "type": "library",
-      "description": "TileLink Ultra-Lite protocol package."
+      "name": "opentitan-lc-ctrl",
+      "type": "ip",
+      "fileset": "lowrisc:ip:lc_ctrl_pkg"
     },
     {
-      "name": "spi_device_reg_pkg",
-      "type": "library",
-      "description": "SPI device register package."
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:edge_detector"
     },
     {
-      "name": "top_racl_pkg",
-      "type": "library",
-      "description": "RACL policy package for access control."
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:lc_sync"
     },
     {
-      "name": "prim_assert",
-      "type": "library",
-      "description": "Primitive assertion library for OpenTitan."
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:mubi"
     },
     {
-      "name": "prim_reg_we_check",
-      "type": "library",
-      "description": "Primitive module for write enable checking."
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:racl_error_arb"
     },
     {
-      "name": "tlul_adapter_reg",
-      "type": "core",
-      "description": "TileLink Ultra-Lite adapter for register interface."
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:ram_1r1w_async_adv"
     },
     {
-      "name": "tlul_socket_1n",
-      "type": "core",
-      "description": "TileLink Ultra-Lite 1-to-N socket."
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:ram_2p_async_adv"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "rtl"
+    },
+    {
+      "name": "opentitan-tlul",
+      "type": "ip",
+      "fileset": "rtl"
+    },
+    {
+      "name": "lowrisc:prim:clock_buf",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:prim:clock_gating",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:prim:clock_inv",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:prim:ram_1r1w_pkg",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:prim:ram_2p_pkg",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:prim:rst_sync",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:virtual_constants:top_racl_pkg",
+      "type": "virtual"
     }
   ],
   "test": {
@@ -248,5 +509,6218 @@
     "schema": {
       "version": "1.0.0"
     }
-  }
+  },
+  "registers": [
+    {
+      "name": "INTR_STATE",
+      "offset": "0x0",
+      "access": "MIXED",
+      "description": "Interrupt State Register",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "upload_cmdfifo_not_empty",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "Upload Command FIFO is not empty."
+        },
+        {
+          "name": "upload_payload_not_empty",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "Upload payload is not empty."
+        },
+        {
+          "name": "upload_payload_overflow",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "Upload payload overflow event."
+        },
+        {
+          "name": "readbuf_watermark",
+          "lsb": 3,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "Read Buffer Threshold event."
+        },
+        {
+          "name": "readbuf_flip",
+          "lsb": 4,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "Read buffer flipped event."
+        },
+        {
+          "name": "tpm_header_not_empty",
+          "lsb": 5,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "TPM Header(Command/Address) buffer available"
+        },
+        {
+          "name": "tpm_rdfifo_cmd_end",
+          "lsb": 6,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "TPM RdFIFO command ended."
+        },
+        {
+          "name": "tpm_rdfifo_drop",
+          "lsb": 7,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "TPM RdFIFO data dropped."
+        }
+      ]
+    },
+    {
+      "name": "INTR_ENABLE",
+      "offset": "0x4",
+      "access": "RW",
+      "description": "Interrupt Enable Register",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "upload_cmdfifo_not_empty",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable interrupt when !!INTR_STATE.upload_cmdfifo_not_empty is set."
+        },
+        {
+          "name": "upload_payload_not_empty",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable interrupt when !!INTR_STATE.upload_payload_not_empty is set."
+        },
+        {
+          "name": "upload_payload_overflow",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable interrupt when !!INTR_STATE.upload_payload_overflow is set."
+        },
+        {
+          "name": "readbuf_watermark",
+          "lsb": 3,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable interrupt when !!INTR_STATE.readbuf_watermark is set."
+        },
+        {
+          "name": "readbuf_flip",
+          "lsb": 4,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable interrupt when !!INTR_STATE.readbuf_flip is set."
+        },
+        {
+          "name": "tpm_header_not_empty",
+          "lsb": 5,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable interrupt when !!INTR_STATE.tpm_header_not_empty is set."
+        },
+        {
+          "name": "tpm_rdfifo_cmd_end",
+          "lsb": 6,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable interrupt when !!INTR_STATE.tpm_rdfifo_cmd_end is set."
+        },
+        {
+          "name": "tpm_rdfifo_drop",
+          "lsb": 7,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable interrupt when !!INTR_STATE.tpm_rdfifo_drop is set."
+        }
+      ]
+    },
+    {
+      "name": "INTR_TEST",
+      "offset": "0x8",
+      "access": "WO",
+      "description": "Interrupt Test Register",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "upload_cmdfifo_not_empty",
+          "lsb": 0,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to force !!INTR_STATE.upload_cmdfifo_not_empty to 1."
+        },
+        {
+          "name": "upload_payload_not_empty",
+          "lsb": 1,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to force !!INTR_STATE.upload_payload_not_empty to 1."
+        },
+        {
+          "name": "upload_payload_overflow",
+          "lsb": 2,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to force !!INTR_STATE.upload_payload_overflow to 1."
+        },
+        {
+          "name": "readbuf_watermark",
+          "lsb": 3,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to force !!INTR_STATE.readbuf_watermark to 1."
+        },
+        {
+          "name": "readbuf_flip",
+          "lsb": 4,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to force !!INTR_STATE.readbuf_flip to 1."
+        },
+        {
+          "name": "tpm_header_not_empty",
+          "lsb": 5,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to force !!INTR_STATE.tpm_header_not_empty to 1."
+        },
+        {
+          "name": "tpm_rdfifo_cmd_end",
+          "lsb": 6,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to force !!INTR_STATE.tpm_rdfifo_cmd_end to 1."
+        },
+        {
+          "name": "tpm_rdfifo_drop",
+          "lsb": 7,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to force !!INTR_STATE.tpm_rdfifo_drop to 1."
+        }
+      ]
+    },
+    {
+      "name": "ALERT_TEST",
+      "offset": "0xc",
+      "access": "MIXED",
+      "description": "Alert Test Register",
+      "width": 32,
+      "reset": "0x80000000",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "fatal_fault",
+          "lsb": 0,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to trigger one alert event of this kind."
+        },
+        {
+          "name": "regwen",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW0C",
+          "reset": "0x1",
+          "description": "Write 0 to disable alert testing until the next reset."
+        }
+      ]
+    },
+    {
+      "name": "CONTROL",
+      "offset": "0x10",
+      "access": "MIXED",
+      "description": "Control register.",
+      "width": 32,
+      "reset": "0x10",
+      "fields": [
+        {
+          "name": "FLASH_STATUS_FIFO_CLR",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW1S",
+          "reset": "0x0",
+          "description": "Set to clear the flash status FIFO."
+        },
+        {
+          "name": "FLASH_READ_BUFFER_CLR",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW1S",
+          "reset": "0x0",
+          "description": "Set to clear the read buffer state."
+        },
+        {
+          "name": "MODE",
+          "lsb": 4,
+          "width": 2,
+          "access": "RW",
+          "reset": "0x1",
+          "description": "SPI Device flash operation mode.",
+          "enum": [
+            {
+              "name": "disabled",
+              "value": "0x0",
+              "description": "SPI Flash operations disabled."
+            },
+            {
+              "name": "flashmode",
+              "value": "0x1",
+              "description": "SPI Flash Emulation mode."
+            },
+            {
+              "name": "passthrough",
+              "value": "0x2",
+              "description": "In Passthrough mode, SPI Device IP forwards the incoming SPI flash traffics to the attached downstream flash device. HW may processes commands internally and returns data."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CFG",
+      "offset": "0x14",
+      "access": "RW",
+      "description": "Configuration Register.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "tx_order",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "TX bit order on SDO. 0 for MSB to LSB, 1 for LSB to MSB."
+        },
+        {
+          "name": "rx_order",
+          "lsb": 3,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "RX bit order on SDI. Module stores bitstream from MSB to LSB if value is 0."
+        },
+        {
+          "name": "mailbox_en",
+          "lsb": 24,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Mailbox enable."
+        }
+      ]
+    },
+    {
+      "name": "STATUS",
+      "offset": "0x18",
+      "access": "RO",
+      "description": "SPI Device status register.",
+      "width": 32,
+      "reset": "0x60",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "csb",
+          "lsb": 5,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x1",
+          "description": "Direct input of CSb signal."
+        },
+        {
+          "name": "tpm_csb",
+          "lsb": 6,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x1",
+          "description": "Direct input of the TPM CSb signal."
+        }
+      ]
+    },
+    {
+      "name": "INTERCEPT_EN",
+      "offset": "0x1c",
+      "access": "RW",
+      "description": "Intercept Passthrough datapath.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "status",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If set, Read Status commands are processed internally."
+        },
+        {
+          "name": "jedec",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If set, Read JEDEC ID commands are processed internally."
+        },
+        {
+          "name": "sfdp",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If set, Read SFDP commands are processed internally."
+        },
+        {
+          "name": "mbx",
+          "lsb": 3,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If set, Read commands reading from the mailbox region are processed internally."
+        }
+      ]
+    },
+    {
+      "name": "ADDR_MODE",
+      "offset": "0x20",
+      "access": "MIXED",
+      "description": "Flash Address Mode configuration.",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "addr_4b_en",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "description": "4B Address Mode enable."
+        },
+        {
+          "name": "pending",
+          "lsb": 31,
+          "width": 1,
+          "access": "RO",
+          "description": "SW-initiated change is pending."
+        }
+      ]
+    },
+    {
+      "name": "LAST_READ_ADDR",
+      "offset": "0x24",
+      "access": "RO",
+      "description": "Last Read Address.",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "addr",
+          "lsb": 0,
+          "width": 32,
+          "access": "RO",
+          "description": "Last address."
+        }
+      ]
+    },
+    {
+      "name": "FLASH_STATUS",
+      "offset": "0x28",
+      "access": "MIXED",
+      "description": "SPI Flash Status register.",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "busy",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW0C",
+          "description": "The BUSY signal."
+        },
+        {
+          "name": "wel",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW0C",
+          "description": "The Write Enable Latch signal."
+        },
+        {
+          "name": "status",
+          "lsb": 2,
+          "width": 22,
+          "access": "RW",
+          "description": "Rest of the status register. HW reads will return the value stored. This field is managed by SW and the bits have no special significance to the HW - SW should use the bits according to the specific flash chip emulated. The following is a normative list of common uses for each bit:"
+        }
+      ]
+    },
+    {
+      "name": "JEDEC_CC",
+      "offset": "0x2c",
+      "access": "RW",
+      "description": "JEDEC Continuation Code configuration register.",
+      "width": 32,
+      "reset": "0x7f",
+      "fields": [
+        {
+          "name": "cc",
+          "lsb": 0,
+          "width": 8,
+          "access": "RW",
+          "reset": "0x7f",
+          "description": "Continuation Code byte value, typically `0x7F`."
+        },
+        {
+          "name": "num_cc",
+          "lsb": 8,
+          "width": 8,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "The number of Continuation Code repeats."
+        }
+      ]
+    },
+    {
+      "name": "JEDEC_ID",
+      "offset": "0x30",
+      "access": "RW",
+      "description": "JEDEC ID register.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "id",
+          "lsb": 0,
+          "width": 16,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Device ID"
+        },
+        {
+          "name": "mf",
+          "lsb": 16,
+          "width": 8,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Manufacturer ID"
+        }
+      ]
+    },
+    {
+      "name": "READ_THRESHOLD",
+      "offset": "0x34",
+      "access": "RW",
+      "description": "Read Buffer threshold register.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "threshold",
+          "lsb": 0,
+          "width": 10,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Threshold value in bytes. If zero, the threshold is disabled. Otherwise, when the host accesses bytes beyond or equal to this threshold in the Read Buffer, a readbuf_watermark interrupt is generated."
+        }
+      ]
+    },
+    {
+      "name": "MAILBOX_ADDR",
+      "offset": "0x38",
+      "access": "RW",
+      "description": "Mailbox Base address register.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "addr",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Mailbox Address. The least-significant 10 bits are tied to 0."
+        }
+      ]
+    },
+    {
+      "name": "UPLOAD_STATUS",
+      "offset": "0x3c",
+      "access": "RO",
+      "description": "Upload Module status register.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "cmdfifo_depth",
+          "lsb": 0,
+          "width": 5,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "Number of entries in the Command Upload FIFO."
+        },
+        {
+          "name": "cmdfifo_notempty",
+          "lsb": 7,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "If set, the Command Upload FIFO is not empty."
+        },
+        {
+          "name": "addrfifo_depth",
+          "lsb": 8,
+          "width": 5,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "Number of entries in the Address Upload FIFO."
+        },
+        {
+          "name": "addrfifo_notempty",
+          "lsb": 15,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "If set, the Address Upload FIFO is not empty."
+        }
+      ]
+    },
+    {
+      "name": "UPLOAD_STATUS2",
+      "offset": "0x40",
+      "access": "RO",
+      "description": "Upload Module second status register.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "payload_depth",
+          "lsb": 0,
+          "width": 9,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "Payload buffer depth."
+        },
+        {
+          "name": "payload_start_idx",
+          "lsb": 16,
+          "width": 8,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "Payload start index."
+        }
+      ]
+    },
+    {
+      "name": "UPLOAD_CMDFIFO",
+      "offset": "0x44",
+      "access": "RO",
+      "description": "Command FIFO Read Port.",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "data",
+          "lsb": 0,
+          "width": 8,
+          "access": "RO",
+          "description": "Uploaded command's opcode."
+        },
+        {
+          "name": "busy",
+          "lsb": 13,
+          "width": 1,
+          "access": "RO",
+          "description": "State of !!FLASH_STATUS.busy bit when the command was received."
+        },
+        {
+          "name": "wel",
+          "lsb": 14,
+          "width": 1,
+          "access": "RO",
+          "description": "State of !!FLASH_STATUS.wel bit when the command was received."
+        },
+        {
+          "name": "addr4b_mode",
+          "lsb": 15,
+          "width": 1,
+          "access": "RO",
+          "description": "State of !!ADDR_MODE.addr_4b_en when the command was received."
+        }
+      ]
+    },
+    {
+      "name": "UPLOAD_ADDRFIFO",
+      "offset": "0x48",
+      "access": "RO",
+      "description": "Address FIFO Read Port.",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "data",
+          "lsb": 0,
+          "width": 32,
+          "access": "RO",
+          "description": "read data"
+        }
+      ]
+    },
+    {
+      "name": "CMD_FILTER_0",
+      "offset": "0x4c",
+      "access": "RW",
+      "description": "Passthrough mode: Command Filter.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "filter_0",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If set, this command will be filtered."
+        },
+        {
+          "name": "filter_1",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If set, this command will be filtered."
+        },
+        {
+          "name": "filter_2",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If set, this command will be filtered."
+        },
+        {
+          "name": "filter_3",
+          "lsb": 3,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If set, this command will be filtered."
+        },
+        {
+          "name": "filter_4",
+          "lsb": 4,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If set, this command will be filtered."
+        },
+        {
+          "name": "filter_5",
+          "lsb": 5,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If set, this command will be filtered."
+        },
+        {
+          "name": "filter_6",
+          "lsb": 6,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If set, this command will be filtered."
+        },
+        {
+          "name": "filter_7",
+          "lsb": 7,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If set, this command will be filtered."
+        },
+        {
+          "name": "filter_8",
+          "lsb": 8,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If set, this command will be filtered."
+        },
+        {
+          "name": "filter_9",
+          "lsb": 9,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If set, this command will be filtered."
+        },
+        {
+          "name": "filter_10",
+          "lsb": 10,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If set, this command will be filtered."
+        },
+        {
+          "name": "filter_11",
+          "lsb": 11,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If set, this command will be filtered."
+        },
+        {
+          "name": "filter_12",
+          "lsb": 12,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If set, this command will be filtered."
+        },
+        {
+          "name": "filter_13",
+          "lsb": 13,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If set, this command will be filtered."
+        },
+        {
+          "name": "filter_14",
+          "lsb": 14,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If set, this command will be filtered."
+        },
+        {
+          "name": "filter_15",
+          "lsb": 15,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If set, this command will be filtered."
+        },
+        {
+          "name": "filter_16",
+          "lsb": 16,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If set, this command will be filtered."
+        },
+        {
+          "name": "filter_17",
+          "lsb": 17,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If set, this command will be filtered."
+        },
+        {
+          "name": "filter_18",
+          "lsb": 18,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If set, this command will be filtered."
+        },
+        {
+          "name": "filter_19",
+          "lsb": 19,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If set, this command will be filtered."
+        },
+        {
+          "name": "filter_20",
+          "lsb": 20,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If set, this command will be filtered."
+        },
+        {
+          "name": "filter_21",
+          "lsb": 21,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If set, this command will be filtered."
+        },
+        {
+          "name": "filter_22",
+          "lsb": 22,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If set, this command will be filtered."
+        },
+        {
+          "name": "filter_23",
+          "lsb": 23,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If set, this command will be filtered."
+        },
+        {
+          "name": "filter_24",
+          "lsb": 24,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If set, this command will be filtered."
+        },
+        {
+          "name": "filter_25",
+          "lsb": 25,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If set, this command will be filtered."
+        },
+        {
+          "name": "filter_26",
+          "lsb": 26,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If set, this command will be filtered."
+        },
+        {
+          "name": "filter_27",
+          "lsb": 27,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If set, this command will be filtered."
+        },
+        {
+          "name": "filter_28",
+          "lsb": 28,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If set, this command will be filtered."
+        },
+        {
+          "name": "filter_29",
+          "lsb": 29,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If set, this command will be filtered."
+        },
+        {
+          "name": "filter_30",
+          "lsb": 30,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If set, this command will be filtered."
+        },
+        {
+          "name": "filter_31",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If set, this command will be filtered."
+        }
+      ]
+    },
+    {
+      "name": "CMD_FILTER_1",
+      "offset": "0x50",
+      "access": "RW",
+      "description": "Passthrough mode: Command Filter.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "filter_32",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE1"
+        },
+        {
+          "name": "filter_33",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE1"
+        },
+        {
+          "name": "filter_34",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE1"
+        },
+        {
+          "name": "filter_35",
+          "lsb": 3,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE1"
+        },
+        {
+          "name": "filter_36",
+          "lsb": 4,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE1"
+        },
+        {
+          "name": "filter_37",
+          "lsb": 5,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE1"
+        },
+        {
+          "name": "filter_38",
+          "lsb": 6,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE1"
+        },
+        {
+          "name": "filter_39",
+          "lsb": 7,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE1"
+        },
+        {
+          "name": "filter_40",
+          "lsb": 8,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE1"
+        },
+        {
+          "name": "filter_41",
+          "lsb": 9,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE1"
+        },
+        {
+          "name": "filter_42",
+          "lsb": 10,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE1"
+        },
+        {
+          "name": "filter_43",
+          "lsb": 11,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE1"
+        },
+        {
+          "name": "filter_44",
+          "lsb": 12,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE1"
+        },
+        {
+          "name": "filter_45",
+          "lsb": 13,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE1"
+        },
+        {
+          "name": "filter_46",
+          "lsb": 14,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE1"
+        },
+        {
+          "name": "filter_47",
+          "lsb": 15,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE1"
+        },
+        {
+          "name": "filter_48",
+          "lsb": 16,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE1"
+        },
+        {
+          "name": "filter_49",
+          "lsb": 17,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE1"
+        },
+        {
+          "name": "filter_50",
+          "lsb": 18,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE1"
+        },
+        {
+          "name": "filter_51",
+          "lsb": 19,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE1"
+        },
+        {
+          "name": "filter_52",
+          "lsb": 20,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE1"
+        },
+        {
+          "name": "filter_53",
+          "lsb": 21,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE1"
+        },
+        {
+          "name": "filter_54",
+          "lsb": 22,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE1"
+        },
+        {
+          "name": "filter_55",
+          "lsb": 23,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE1"
+        },
+        {
+          "name": "filter_56",
+          "lsb": 24,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE1"
+        },
+        {
+          "name": "filter_57",
+          "lsb": 25,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE1"
+        },
+        {
+          "name": "filter_58",
+          "lsb": 26,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE1"
+        },
+        {
+          "name": "filter_59",
+          "lsb": 27,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE1"
+        },
+        {
+          "name": "filter_60",
+          "lsb": 28,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE1"
+        },
+        {
+          "name": "filter_61",
+          "lsb": 29,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE1"
+        },
+        {
+          "name": "filter_62",
+          "lsb": 30,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE1"
+        },
+        {
+          "name": "filter_63",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE1"
+        }
+      ]
+    },
+    {
+      "name": "CMD_FILTER_2",
+      "offset": "0x54",
+      "access": "RW",
+      "description": "Passthrough mode: Command Filter.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "filter_64",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE2"
+        },
+        {
+          "name": "filter_65",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE2"
+        },
+        {
+          "name": "filter_66",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE2"
+        },
+        {
+          "name": "filter_67",
+          "lsb": 3,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE2"
+        },
+        {
+          "name": "filter_68",
+          "lsb": 4,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE2"
+        },
+        {
+          "name": "filter_69",
+          "lsb": 5,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE2"
+        },
+        {
+          "name": "filter_70",
+          "lsb": 6,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE2"
+        },
+        {
+          "name": "filter_71",
+          "lsb": 7,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE2"
+        },
+        {
+          "name": "filter_72",
+          "lsb": 8,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE2"
+        },
+        {
+          "name": "filter_73",
+          "lsb": 9,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE2"
+        },
+        {
+          "name": "filter_74",
+          "lsb": 10,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE2"
+        },
+        {
+          "name": "filter_75",
+          "lsb": 11,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE2"
+        },
+        {
+          "name": "filter_76",
+          "lsb": 12,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE2"
+        },
+        {
+          "name": "filter_77",
+          "lsb": 13,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE2"
+        },
+        {
+          "name": "filter_78",
+          "lsb": 14,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE2"
+        },
+        {
+          "name": "filter_79",
+          "lsb": 15,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE2"
+        },
+        {
+          "name": "filter_80",
+          "lsb": 16,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE2"
+        },
+        {
+          "name": "filter_81",
+          "lsb": 17,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE2"
+        },
+        {
+          "name": "filter_82",
+          "lsb": 18,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE2"
+        },
+        {
+          "name": "filter_83",
+          "lsb": 19,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE2"
+        },
+        {
+          "name": "filter_84",
+          "lsb": 20,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE2"
+        },
+        {
+          "name": "filter_85",
+          "lsb": 21,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE2"
+        },
+        {
+          "name": "filter_86",
+          "lsb": 22,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE2"
+        },
+        {
+          "name": "filter_87",
+          "lsb": 23,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE2"
+        },
+        {
+          "name": "filter_88",
+          "lsb": 24,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE2"
+        },
+        {
+          "name": "filter_89",
+          "lsb": 25,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE2"
+        },
+        {
+          "name": "filter_90",
+          "lsb": 26,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE2"
+        },
+        {
+          "name": "filter_91",
+          "lsb": 27,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE2"
+        },
+        {
+          "name": "filter_92",
+          "lsb": 28,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE2"
+        },
+        {
+          "name": "filter_93",
+          "lsb": 29,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE2"
+        },
+        {
+          "name": "filter_94",
+          "lsb": 30,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE2"
+        },
+        {
+          "name": "filter_95",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE2"
+        }
+      ]
+    },
+    {
+      "name": "CMD_FILTER_3",
+      "offset": "0x58",
+      "access": "RW",
+      "description": "Passthrough mode: Command Filter.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "filter_96",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE3"
+        },
+        {
+          "name": "filter_97",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE3"
+        },
+        {
+          "name": "filter_98",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE3"
+        },
+        {
+          "name": "filter_99",
+          "lsb": 3,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE3"
+        },
+        {
+          "name": "filter_100",
+          "lsb": 4,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE3"
+        },
+        {
+          "name": "filter_101",
+          "lsb": 5,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE3"
+        },
+        {
+          "name": "filter_102",
+          "lsb": 6,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE3"
+        },
+        {
+          "name": "filter_103",
+          "lsb": 7,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE3"
+        },
+        {
+          "name": "filter_104",
+          "lsb": 8,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE3"
+        },
+        {
+          "name": "filter_105",
+          "lsb": 9,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE3"
+        },
+        {
+          "name": "filter_106",
+          "lsb": 10,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE3"
+        },
+        {
+          "name": "filter_107",
+          "lsb": 11,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE3"
+        },
+        {
+          "name": "filter_108",
+          "lsb": 12,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE3"
+        },
+        {
+          "name": "filter_109",
+          "lsb": 13,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE3"
+        },
+        {
+          "name": "filter_110",
+          "lsb": 14,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE3"
+        },
+        {
+          "name": "filter_111",
+          "lsb": 15,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE3"
+        },
+        {
+          "name": "filter_112",
+          "lsb": 16,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE3"
+        },
+        {
+          "name": "filter_113",
+          "lsb": 17,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE3"
+        },
+        {
+          "name": "filter_114",
+          "lsb": 18,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE3"
+        },
+        {
+          "name": "filter_115",
+          "lsb": 19,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE3"
+        },
+        {
+          "name": "filter_116",
+          "lsb": 20,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE3"
+        },
+        {
+          "name": "filter_117",
+          "lsb": 21,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE3"
+        },
+        {
+          "name": "filter_118",
+          "lsb": 22,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE3"
+        },
+        {
+          "name": "filter_119",
+          "lsb": 23,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE3"
+        },
+        {
+          "name": "filter_120",
+          "lsb": 24,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE3"
+        },
+        {
+          "name": "filter_121",
+          "lsb": 25,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE3"
+        },
+        {
+          "name": "filter_122",
+          "lsb": 26,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE3"
+        },
+        {
+          "name": "filter_123",
+          "lsb": 27,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE3"
+        },
+        {
+          "name": "filter_124",
+          "lsb": 28,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE3"
+        },
+        {
+          "name": "filter_125",
+          "lsb": 29,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE3"
+        },
+        {
+          "name": "filter_126",
+          "lsb": 30,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE3"
+        },
+        {
+          "name": "filter_127",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE3"
+        }
+      ]
+    },
+    {
+      "name": "CMD_FILTER_4",
+      "offset": "0x5c",
+      "access": "RW",
+      "description": "Passthrough mode: Command Filter.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "filter_128",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE4"
+        },
+        {
+          "name": "filter_129",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE4"
+        },
+        {
+          "name": "filter_130",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE4"
+        },
+        {
+          "name": "filter_131",
+          "lsb": 3,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE4"
+        },
+        {
+          "name": "filter_132",
+          "lsb": 4,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE4"
+        },
+        {
+          "name": "filter_133",
+          "lsb": 5,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE4"
+        },
+        {
+          "name": "filter_134",
+          "lsb": 6,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE4"
+        },
+        {
+          "name": "filter_135",
+          "lsb": 7,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE4"
+        },
+        {
+          "name": "filter_136",
+          "lsb": 8,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE4"
+        },
+        {
+          "name": "filter_137",
+          "lsb": 9,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE4"
+        },
+        {
+          "name": "filter_138",
+          "lsb": 10,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE4"
+        },
+        {
+          "name": "filter_139",
+          "lsb": 11,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE4"
+        },
+        {
+          "name": "filter_140",
+          "lsb": 12,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE4"
+        },
+        {
+          "name": "filter_141",
+          "lsb": 13,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE4"
+        },
+        {
+          "name": "filter_142",
+          "lsb": 14,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE4"
+        },
+        {
+          "name": "filter_143",
+          "lsb": 15,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE4"
+        },
+        {
+          "name": "filter_144",
+          "lsb": 16,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE4"
+        },
+        {
+          "name": "filter_145",
+          "lsb": 17,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE4"
+        },
+        {
+          "name": "filter_146",
+          "lsb": 18,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE4"
+        },
+        {
+          "name": "filter_147",
+          "lsb": 19,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE4"
+        },
+        {
+          "name": "filter_148",
+          "lsb": 20,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE4"
+        },
+        {
+          "name": "filter_149",
+          "lsb": 21,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE4"
+        },
+        {
+          "name": "filter_150",
+          "lsb": 22,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE4"
+        },
+        {
+          "name": "filter_151",
+          "lsb": 23,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE4"
+        },
+        {
+          "name": "filter_152",
+          "lsb": 24,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE4"
+        },
+        {
+          "name": "filter_153",
+          "lsb": 25,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE4"
+        },
+        {
+          "name": "filter_154",
+          "lsb": 26,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE4"
+        },
+        {
+          "name": "filter_155",
+          "lsb": 27,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE4"
+        },
+        {
+          "name": "filter_156",
+          "lsb": 28,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE4"
+        },
+        {
+          "name": "filter_157",
+          "lsb": 29,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE4"
+        },
+        {
+          "name": "filter_158",
+          "lsb": 30,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE4"
+        },
+        {
+          "name": "filter_159",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE4"
+        }
+      ]
+    },
+    {
+      "name": "CMD_FILTER_5",
+      "offset": "0x60",
+      "access": "RW",
+      "description": "Passthrough mode: Command Filter.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "filter_160",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE5"
+        },
+        {
+          "name": "filter_161",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE5"
+        },
+        {
+          "name": "filter_162",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE5"
+        },
+        {
+          "name": "filter_163",
+          "lsb": 3,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE5"
+        },
+        {
+          "name": "filter_164",
+          "lsb": 4,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE5"
+        },
+        {
+          "name": "filter_165",
+          "lsb": 5,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE5"
+        },
+        {
+          "name": "filter_166",
+          "lsb": 6,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE5"
+        },
+        {
+          "name": "filter_167",
+          "lsb": 7,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE5"
+        },
+        {
+          "name": "filter_168",
+          "lsb": 8,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE5"
+        },
+        {
+          "name": "filter_169",
+          "lsb": 9,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE5"
+        },
+        {
+          "name": "filter_170",
+          "lsb": 10,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE5"
+        },
+        {
+          "name": "filter_171",
+          "lsb": 11,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE5"
+        },
+        {
+          "name": "filter_172",
+          "lsb": 12,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE5"
+        },
+        {
+          "name": "filter_173",
+          "lsb": 13,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE5"
+        },
+        {
+          "name": "filter_174",
+          "lsb": 14,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE5"
+        },
+        {
+          "name": "filter_175",
+          "lsb": 15,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE5"
+        },
+        {
+          "name": "filter_176",
+          "lsb": 16,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE5"
+        },
+        {
+          "name": "filter_177",
+          "lsb": 17,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE5"
+        },
+        {
+          "name": "filter_178",
+          "lsb": 18,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE5"
+        },
+        {
+          "name": "filter_179",
+          "lsb": 19,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE5"
+        },
+        {
+          "name": "filter_180",
+          "lsb": 20,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE5"
+        },
+        {
+          "name": "filter_181",
+          "lsb": 21,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE5"
+        },
+        {
+          "name": "filter_182",
+          "lsb": 22,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE5"
+        },
+        {
+          "name": "filter_183",
+          "lsb": 23,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE5"
+        },
+        {
+          "name": "filter_184",
+          "lsb": 24,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE5"
+        },
+        {
+          "name": "filter_185",
+          "lsb": 25,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE5"
+        },
+        {
+          "name": "filter_186",
+          "lsb": 26,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE5"
+        },
+        {
+          "name": "filter_187",
+          "lsb": 27,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE5"
+        },
+        {
+          "name": "filter_188",
+          "lsb": 28,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE5"
+        },
+        {
+          "name": "filter_189",
+          "lsb": 29,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE5"
+        },
+        {
+          "name": "filter_190",
+          "lsb": 30,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE5"
+        },
+        {
+          "name": "filter_191",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE5"
+        }
+      ]
+    },
+    {
+      "name": "CMD_FILTER_6",
+      "offset": "0x64",
+      "access": "RW",
+      "description": "Passthrough mode: Command Filter.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "filter_192",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE6"
+        },
+        {
+          "name": "filter_193",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE6"
+        },
+        {
+          "name": "filter_194",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE6"
+        },
+        {
+          "name": "filter_195",
+          "lsb": 3,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE6"
+        },
+        {
+          "name": "filter_196",
+          "lsb": 4,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE6"
+        },
+        {
+          "name": "filter_197",
+          "lsb": 5,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE6"
+        },
+        {
+          "name": "filter_198",
+          "lsb": 6,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE6"
+        },
+        {
+          "name": "filter_199",
+          "lsb": 7,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE6"
+        },
+        {
+          "name": "filter_200",
+          "lsb": 8,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE6"
+        },
+        {
+          "name": "filter_201",
+          "lsb": 9,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE6"
+        },
+        {
+          "name": "filter_202",
+          "lsb": 10,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE6"
+        },
+        {
+          "name": "filter_203",
+          "lsb": 11,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE6"
+        },
+        {
+          "name": "filter_204",
+          "lsb": 12,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE6"
+        },
+        {
+          "name": "filter_205",
+          "lsb": 13,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE6"
+        },
+        {
+          "name": "filter_206",
+          "lsb": 14,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE6"
+        },
+        {
+          "name": "filter_207",
+          "lsb": 15,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE6"
+        },
+        {
+          "name": "filter_208",
+          "lsb": 16,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE6"
+        },
+        {
+          "name": "filter_209",
+          "lsb": 17,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE6"
+        },
+        {
+          "name": "filter_210",
+          "lsb": 18,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE6"
+        },
+        {
+          "name": "filter_211",
+          "lsb": 19,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE6"
+        },
+        {
+          "name": "filter_212",
+          "lsb": 20,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE6"
+        },
+        {
+          "name": "filter_213",
+          "lsb": 21,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE6"
+        },
+        {
+          "name": "filter_214",
+          "lsb": 22,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE6"
+        },
+        {
+          "name": "filter_215",
+          "lsb": 23,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE6"
+        },
+        {
+          "name": "filter_216",
+          "lsb": 24,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE6"
+        },
+        {
+          "name": "filter_217",
+          "lsb": 25,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE6"
+        },
+        {
+          "name": "filter_218",
+          "lsb": 26,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE6"
+        },
+        {
+          "name": "filter_219",
+          "lsb": 27,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE6"
+        },
+        {
+          "name": "filter_220",
+          "lsb": 28,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE6"
+        },
+        {
+          "name": "filter_221",
+          "lsb": 29,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE6"
+        },
+        {
+          "name": "filter_222",
+          "lsb": 30,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE6"
+        },
+        {
+          "name": "filter_223",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE6"
+        }
+      ]
+    },
+    {
+      "name": "CMD_FILTER_7",
+      "offset": "0x68",
+      "access": "RW",
+      "description": "Passthrough mode: Command Filter.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "filter_224",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE7"
+        },
+        {
+          "name": "filter_225",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE7"
+        },
+        {
+          "name": "filter_226",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE7"
+        },
+        {
+          "name": "filter_227",
+          "lsb": 3,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE7"
+        },
+        {
+          "name": "filter_228",
+          "lsb": 4,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE7"
+        },
+        {
+          "name": "filter_229",
+          "lsb": 5,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE7"
+        },
+        {
+          "name": "filter_230",
+          "lsb": 6,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE7"
+        },
+        {
+          "name": "filter_231",
+          "lsb": 7,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE7"
+        },
+        {
+          "name": "filter_232",
+          "lsb": 8,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE7"
+        },
+        {
+          "name": "filter_233",
+          "lsb": 9,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE7"
+        },
+        {
+          "name": "filter_234",
+          "lsb": 10,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE7"
+        },
+        {
+          "name": "filter_235",
+          "lsb": 11,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE7"
+        },
+        {
+          "name": "filter_236",
+          "lsb": 12,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE7"
+        },
+        {
+          "name": "filter_237",
+          "lsb": 13,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE7"
+        },
+        {
+          "name": "filter_238",
+          "lsb": 14,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE7"
+        },
+        {
+          "name": "filter_239",
+          "lsb": 15,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE7"
+        },
+        {
+          "name": "filter_240",
+          "lsb": 16,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE7"
+        },
+        {
+          "name": "filter_241",
+          "lsb": 17,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE7"
+        },
+        {
+          "name": "filter_242",
+          "lsb": 18,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE7"
+        },
+        {
+          "name": "filter_243",
+          "lsb": 19,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE7"
+        },
+        {
+          "name": "filter_244",
+          "lsb": 20,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE7"
+        },
+        {
+          "name": "filter_245",
+          "lsb": 21,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE7"
+        },
+        {
+          "name": "filter_246",
+          "lsb": 22,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE7"
+        },
+        {
+          "name": "filter_247",
+          "lsb": 23,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE7"
+        },
+        {
+          "name": "filter_248",
+          "lsb": 24,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE7"
+        },
+        {
+          "name": "filter_249",
+          "lsb": 25,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE7"
+        },
+        {
+          "name": "filter_250",
+          "lsb": 26,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE7"
+        },
+        {
+          "name": "filter_251",
+          "lsb": 27,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE7"
+        },
+        {
+          "name": "filter_252",
+          "lsb": 28,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE7"
+        },
+        {
+          "name": "filter_253",
+          "lsb": 29,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE7"
+        },
+        {
+          "name": "filter_254",
+          "lsb": 30,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE7"
+        },
+        {
+          "name": "filter_255",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE7"
+        }
+      ]
+    },
+    {
+      "name": "ADDR_SWAP_MASK",
+      "offset": "0x6c",
+      "access": "RW",
+      "description": "Passthrough mode: Address Swap Mask.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "mask",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For any bit set in this register, the value of the corresponding bit in !!ADDR_SWAP_DATA is used for that address bit."
+        }
+      ]
+    },
+    {
+      "name": "ADDR_SWAP_DATA",
+      "offset": "0x70",
+      "access": "RW",
+      "description": "Passthrough mode: Address Swap Data.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "data",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For any bit set in !!ADDR_SWAP_MASK, the value of the corresponding bit in this register is used for that address bit."
+        }
+      ]
+    },
+    {
+      "name": "PAYLOAD_SWAP_MASK",
+      "offset": "0x74",
+      "access": "RW",
+      "description": "Passthrough mode: Payload Swap Mask.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "mask",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For any bit set in this register, the value of the corresponding bit in !!PAYLOAD_SWAP_DATA is used for that payload bit."
+        }
+      ]
+    },
+    {
+      "name": "PAYLOAD_SWAP_DATA",
+      "offset": "0x78",
+      "access": "RW",
+      "description": "Passthrough mode: Payload Swap Data.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "data",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For any bit set in !!PAYLOAD_SWAP_MASK, the value of the corresponding bit in this register is used for that payload bit."
+        }
+      ]
+    },
+    {
+      "name": "CMD_INFO_0",
+      "offset": "0x7c",
+      "access": "RW",
+      "description": "Command Information register.",
+      "width": 32,
+      "reset": "0x7000",
+      "fields": [
+        {
+          "name": "opcode_0",
+          "lsb": 0,
+          "width": 8,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Command opcode"
+        },
+        {
+          "name": "addr_mode_0",
+          "lsb": 8,
+          "width": 2,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "The size of the command's address field.",
+          "enum": [
+            {
+              "name": "AddrDisabled",
+              "value": "0x0",
+              "description": "The command has no address field."
+            },
+            {
+              "name": "AddrCfg",
+              "value": "0x1",
+              "description": "The size of the command's address field is determined by !!ADDR_MODE.addr_4b_en."
+            },
+            {
+              "name": "Addr3B",
+              "value": "0x2",
+              "description": "The size of the command's address field is always 3B."
+            },
+            {
+              "name": "Addr4B",
+              "value": "0x3",
+              "description": "The size of the command's address field is always 4B."
+            }
+          ]
+        },
+        {
+          "name": "addr_swap_en_0",
+          "lsb": 10,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Passthrough mode: Swap the command's address bytes."
+        },
+        {
+          "name": "mbyte_en_0",
+          "lsb": 11,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If set, the command has an MByte field following the address field. This should be set for Dual IO and Quad IO commands."
+        },
+        {
+          "name": "dummy_size_0",
+          "lsb": 12,
+          "width": 3,
+          "access": "RW",
+          "reset": "0x7",
+          "description": "The number of dummy cycles between this command's opcode/address phase and the payload phase, minus one."
+        },
+        {
+          "name": "dummy_en_0",
+          "lsb": 15,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If set, the command has at least one dummy cycle between the opcode/address phase and the payload phase."
+        },
+        {
+          "name": "payload_en_0",
+          "lsb": 16,
+          "width": 4,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Payload Enable per SPI lane."
+        },
+        {
+          "name": "payload_dir_0",
+          "lsb": 20,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "The direction of the command's payload phase.",
+          "enum": [
+            {
+              "name": "PayloadIn",
+              "value": "0x0",
+              "description": "From host to the downstream flash device."
+            },
+            {
+              "name": "PayloadOut",
+              "value": "0x1",
+              "description": "From the downstream flash device to the host."
+            }
+          ]
+        },
+        {
+          "name": "payload_swap_en_0",
+          "lsb": 21,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Passthrough mode: Swap the first 4 bytes of the write payload."
+        },
+        {
+          "name": "read_pipeline_mode_0",
+          "lsb": 22,
+          "width": 2,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Add 2-stage pipeline to read payload.",
+          "enum": [
+            {
+              "name": "zero_stages",
+              "value": "0x0",
+              "description": "Bypass the 2-stage read pipeline."
+            },
+            {
+              "name": "two_stages_half_cycle",
+              "value": "0x1",
+              "description": "2-stage read pipeline with half-cycle sampling."
+            },
+            {
+              "name": "two_stages_full_cycle",
+              "value": "0x2",
+              "description": "2-stage read pipeline with full-cycle sampling."
+            }
+          ]
+        },
+        {
+          "name": "upload_0",
+          "lsb": 24,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If set, the command parser activates the upload submodule when this command is received and the command is uploaded."
+        },
+        {
+          "name": "busy_0",
+          "lsb": 25,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If set, sets the !!FLASH_STATUS.busy bit when the command is received. This bit is only effective if the !!CMD_INFO.upload bit is set."
+        },
+        {
+          "name": "valid_0",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If set, the command is active and can be matched on command receive. Otherwise, this command information entry is ignored."
+        }
+      ]
+    },
+    {
+      "name": "CMD_INFO_1",
+      "offset": "0x80",
+      "access": "RW",
+      "description": "Command Information register.",
+      "width": 32,
+      "reset": "0x7000",
+      "fields": [
+        {
+          "name": "opcode_1",
+          "lsb": 0,
+          "width": 8,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE1"
+        },
+        {
+          "name": "addr_mode_1",
+          "lsb": 8,
+          "width": 2,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE1"
+        },
+        {
+          "name": "addr_swap_en_1",
+          "lsb": 10,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE1"
+        },
+        {
+          "name": "mbyte_en_1",
+          "lsb": 11,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE1"
+        },
+        {
+          "name": "dummy_size_1",
+          "lsb": 12,
+          "width": 3,
+          "access": "RW",
+          "reset": "0x7",
+          "description": "For SPI_DEVICE1"
+        },
+        {
+          "name": "dummy_en_1",
+          "lsb": 15,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE1"
+        },
+        {
+          "name": "payload_en_1",
+          "lsb": 16,
+          "width": 4,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE1"
+        },
+        {
+          "name": "payload_dir_1",
+          "lsb": 20,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE1"
+        },
+        {
+          "name": "payload_swap_en_1",
+          "lsb": 21,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE1"
+        },
+        {
+          "name": "read_pipeline_mode_1",
+          "lsb": 22,
+          "width": 2,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE1"
+        },
+        {
+          "name": "upload_1",
+          "lsb": 24,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE1"
+        },
+        {
+          "name": "busy_1",
+          "lsb": 25,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE1"
+        },
+        {
+          "name": "valid_1",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE1"
+        }
+      ]
+    },
+    {
+      "name": "CMD_INFO_2",
+      "offset": "0x84",
+      "access": "RW",
+      "description": "Command Information register.",
+      "width": 32,
+      "reset": "0x7000",
+      "fields": [
+        {
+          "name": "opcode_2",
+          "lsb": 0,
+          "width": 8,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE2"
+        },
+        {
+          "name": "addr_mode_2",
+          "lsb": 8,
+          "width": 2,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE2"
+        },
+        {
+          "name": "addr_swap_en_2",
+          "lsb": 10,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE2"
+        },
+        {
+          "name": "mbyte_en_2",
+          "lsb": 11,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE2"
+        },
+        {
+          "name": "dummy_size_2",
+          "lsb": 12,
+          "width": 3,
+          "access": "RW",
+          "reset": "0x7",
+          "description": "For SPI_DEVICE2"
+        },
+        {
+          "name": "dummy_en_2",
+          "lsb": 15,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE2"
+        },
+        {
+          "name": "payload_en_2",
+          "lsb": 16,
+          "width": 4,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE2"
+        },
+        {
+          "name": "payload_dir_2",
+          "lsb": 20,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE2"
+        },
+        {
+          "name": "payload_swap_en_2",
+          "lsb": 21,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE2"
+        },
+        {
+          "name": "read_pipeline_mode_2",
+          "lsb": 22,
+          "width": 2,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE2"
+        },
+        {
+          "name": "upload_2",
+          "lsb": 24,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE2"
+        },
+        {
+          "name": "busy_2",
+          "lsb": 25,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE2"
+        },
+        {
+          "name": "valid_2",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE2"
+        }
+      ]
+    },
+    {
+      "name": "CMD_INFO_3",
+      "offset": "0x88",
+      "access": "RW",
+      "description": "Command Information register.",
+      "width": 32,
+      "reset": "0x7000",
+      "fields": [
+        {
+          "name": "opcode_3",
+          "lsb": 0,
+          "width": 8,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE3"
+        },
+        {
+          "name": "addr_mode_3",
+          "lsb": 8,
+          "width": 2,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE3"
+        },
+        {
+          "name": "addr_swap_en_3",
+          "lsb": 10,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE3"
+        },
+        {
+          "name": "mbyte_en_3",
+          "lsb": 11,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE3"
+        },
+        {
+          "name": "dummy_size_3",
+          "lsb": 12,
+          "width": 3,
+          "access": "RW",
+          "reset": "0x7",
+          "description": "For SPI_DEVICE3"
+        },
+        {
+          "name": "dummy_en_3",
+          "lsb": 15,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE3"
+        },
+        {
+          "name": "payload_en_3",
+          "lsb": 16,
+          "width": 4,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE3"
+        },
+        {
+          "name": "payload_dir_3",
+          "lsb": 20,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE3"
+        },
+        {
+          "name": "payload_swap_en_3",
+          "lsb": 21,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE3"
+        },
+        {
+          "name": "read_pipeline_mode_3",
+          "lsb": 22,
+          "width": 2,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE3"
+        },
+        {
+          "name": "upload_3",
+          "lsb": 24,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE3"
+        },
+        {
+          "name": "busy_3",
+          "lsb": 25,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE3"
+        },
+        {
+          "name": "valid_3",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE3"
+        }
+      ]
+    },
+    {
+      "name": "CMD_INFO_4",
+      "offset": "0x8c",
+      "access": "RW",
+      "description": "Command Information register.",
+      "width": 32,
+      "reset": "0x7000",
+      "fields": [
+        {
+          "name": "opcode_4",
+          "lsb": 0,
+          "width": 8,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE4"
+        },
+        {
+          "name": "addr_mode_4",
+          "lsb": 8,
+          "width": 2,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE4"
+        },
+        {
+          "name": "addr_swap_en_4",
+          "lsb": 10,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE4"
+        },
+        {
+          "name": "mbyte_en_4",
+          "lsb": 11,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE4"
+        },
+        {
+          "name": "dummy_size_4",
+          "lsb": 12,
+          "width": 3,
+          "access": "RW",
+          "reset": "0x7",
+          "description": "For SPI_DEVICE4"
+        },
+        {
+          "name": "dummy_en_4",
+          "lsb": 15,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE4"
+        },
+        {
+          "name": "payload_en_4",
+          "lsb": 16,
+          "width": 4,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE4"
+        },
+        {
+          "name": "payload_dir_4",
+          "lsb": 20,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE4"
+        },
+        {
+          "name": "payload_swap_en_4",
+          "lsb": 21,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE4"
+        },
+        {
+          "name": "read_pipeline_mode_4",
+          "lsb": 22,
+          "width": 2,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE4"
+        },
+        {
+          "name": "upload_4",
+          "lsb": 24,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE4"
+        },
+        {
+          "name": "busy_4",
+          "lsb": 25,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE4"
+        },
+        {
+          "name": "valid_4",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE4"
+        }
+      ]
+    },
+    {
+      "name": "CMD_INFO_5",
+      "offset": "0x90",
+      "access": "RW",
+      "description": "Command Information register.",
+      "width": 32,
+      "reset": "0x7000",
+      "fields": [
+        {
+          "name": "opcode_5",
+          "lsb": 0,
+          "width": 8,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE5"
+        },
+        {
+          "name": "addr_mode_5",
+          "lsb": 8,
+          "width": 2,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE5"
+        },
+        {
+          "name": "addr_swap_en_5",
+          "lsb": 10,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE5"
+        },
+        {
+          "name": "mbyte_en_5",
+          "lsb": 11,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE5"
+        },
+        {
+          "name": "dummy_size_5",
+          "lsb": 12,
+          "width": 3,
+          "access": "RW",
+          "reset": "0x7",
+          "description": "For SPI_DEVICE5"
+        },
+        {
+          "name": "dummy_en_5",
+          "lsb": 15,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE5"
+        },
+        {
+          "name": "payload_en_5",
+          "lsb": 16,
+          "width": 4,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE5"
+        },
+        {
+          "name": "payload_dir_5",
+          "lsb": 20,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE5"
+        },
+        {
+          "name": "payload_swap_en_5",
+          "lsb": 21,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE5"
+        },
+        {
+          "name": "read_pipeline_mode_5",
+          "lsb": 22,
+          "width": 2,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE5"
+        },
+        {
+          "name": "upload_5",
+          "lsb": 24,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE5"
+        },
+        {
+          "name": "busy_5",
+          "lsb": 25,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE5"
+        },
+        {
+          "name": "valid_5",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE5"
+        }
+      ]
+    },
+    {
+      "name": "CMD_INFO_6",
+      "offset": "0x94",
+      "access": "RW",
+      "description": "Command Information register.",
+      "width": 32,
+      "reset": "0x7000",
+      "fields": [
+        {
+          "name": "opcode_6",
+          "lsb": 0,
+          "width": 8,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE6"
+        },
+        {
+          "name": "addr_mode_6",
+          "lsb": 8,
+          "width": 2,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE6"
+        },
+        {
+          "name": "addr_swap_en_6",
+          "lsb": 10,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE6"
+        },
+        {
+          "name": "mbyte_en_6",
+          "lsb": 11,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE6"
+        },
+        {
+          "name": "dummy_size_6",
+          "lsb": 12,
+          "width": 3,
+          "access": "RW",
+          "reset": "0x7",
+          "description": "For SPI_DEVICE6"
+        },
+        {
+          "name": "dummy_en_6",
+          "lsb": 15,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE6"
+        },
+        {
+          "name": "payload_en_6",
+          "lsb": 16,
+          "width": 4,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE6"
+        },
+        {
+          "name": "payload_dir_6",
+          "lsb": 20,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE6"
+        },
+        {
+          "name": "payload_swap_en_6",
+          "lsb": 21,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE6"
+        },
+        {
+          "name": "read_pipeline_mode_6",
+          "lsb": 22,
+          "width": 2,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE6"
+        },
+        {
+          "name": "upload_6",
+          "lsb": 24,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE6"
+        },
+        {
+          "name": "busy_6",
+          "lsb": 25,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE6"
+        },
+        {
+          "name": "valid_6",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE6"
+        }
+      ]
+    },
+    {
+      "name": "CMD_INFO_7",
+      "offset": "0x98",
+      "access": "RW",
+      "description": "Command Information register.",
+      "width": 32,
+      "reset": "0x7000",
+      "fields": [
+        {
+          "name": "opcode_7",
+          "lsb": 0,
+          "width": 8,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE7"
+        },
+        {
+          "name": "addr_mode_7",
+          "lsb": 8,
+          "width": 2,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE7"
+        },
+        {
+          "name": "addr_swap_en_7",
+          "lsb": 10,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE7"
+        },
+        {
+          "name": "mbyte_en_7",
+          "lsb": 11,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE7"
+        },
+        {
+          "name": "dummy_size_7",
+          "lsb": 12,
+          "width": 3,
+          "access": "RW",
+          "reset": "0x7",
+          "description": "For SPI_DEVICE7"
+        },
+        {
+          "name": "dummy_en_7",
+          "lsb": 15,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE7"
+        },
+        {
+          "name": "payload_en_7",
+          "lsb": 16,
+          "width": 4,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE7"
+        },
+        {
+          "name": "payload_dir_7",
+          "lsb": 20,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE7"
+        },
+        {
+          "name": "payload_swap_en_7",
+          "lsb": 21,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE7"
+        },
+        {
+          "name": "read_pipeline_mode_7",
+          "lsb": 22,
+          "width": 2,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE7"
+        },
+        {
+          "name": "upload_7",
+          "lsb": 24,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE7"
+        },
+        {
+          "name": "busy_7",
+          "lsb": 25,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE7"
+        },
+        {
+          "name": "valid_7",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE7"
+        }
+      ]
+    },
+    {
+      "name": "CMD_INFO_8",
+      "offset": "0x9c",
+      "access": "RW",
+      "description": "Command Information register.",
+      "width": 32,
+      "reset": "0x7000",
+      "fields": [
+        {
+          "name": "opcode_8",
+          "lsb": 0,
+          "width": 8,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE8"
+        },
+        {
+          "name": "addr_mode_8",
+          "lsb": 8,
+          "width": 2,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE8"
+        },
+        {
+          "name": "addr_swap_en_8",
+          "lsb": 10,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE8"
+        },
+        {
+          "name": "mbyte_en_8",
+          "lsb": 11,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE8"
+        },
+        {
+          "name": "dummy_size_8",
+          "lsb": 12,
+          "width": 3,
+          "access": "RW",
+          "reset": "0x7",
+          "description": "For SPI_DEVICE8"
+        },
+        {
+          "name": "dummy_en_8",
+          "lsb": 15,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE8"
+        },
+        {
+          "name": "payload_en_8",
+          "lsb": 16,
+          "width": 4,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE8"
+        },
+        {
+          "name": "payload_dir_8",
+          "lsb": 20,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE8"
+        },
+        {
+          "name": "payload_swap_en_8",
+          "lsb": 21,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE8"
+        },
+        {
+          "name": "read_pipeline_mode_8",
+          "lsb": 22,
+          "width": 2,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE8"
+        },
+        {
+          "name": "upload_8",
+          "lsb": 24,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE8"
+        },
+        {
+          "name": "busy_8",
+          "lsb": 25,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE8"
+        },
+        {
+          "name": "valid_8",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE8"
+        }
+      ]
+    },
+    {
+      "name": "CMD_INFO_9",
+      "offset": "0xa0",
+      "access": "RW",
+      "description": "Command Information register.",
+      "width": 32,
+      "reset": "0x7000",
+      "fields": [
+        {
+          "name": "opcode_9",
+          "lsb": 0,
+          "width": 8,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE9"
+        },
+        {
+          "name": "addr_mode_9",
+          "lsb": 8,
+          "width": 2,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE9"
+        },
+        {
+          "name": "addr_swap_en_9",
+          "lsb": 10,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE9"
+        },
+        {
+          "name": "mbyte_en_9",
+          "lsb": 11,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE9"
+        },
+        {
+          "name": "dummy_size_9",
+          "lsb": 12,
+          "width": 3,
+          "access": "RW",
+          "reset": "0x7",
+          "description": "For SPI_DEVICE9"
+        },
+        {
+          "name": "dummy_en_9",
+          "lsb": 15,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE9"
+        },
+        {
+          "name": "payload_en_9",
+          "lsb": 16,
+          "width": 4,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE9"
+        },
+        {
+          "name": "payload_dir_9",
+          "lsb": 20,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE9"
+        },
+        {
+          "name": "payload_swap_en_9",
+          "lsb": 21,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE9"
+        },
+        {
+          "name": "read_pipeline_mode_9",
+          "lsb": 22,
+          "width": 2,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE9"
+        },
+        {
+          "name": "upload_9",
+          "lsb": 24,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE9"
+        },
+        {
+          "name": "busy_9",
+          "lsb": 25,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE9"
+        },
+        {
+          "name": "valid_9",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE9"
+        }
+      ]
+    },
+    {
+      "name": "CMD_INFO_10",
+      "offset": "0xa4",
+      "access": "RW",
+      "description": "Command Information register.",
+      "width": 32,
+      "reset": "0x7000",
+      "fields": [
+        {
+          "name": "opcode_10",
+          "lsb": 0,
+          "width": 8,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE10"
+        },
+        {
+          "name": "addr_mode_10",
+          "lsb": 8,
+          "width": 2,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE10"
+        },
+        {
+          "name": "addr_swap_en_10",
+          "lsb": 10,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE10"
+        },
+        {
+          "name": "mbyte_en_10",
+          "lsb": 11,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE10"
+        },
+        {
+          "name": "dummy_size_10",
+          "lsb": 12,
+          "width": 3,
+          "access": "RW",
+          "reset": "0x7",
+          "description": "For SPI_DEVICE10"
+        },
+        {
+          "name": "dummy_en_10",
+          "lsb": 15,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE10"
+        },
+        {
+          "name": "payload_en_10",
+          "lsb": 16,
+          "width": 4,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE10"
+        },
+        {
+          "name": "payload_dir_10",
+          "lsb": 20,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE10"
+        },
+        {
+          "name": "payload_swap_en_10",
+          "lsb": 21,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE10"
+        },
+        {
+          "name": "read_pipeline_mode_10",
+          "lsb": 22,
+          "width": 2,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE10"
+        },
+        {
+          "name": "upload_10",
+          "lsb": 24,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE10"
+        },
+        {
+          "name": "busy_10",
+          "lsb": 25,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE10"
+        },
+        {
+          "name": "valid_10",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE10"
+        }
+      ]
+    },
+    {
+      "name": "CMD_INFO_11",
+      "offset": "0xa8",
+      "access": "RW",
+      "description": "Command Information register.",
+      "width": 32,
+      "reset": "0x7000",
+      "fields": [
+        {
+          "name": "opcode_11",
+          "lsb": 0,
+          "width": 8,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE11"
+        },
+        {
+          "name": "addr_mode_11",
+          "lsb": 8,
+          "width": 2,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE11"
+        },
+        {
+          "name": "addr_swap_en_11",
+          "lsb": 10,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE11"
+        },
+        {
+          "name": "mbyte_en_11",
+          "lsb": 11,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE11"
+        },
+        {
+          "name": "dummy_size_11",
+          "lsb": 12,
+          "width": 3,
+          "access": "RW",
+          "reset": "0x7",
+          "description": "For SPI_DEVICE11"
+        },
+        {
+          "name": "dummy_en_11",
+          "lsb": 15,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE11"
+        },
+        {
+          "name": "payload_en_11",
+          "lsb": 16,
+          "width": 4,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE11"
+        },
+        {
+          "name": "payload_dir_11",
+          "lsb": 20,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE11"
+        },
+        {
+          "name": "payload_swap_en_11",
+          "lsb": 21,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE11"
+        },
+        {
+          "name": "read_pipeline_mode_11",
+          "lsb": 22,
+          "width": 2,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE11"
+        },
+        {
+          "name": "upload_11",
+          "lsb": 24,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE11"
+        },
+        {
+          "name": "busy_11",
+          "lsb": 25,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE11"
+        },
+        {
+          "name": "valid_11",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE11"
+        }
+      ]
+    },
+    {
+      "name": "CMD_INFO_12",
+      "offset": "0xac",
+      "access": "RW",
+      "description": "Command Information register.",
+      "width": 32,
+      "reset": "0x7000",
+      "fields": [
+        {
+          "name": "opcode_12",
+          "lsb": 0,
+          "width": 8,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE12"
+        },
+        {
+          "name": "addr_mode_12",
+          "lsb": 8,
+          "width": 2,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE12"
+        },
+        {
+          "name": "addr_swap_en_12",
+          "lsb": 10,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE12"
+        },
+        {
+          "name": "mbyte_en_12",
+          "lsb": 11,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE12"
+        },
+        {
+          "name": "dummy_size_12",
+          "lsb": 12,
+          "width": 3,
+          "access": "RW",
+          "reset": "0x7",
+          "description": "For SPI_DEVICE12"
+        },
+        {
+          "name": "dummy_en_12",
+          "lsb": 15,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE12"
+        },
+        {
+          "name": "payload_en_12",
+          "lsb": 16,
+          "width": 4,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE12"
+        },
+        {
+          "name": "payload_dir_12",
+          "lsb": 20,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE12"
+        },
+        {
+          "name": "payload_swap_en_12",
+          "lsb": 21,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE12"
+        },
+        {
+          "name": "read_pipeline_mode_12",
+          "lsb": 22,
+          "width": 2,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE12"
+        },
+        {
+          "name": "upload_12",
+          "lsb": 24,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE12"
+        },
+        {
+          "name": "busy_12",
+          "lsb": 25,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE12"
+        },
+        {
+          "name": "valid_12",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE12"
+        }
+      ]
+    },
+    {
+      "name": "CMD_INFO_13",
+      "offset": "0xb0",
+      "access": "RW",
+      "description": "Command Information register.",
+      "width": 32,
+      "reset": "0x7000",
+      "fields": [
+        {
+          "name": "opcode_13",
+          "lsb": 0,
+          "width": 8,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE13"
+        },
+        {
+          "name": "addr_mode_13",
+          "lsb": 8,
+          "width": 2,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE13"
+        },
+        {
+          "name": "addr_swap_en_13",
+          "lsb": 10,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE13"
+        },
+        {
+          "name": "mbyte_en_13",
+          "lsb": 11,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE13"
+        },
+        {
+          "name": "dummy_size_13",
+          "lsb": 12,
+          "width": 3,
+          "access": "RW",
+          "reset": "0x7",
+          "description": "For SPI_DEVICE13"
+        },
+        {
+          "name": "dummy_en_13",
+          "lsb": 15,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE13"
+        },
+        {
+          "name": "payload_en_13",
+          "lsb": 16,
+          "width": 4,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE13"
+        },
+        {
+          "name": "payload_dir_13",
+          "lsb": 20,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE13"
+        },
+        {
+          "name": "payload_swap_en_13",
+          "lsb": 21,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE13"
+        },
+        {
+          "name": "read_pipeline_mode_13",
+          "lsb": 22,
+          "width": 2,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE13"
+        },
+        {
+          "name": "upload_13",
+          "lsb": 24,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE13"
+        },
+        {
+          "name": "busy_13",
+          "lsb": 25,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE13"
+        },
+        {
+          "name": "valid_13",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE13"
+        }
+      ]
+    },
+    {
+      "name": "CMD_INFO_14",
+      "offset": "0xb4",
+      "access": "RW",
+      "description": "Command Information register.",
+      "width": 32,
+      "reset": "0x7000",
+      "fields": [
+        {
+          "name": "opcode_14",
+          "lsb": 0,
+          "width": 8,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE14"
+        },
+        {
+          "name": "addr_mode_14",
+          "lsb": 8,
+          "width": 2,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE14"
+        },
+        {
+          "name": "addr_swap_en_14",
+          "lsb": 10,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE14"
+        },
+        {
+          "name": "mbyte_en_14",
+          "lsb": 11,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE14"
+        },
+        {
+          "name": "dummy_size_14",
+          "lsb": 12,
+          "width": 3,
+          "access": "RW",
+          "reset": "0x7",
+          "description": "For SPI_DEVICE14"
+        },
+        {
+          "name": "dummy_en_14",
+          "lsb": 15,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE14"
+        },
+        {
+          "name": "payload_en_14",
+          "lsb": 16,
+          "width": 4,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE14"
+        },
+        {
+          "name": "payload_dir_14",
+          "lsb": 20,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE14"
+        },
+        {
+          "name": "payload_swap_en_14",
+          "lsb": 21,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE14"
+        },
+        {
+          "name": "read_pipeline_mode_14",
+          "lsb": 22,
+          "width": 2,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE14"
+        },
+        {
+          "name": "upload_14",
+          "lsb": 24,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE14"
+        },
+        {
+          "name": "busy_14",
+          "lsb": 25,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE14"
+        },
+        {
+          "name": "valid_14",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE14"
+        }
+      ]
+    },
+    {
+      "name": "CMD_INFO_15",
+      "offset": "0xb8",
+      "access": "RW",
+      "description": "Command Information register.",
+      "width": 32,
+      "reset": "0x7000",
+      "fields": [
+        {
+          "name": "opcode_15",
+          "lsb": 0,
+          "width": 8,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE15"
+        },
+        {
+          "name": "addr_mode_15",
+          "lsb": 8,
+          "width": 2,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE15"
+        },
+        {
+          "name": "addr_swap_en_15",
+          "lsb": 10,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE15"
+        },
+        {
+          "name": "mbyte_en_15",
+          "lsb": 11,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE15"
+        },
+        {
+          "name": "dummy_size_15",
+          "lsb": 12,
+          "width": 3,
+          "access": "RW",
+          "reset": "0x7",
+          "description": "For SPI_DEVICE15"
+        },
+        {
+          "name": "dummy_en_15",
+          "lsb": 15,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE15"
+        },
+        {
+          "name": "payload_en_15",
+          "lsb": 16,
+          "width": 4,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE15"
+        },
+        {
+          "name": "payload_dir_15",
+          "lsb": 20,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE15"
+        },
+        {
+          "name": "payload_swap_en_15",
+          "lsb": 21,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE15"
+        },
+        {
+          "name": "read_pipeline_mode_15",
+          "lsb": 22,
+          "width": 2,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE15"
+        },
+        {
+          "name": "upload_15",
+          "lsb": 24,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE15"
+        },
+        {
+          "name": "busy_15",
+          "lsb": 25,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE15"
+        },
+        {
+          "name": "valid_15",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE15"
+        }
+      ]
+    },
+    {
+      "name": "CMD_INFO_16",
+      "offset": "0xbc",
+      "access": "RW",
+      "description": "Command Information register.",
+      "width": 32,
+      "reset": "0x7000",
+      "fields": [
+        {
+          "name": "opcode_16",
+          "lsb": 0,
+          "width": 8,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE16"
+        },
+        {
+          "name": "addr_mode_16",
+          "lsb": 8,
+          "width": 2,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE16"
+        },
+        {
+          "name": "addr_swap_en_16",
+          "lsb": 10,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE16"
+        },
+        {
+          "name": "mbyte_en_16",
+          "lsb": 11,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE16"
+        },
+        {
+          "name": "dummy_size_16",
+          "lsb": 12,
+          "width": 3,
+          "access": "RW",
+          "reset": "0x7",
+          "description": "For SPI_DEVICE16"
+        },
+        {
+          "name": "dummy_en_16",
+          "lsb": 15,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE16"
+        },
+        {
+          "name": "payload_en_16",
+          "lsb": 16,
+          "width": 4,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE16"
+        },
+        {
+          "name": "payload_dir_16",
+          "lsb": 20,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE16"
+        },
+        {
+          "name": "payload_swap_en_16",
+          "lsb": 21,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE16"
+        },
+        {
+          "name": "read_pipeline_mode_16",
+          "lsb": 22,
+          "width": 2,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE16"
+        },
+        {
+          "name": "upload_16",
+          "lsb": 24,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE16"
+        },
+        {
+          "name": "busy_16",
+          "lsb": 25,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE16"
+        },
+        {
+          "name": "valid_16",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE16"
+        }
+      ]
+    },
+    {
+      "name": "CMD_INFO_17",
+      "offset": "0xc0",
+      "access": "RW",
+      "description": "Command Information register.",
+      "width": 32,
+      "reset": "0x7000",
+      "fields": [
+        {
+          "name": "opcode_17",
+          "lsb": 0,
+          "width": 8,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE17"
+        },
+        {
+          "name": "addr_mode_17",
+          "lsb": 8,
+          "width": 2,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE17"
+        },
+        {
+          "name": "addr_swap_en_17",
+          "lsb": 10,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE17"
+        },
+        {
+          "name": "mbyte_en_17",
+          "lsb": 11,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE17"
+        },
+        {
+          "name": "dummy_size_17",
+          "lsb": 12,
+          "width": 3,
+          "access": "RW",
+          "reset": "0x7",
+          "description": "For SPI_DEVICE17"
+        },
+        {
+          "name": "dummy_en_17",
+          "lsb": 15,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE17"
+        },
+        {
+          "name": "payload_en_17",
+          "lsb": 16,
+          "width": 4,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE17"
+        },
+        {
+          "name": "payload_dir_17",
+          "lsb": 20,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE17"
+        },
+        {
+          "name": "payload_swap_en_17",
+          "lsb": 21,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE17"
+        },
+        {
+          "name": "read_pipeline_mode_17",
+          "lsb": 22,
+          "width": 2,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE17"
+        },
+        {
+          "name": "upload_17",
+          "lsb": 24,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE17"
+        },
+        {
+          "name": "busy_17",
+          "lsb": 25,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE17"
+        },
+        {
+          "name": "valid_17",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE17"
+        }
+      ]
+    },
+    {
+      "name": "CMD_INFO_18",
+      "offset": "0xc4",
+      "access": "RW",
+      "description": "Command Information register.",
+      "width": 32,
+      "reset": "0x7000",
+      "fields": [
+        {
+          "name": "opcode_18",
+          "lsb": 0,
+          "width": 8,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE18"
+        },
+        {
+          "name": "addr_mode_18",
+          "lsb": 8,
+          "width": 2,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE18"
+        },
+        {
+          "name": "addr_swap_en_18",
+          "lsb": 10,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE18"
+        },
+        {
+          "name": "mbyte_en_18",
+          "lsb": 11,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE18"
+        },
+        {
+          "name": "dummy_size_18",
+          "lsb": 12,
+          "width": 3,
+          "access": "RW",
+          "reset": "0x7",
+          "description": "For SPI_DEVICE18"
+        },
+        {
+          "name": "dummy_en_18",
+          "lsb": 15,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE18"
+        },
+        {
+          "name": "payload_en_18",
+          "lsb": 16,
+          "width": 4,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE18"
+        },
+        {
+          "name": "payload_dir_18",
+          "lsb": 20,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE18"
+        },
+        {
+          "name": "payload_swap_en_18",
+          "lsb": 21,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE18"
+        },
+        {
+          "name": "read_pipeline_mode_18",
+          "lsb": 22,
+          "width": 2,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE18"
+        },
+        {
+          "name": "upload_18",
+          "lsb": 24,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE18"
+        },
+        {
+          "name": "busy_18",
+          "lsb": 25,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE18"
+        },
+        {
+          "name": "valid_18",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE18"
+        }
+      ]
+    },
+    {
+      "name": "CMD_INFO_19",
+      "offset": "0xc8",
+      "access": "RW",
+      "description": "Command Information register.",
+      "width": 32,
+      "reset": "0x7000",
+      "fields": [
+        {
+          "name": "opcode_19",
+          "lsb": 0,
+          "width": 8,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE19"
+        },
+        {
+          "name": "addr_mode_19",
+          "lsb": 8,
+          "width": 2,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE19"
+        },
+        {
+          "name": "addr_swap_en_19",
+          "lsb": 10,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE19"
+        },
+        {
+          "name": "mbyte_en_19",
+          "lsb": 11,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE19"
+        },
+        {
+          "name": "dummy_size_19",
+          "lsb": 12,
+          "width": 3,
+          "access": "RW",
+          "reset": "0x7",
+          "description": "For SPI_DEVICE19"
+        },
+        {
+          "name": "dummy_en_19",
+          "lsb": 15,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE19"
+        },
+        {
+          "name": "payload_en_19",
+          "lsb": 16,
+          "width": 4,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE19"
+        },
+        {
+          "name": "payload_dir_19",
+          "lsb": 20,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE19"
+        },
+        {
+          "name": "payload_swap_en_19",
+          "lsb": 21,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE19"
+        },
+        {
+          "name": "read_pipeline_mode_19",
+          "lsb": 22,
+          "width": 2,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE19"
+        },
+        {
+          "name": "upload_19",
+          "lsb": 24,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE19"
+        },
+        {
+          "name": "busy_19",
+          "lsb": 25,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE19"
+        },
+        {
+          "name": "valid_19",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE19"
+        }
+      ]
+    },
+    {
+      "name": "CMD_INFO_20",
+      "offset": "0xcc",
+      "access": "RW",
+      "description": "Command Information register.",
+      "width": 32,
+      "reset": "0x7000",
+      "fields": [
+        {
+          "name": "opcode_20",
+          "lsb": 0,
+          "width": 8,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE20"
+        },
+        {
+          "name": "addr_mode_20",
+          "lsb": 8,
+          "width": 2,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE20"
+        },
+        {
+          "name": "addr_swap_en_20",
+          "lsb": 10,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE20"
+        },
+        {
+          "name": "mbyte_en_20",
+          "lsb": 11,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE20"
+        },
+        {
+          "name": "dummy_size_20",
+          "lsb": 12,
+          "width": 3,
+          "access": "RW",
+          "reset": "0x7",
+          "description": "For SPI_DEVICE20"
+        },
+        {
+          "name": "dummy_en_20",
+          "lsb": 15,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE20"
+        },
+        {
+          "name": "payload_en_20",
+          "lsb": 16,
+          "width": 4,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE20"
+        },
+        {
+          "name": "payload_dir_20",
+          "lsb": 20,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE20"
+        },
+        {
+          "name": "payload_swap_en_20",
+          "lsb": 21,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE20"
+        },
+        {
+          "name": "read_pipeline_mode_20",
+          "lsb": 22,
+          "width": 2,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE20"
+        },
+        {
+          "name": "upload_20",
+          "lsb": 24,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE20"
+        },
+        {
+          "name": "busy_20",
+          "lsb": 25,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE20"
+        },
+        {
+          "name": "valid_20",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE20"
+        }
+      ]
+    },
+    {
+      "name": "CMD_INFO_21",
+      "offset": "0xd0",
+      "access": "RW",
+      "description": "Command Information register.",
+      "width": 32,
+      "reset": "0x7000",
+      "fields": [
+        {
+          "name": "opcode_21",
+          "lsb": 0,
+          "width": 8,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE21"
+        },
+        {
+          "name": "addr_mode_21",
+          "lsb": 8,
+          "width": 2,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE21"
+        },
+        {
+          "name": "addr_swap_en_21",
+          "lsb": 10,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE21"
+        },
+        {
+          "name": "mbyte_en_21",
+          "lsb": 11,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE21"
+        },
+        {
+          "name": "dummy_size_21",
+          "lsb": 12,
+          "width": 3,
+          "access": "RW",
+          "reset": "0x7",
+          "description": "For SPI_DEVICE21"
+        },
+        {
+          "name": "dummy_en_21",
+          "lsb": 15,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE21"
+        },
+        {
+          "name": "payload_en_21",
+          "lsb": 16,
+          "width": 4,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE21"
+        },
+        {
+          "name": "payload_dir_21",
+          "lsb": 20,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE21"
+        },
+        {
+          "name": "payload_swap_en_21",
+          "lsb": 21,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE21"
+        },
+        {
+          "name": "read_pipeline_mode_21",
+          "lsb": 22,
+          "width": 2,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE21"
+        },
+        {
+          "name": "upload_21",
+          "lsb": 24,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE21"
+        },
+        {
+          "name": "busy_21",
+          "lsb": 25,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE21"
+        },
+        {
+          "name": "valid_21",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE21"
+        }
+      ]
+    },
+    {
+      "name": "CMD_INFO_22",
+      "offset": "0xd4",
+      "access": "RW",
+      "description": "Command Information register.",
+      "width": 32,
+      "reset": "0x7000",
+      "fields": [
+        {
+          "name": "opcode_22",
+          "lsb": 0,
+          "width": 8,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE22"
+        },
+        {
+          "name": "addr_mode_22",
+          "lsb": 8,
+          "width": 2,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE22"
+        },
+        {
+          "name": "addr_swap_en_22",
+          "lsb": 10,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE22"
+        },
+        {
+          "name": "mbyte_en_22",
+          "lsb": 11,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE22"
+        },
+        {
+          "name": "dummy_size_22",
+          "lsb": 12,
+          "width": 3,
+          "access": "RW",
+          "reset": "0x7",
+          "description": "For SPI_DEVICE22"
+        },
+        {
+          "name": "dummy_en_22",
+          "lsb": 15,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE22"
+        },
+        {
+          "name": "payload_en_22",
+          "lsb": 16,
+          "width": 4,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE22"
+        },
+        {
+          "name": "payload_dir_22",
+          "lsb": 20,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE22"
+        },
+        {
+          "name": "payload_swap_en_22",
+          "lsb": 21,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE22"
+        },
+        {
+          "name": "read_pipeline_mode_22",
+          "lsb": 22,
+          "width": 2,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE22"
+        },
+        {
+          "name": "upload_22",
+          "lsb": 24,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE22"
+        },
+        {
+          "name": "busy_22",
+          "lsb": 25,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE22"
+        },
+        {
+          "name": "valid_22",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE22"
+        }
+      ]
+    },
+    {
+      "name": "CMD_INFO_23",
+      "offset": "0xd8",
+      "access": "RW",
+      "description": "Command Information register.",
+      "width": 32,
+      "reset": "0x7000",
+      "fields": [
+        {
+          "name": "opcode_23",
+          "lsb": 0,
+          "width": 8,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE23"
+        },
+        {
+          "name": "addr_mode_23",
+          "lsb": 8,
+          "width": 2,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE23"
+        },
+        {
+          "name": "addr_swap_en_23",
+          "lsb": 10,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE23"
+        },
+        {
+          "name": "mbyte_en_23",
+          "lsb": 11,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE23"
+        },
+        {
+          "name": "dummy_size_23",
+          "lsb": 12,
+          "width": 3,
+          "access": "RW",
+          "reset": "0x7",
+          "description": "For SPI_DEVICE23"
+        },
+        {
+          "name": "dummy_en_23",
+          "lsb": 15,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE23"
+        },
+        {
+          "name": "payload_en_23",
+          "lsb": 16,
+          "width": 4,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE23"
+        },
+        {
+          "name": "payload_dir_23",
+          "lsb": 20,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE23"
+        },
+        {
+          "name": "payload_swap_en_23",
+          "lsb": 21,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE23"
+        },
+        {
+          "name": "read_pipeline_mode_23",
+          "lsb": 22,
+          "width": 2,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE23"
+        },
+        {
+          "name": "upload_23",
+          "lsb": 24,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE23"
+        },
+        {
+          "name": "busy_23",
+          "lsb": 25,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE23"
+        },
+        {
+          "name": "valid_23",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For SPI_DEVICE23"
+        }
+      ]
+    },
+    {
+      "name": "CMD_INFO_EN4B",
+      "offset": "0xdc",
+      "access": "RW",
+      "description": "EN4B command information register.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "opcode",
+          "lsb": 0,
+          "width": 8,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Vendor-specific opcode for EN4B, typically `0xb7`."
+        },
+        {
+          "name": "valid",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If set, the command is active and can be matched on command receive. Otherwise, this command information entry is ignored."
+        }
+      ]
+    },
+    {
+      "name": "CMD_INFO_EX4B",
+      "offset": "0xe0",
+      "access": "RW",
+      "description": "EX4B command information register.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "opcode",
+          "lsb": 0,
+          "width": 8,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Vendor-specific opcode for EX4B, typically `0xe9`."
+        },
+        {
+          "name": "valid",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If set, the command is active and can be matched on command receive. Otherwise, this command information entry is ignored."
+        }
+      ]
+    },
+    {
+      "name": "CMD_INFO_WREN",
+      "offset": "0xe4",
+      "access": "RW",
+      "description": "Write Enable (WREN) command information register.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "opcode",
+          "lsb": 0,
+          "width": 8,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Vendor-specific opcode for WREN, typically `0x06`."
+        },
+        {
+          "name": "valid",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If set, the command is active and can be matched on command receive. Otherwise, this command information entry is ignored."
+        }
+      ]
+    },
+    {
+      "name": "CMD_INFO_WRDI",
+      "offset": "0xe8",
+      "access": "RW",
+      "description": "Write Disable (WRDI) command information register.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "opcode",
+          "lsb": 0,
+          "width": 8,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Vendor-specific opcode for WRDI, typically `0x04`."
+        },
+        {
+          "name": "valid",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If set, the command is active and can be matched on command receive. Otherwise, this command information entry is ignored."
+        }
+      ]
+    },
+    {
+      "name": "TPM_CAP",
+      "offset": "0x800",
+      "access": "RO",
+      "description": "TPM HWIP Capability register.",
+      "width": 32,
+      "reset": "0x660100",
+      "fields": [
+        {
+          "name": "rev",
+          "lsb": 0,
+          "width": 8,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "Revision of the TPM submodule."
+        },
+        {
+          "name": "locality",
+          "lsb": 8,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x1",
+          "description": "If set, the TPM submodule supports 5 Localities, otherwise only one Locality is supported."
+        },
+        {
+          "name": "max_wr_size",
+          "lsb": 16,
+          "width": 3,
+          "access": "RO",
+          "reset": "0x6",
+          "description": "The maximum write size in bytes the TPM submodule supports. The maximum write size is 2 to the power of the value in this field (between 4 and 64 byes)."
+        },
+        {
+          "name": "max_rd_size",
+          "lsb": 20,
+          "width": 3,
+          "access": "RO",
+          "reset": "0x6",
+          "description": "The maximum read size in bytes the TPM submodule supports. The maximum read size is 2 to the power of the value in this field (between 4 and 64 byes)."
+        }
+      ]
+    },
+    {
+      "name": "TPM_CFG",
+      "offset": "0x804",
+      "access": "RW",
+      "description": "TPM Configuration register.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "en",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If set, the TPM submodule accepts the transactions over SPI."
+        },
+        {
+          "name": "tpm_mode",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Configure the TPM mode. If set, the TPM is in CRB mode, otherwise it is FIFO mode."
+        },
+        {
+          "name": "hw_reg_dis",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If unset, TPM submodule directly returns the return-by-HW registers for read requests."
+        },
+        {
+          "name": "tpm_reg_chk_dis",
+          "lsb": 3,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If set, the logic does not compare the upper 8 bits of the received address with the `TpmAddr` constant, `0xD4`."
+        },
+        {
+          "name": "invalid_locality",
+          "lsb": 4,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If set, TPM submodule returns the invalid data (`0xFF`) for the out of the max Locality request. If the request is a write request, The HW will still upload the command and address. In that case, SW still needs to precess the incoming invalid command."
+        }
+      ]
+    },
+    {
+      "name": "TPM_STATUS",
+      "offset": "0x808",
+      "access": "MIXED",
+      "description": "TPM submodule state register.",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "cmdaddr_notempty",
+          "lsb": 0,
+          "width": 1,
+          "access": "RO",
+          "description": "If set, !!TPM_CMD_ADDR contains valid data. This status is reported via the interrupt also."
+        },
+        {
+          "name": "wrfifo_pending",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW0C",
+          "description": "If set, the Write FIFO is reserved for software processing."
+        },
+        {
+          "name": "rdfifo_aborted",
+          "lsb": 2,
+          "width": 1,
+          "access": "RO",
+          "description": "If set, the last Read FIFO command was aborted."
+        }
+      ]
+    },
+    {
+      "name": "TPM_ACCESS_0",
+      "offset": "0x80c",
+      "access": "RW",
+      "description": "TPM_ACCESS_x register.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "access_0",
+          "lsb": 0,
+          "width": 8,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "TPM_ACCESS"
+        },
+        {
+          "name": "access_1",
+          "lsb": 8,
+          "width": 8,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "TPM_ACCESS"
+        },
+        {
+          "name": "access_2",
+          "lsb": 16,
+          "width": 8,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "TPM_ACCESS"
+        },
+        {
+          "name": "access_3",
+          "lsb": 24,
+          "width": 8,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "TPM_ACCESS"
+        }
+      ]
+    },
+    {
+      "name": "TPM_ACCESS_1",
+      "offset": "0x810",
+      "access": "RW",
+      "description": "TPM_ACCESS_x register.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "access_4",
+          "lsb": 0,
+          "width": 8,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For TPM1"
+        }
+      ]
+    },
+    {
+      "name": "TPM_STS",
+      "offset": "0x814",
+      "access": "RW",
+      "description": "TPM_STS_x register.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "sts",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "TPM_STS_x"
+        }
+      ]
+    },
+    {
+      "name": "TPM_INTF_CAPABILITY",
+      "offset": "0x818",
+      "access": "RW",
+      "description": "TPM_INTF_CAPABILITY register.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "intf_capability",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "TPM_INTF_CAPABILITY"
+        }
+      ]
+    },
+    {
+      "name": "TPM_INT_ENABLE",
+      "offset": "0x81c",
+      "access": "RW",
+      "description": "TPM_INT_ENABLE register.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "int_enable",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "TPM_INT_ENABLE"
+        }
+      ]
+    },
+    {
+      "name": "TPM_INT_VECTOR",
+      "offset": "0x820",
+      "access": "RW",
+      "description": "TPM_INT_VECTOR register.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "int_vector",
+          "lsb": 0,
+          "width": 8,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "TPM_INT_VECTOR"
+        }
+      ]
+    },
+    {
+      "name": "TPM_INT_STATUS",
+      "offset": "0x824",
+      "access": "RW",
+      "description": "TPM_INT_STATUS register.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "int_status",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "TPM_INT_STATUS"
+        }
+      ]
+    },
+    {
+      "name": "TPM_DID_VID",
+      "offset": "0x828",
+      "access": "RW",
+      "description": "TPM_DID/ TPM_VID register.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "vid",
+          "lsb": 0,
+          "width": 16,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "TPM_VID"
+        },
+        {
+          "name": "did",
+          "lsb": 16,
+          "width": 16,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "TPM_DID"
+        }
+      ]
+    },
+    {
+      "name": "TPM_RID",
+      "offset": "0x82c",
+      "access": "RW",
+      "description": "TPM_RID register.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "rid",
+          "lsb": 0,
+          "width": 8,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "TPM_RID"
+        }
+      ]
+    },
+    {
+      "name": "TPM_CMD_ADDR",
+      "offset": "0x830",
+      "access": "RO",
+      "description": "TPM Command and Address buffer.",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "addr",
+          "lsb": 0,
+          "width": 24,
+          "access": "RO",
+          "description": "Received address."
+        },
+        {
+          "name": "cmd",
+          "lsb": 24,
+          "width": 8,
+          "access": "RO",
+          "description": "Received command."
+        }
+      ]
+    },
+    {
+      "name": "TPM_READ_FIFO",
+      "offset": "0x834",
+      "access": "WO",
+      "description": "TPM Read command return data FIFO.",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "value",
+          "lsb": 0,
+          "width": 32,
+          "access": "WO",
+          "description": "Write port of the read FIFO."
+        }
+      ]
+    },
+    {
+      "name": "EGRESS_BUFFER",
+      "offset": "0x1000",
+      "access": "WO",
+      "description": "SPI internal egress buffer. | Offset (Words) | Length (Words) | Purpose | |:--------------:|:--------------:|:-------------------------------------------| | 0 | 512 | Flash mode Read buffer for emulated flash. | | 512 | 256 | Flash mode Mailbox. | | 768 | 64 | Flash mode SFDP configuration buffer. | | 832 | 16 | TPM Read FIFO. |",
+      "kind": "window",
+      "size_bytes": 3392
+    },
+    {
+      "name": "INGRESS_BUFFER",
+      "offset": "0x1e00",
+      "access": "RO",
+      "description": "SPI internal ingress buffer. | Offset (Words) | Length (Words) | Purpose | |:--------------:|:--------------:|:----------------------------------| | 0 | 64 | Flash mode Payload FIFO. | | 64 | 16 | Flash mode uploaded command FIFO. | | 80 | 16 | Flash mode uploaded address FIFO. | | 96 | 16 | TPM Write FIFO. |",
+      "kind": "window",
+      "size_bytes": 448
+    }
+  ],
+  "filesets": {
+    "rtl": {
+      "type": "rtl",
+      "files": [
+        "rtl/spi_device_reg_top.sv",
+        "rtl/spi_cmdparse.sv",
+        "rtl/spid_dpram.sv",
+        "rtl/spid_readsram.sv",
+        "rtl/spid_readbuffer.sv",
+        "rtl/spi_readcmd.sv",
+        "rtl/spi_passthrough.sv",
+        "rtl/spid_status.sv",
+        "rtl/spid_jedec.sv",
+        "rtl/spid_addr_4b.sv",
+        "rtl/spid_fifo2sram_adapter.sv",
+        "rtl/spid_csb_sync.sv",
+        "rtl/spid_upload.sv",
+        "rtl/spi_tpm.sv",
+        "rtl/spi_s2p.sv",
+        "rtl/spi_p2s.sv",
+        "rtl/spi_device.sv"
+      ],
+      "depends": [
+        "opentitan-tlul",
+        "opentitan-prim",
+        "lowrisc:prim:clock_buf",
+        "lowrisc:prim:clock_gating",
+        "lowrisc:prim:clock_inv",
+        "lowrisc:prim:mubi",
+        "lowrisc:prim:ram_2p_pkg",
+        "lowrisc:prim:ram_1r1w_pkg",
+        "lowrisc:prim:ram_2p_async_adv",
+        "lowrisc:prim:ram_1r1w_async_adv",
+        "lowrisc:prim:edge_detector",
+        "lowrisc:prim:rst_sync",
+        "lowrisc:prim:racl_error_arb",
+        "lowrisc:ip:lc_ctrl_pkg",
+        "lowrisc:prim:lc_sync",
+        "lowrisc:ip:spi_device_pkg",
+        "lowrisc:virtual_constants:top_racl_pkg"
+      ]
+    },
+    "lowrisc:ip:spi_device_pkg": {
+      "type": "rtl",
+      "files": [
+        "rtl/spi_device_reg_pkg.sv",
+        "rtl/spi_device_pkg.sv"
+      ]
+    }
+  },
+  "top_module": "spi_device"
 }

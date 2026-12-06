@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-19T06:12:51Z",
-  "updated": "2026-04-19T06:12:51Z",
+  "updated": "2026-12-06T22:09:23Z",
   "source": {
     "type": "git",
     "url": "https://github.com/lowRISC/opentitan",
@@ -70,7 +70,7 @@
       "direction": "slave",
       "protocol": "TL-UL",
       "port": "tl_i",
-      "width": 32,
+      "width": 109,
       "description": "TileLink host-to-device interface for register access."
     },
     {
@@ -78,48 +78,442 @@
       "direction": "master",
       "protocol": "TL-UL",
       "port": "tl_o",
-      "width": 32,
+      "width": 66,
       "description": "TileLink device-to-host interface for register access."
-    },
-    {
-      "type": "bus",
-      "direction": "output",
-      "protocol": "TL-UL",
-      "port": "tl_win_o",
-      "width": 32,
-      "description": "TileLink host-to-device interface for windowed access."
-    },
-    {
-      "type": "bus",
-      "direction": "input",
-      "protocol": "TL-UL",
-      "port": "tl_win_i",
-      "width": 32,
-      "description": "TileLink device-to-host interface for windowed access."
-    },
-    {
-      "type": "custom",
-      "direction": "output",
-      "protocol": "usbdev_reg_pkg::usbdev_reg2hw_t",
-      "port": "reg2hw",
-      "width": 43,
-      "description": "Register-to-hardware interface for write operations."
-    },
-    {
-      "type": "custom",
-      "direction": "input",
-      "protocol": "usbdev_reg_pkg::usbdev_hw2reg_t",
-      "port": "hw2reg",
-      "width": 43,
-      "description": "Hardware-to-register interface for read operations."
     },
     {
       "type": "interrupt",
       "direction": "output",
-      "protocol": "generic",
-      "port": "intg_err_o",
+      "protocol": "level",
+      "port": "intr_pkt_received_o",
       "width": 1,
-      "description": "Integrity error output signal for alert generation."
+      "description": "Raised if a packet was received using an OUT or SETUP transaction. This interrupt is directly tied to whether the RX FIFO is empty, so it should be cleared only after handling the FIFO entry. (status interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_pkt_sent_o",
+      "width": 1,
+      "description": "Raised if a packet was sent as part of an IN transaction. This interrupt is directly tied to whether a sent packet has not been acknowledged in the !!in_sent register. It should be cleared only after clearing all bits in the !!in_sent register. (status interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_disconnected_o",
+      "width": 1,
+      "description": "Raised if VBUS is lost or the pullup is disabled, thus the link is disconnected. (event interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_host_lost_o",
+      "width": 1,
+      "description": "Raised if link is active but SOF was not received from host for 4.096 ms. The SOF should be every 1 ms. (event interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_link_reset_o",
+      "width": 1,
+      "description": "Raised if the link is at SE0 longer than 3 us indicating a link reset (host asserts for min 10 ms, device can react after 2.5 us). (event interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_link_suspend_o",
+      "width": 1,
+      "description": "Raised if the line has signaled J for longer than 3ms and is therefore in suspend state. (event interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_link_resume_o",
+      "width": 1,
+      "description": "Raised when the link becomes active again after being suspended. (event interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_av_out_empty_o",
+      "width": 1,
+      "description": "Raised when the Available OUT Buffer FIFO is empty and the device interface is enabled. This interrupt is directly tied to the FIFO status, so the Available OUT Buffer FIFO must be provided with a free buffer before the interrupt can be cleared. (status interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_rx_full_o",
+      "width": 1,
+      "description": "Raised when the RX FIFO is full and the device interface is enabled. This interrupt is directly tied to the FIFO status, so the RX FIFO must have an entry removed before the interrupt is cleared. If the condition is not cleared, the interrupt can re-assert. (status interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_av_overflow_o",
+      "width": 1,
+      "description": "Raised if a write was done to either the Available OUT Buffer FIFO or the Available SETUP Buffer FIFO when the FIFO was full. (event interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_link_in_err_o",
+      "width": 1,
+      "description": "Raised if a packet to an IN endpoint started to be received but was then dropped due to an error. After transmitting the IN payload, the USB device expects a valid ACK handshake packet. This error is raised if either the packet or CRC is invalid, leading to a NAK instead, or if a different token was received. (event interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_rx_crc_err_o",
+      "width": 1,
+      "description": "Raised if a CRC error occurred on a received packet. (event interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_rx_pid_err_o",
+      "width": 1,
+      "description": "Raised if an invalid Packet IDentifier (PID) was received. (event interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_rx_bitstuff_err_o",
+      "width": 1,
+      "description": "Raised if an invalid bitstuffing was received. (event interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_frame_o",
+      "width": 1,
+      "description": "Raised when the USB frame number is updated with a valid SOF. (event interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_powered_o",
+      "width": 1,
+      "description": "Raised if VBUS is applied. (event interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_link_out_err_o",
+      "width": 1,
+      "description": "Raised if a packet to an OUT endpoint started to be received but was then dropped due to an error. This error is raised if the data toggle, token, packet and/or CRC are invalid, or if the appropriate Available OUT Buffer FIFO is empty and/or the Received Buffer FIFO is full when a packet should have been received. Attempting to perform an OUT transaction to an endpoint that is stalled, i.e. its control bit in `out_stall` is set, will also cause this error to be raised. (event interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_av_setup_empty_o",
+      "width": 1,
+      "description": "Raised when the Available SETUP Buffer FIFO is empty and the device interface is enabled. This interrupt is directly tied to the FIFO status, so the Available SETUP Buffer FIFO must be provided with a free buffer before the interrupt can be cleared. (status interrupt)"
+    },
+    {
+      "name": "alerts",
+      "type": "alert",
+      "protocol": "prim_alert",
+      "description": "Alert senders: fatal_fault",
+      "signals": [
+        {
+          "name": "alert_rx_i",
+          "direction": "input",
+          "width": 4
+        },
+        {
+          "name": "alert_tx_o",
+          "direction": "output",
+          "width": 2
+        }
+      ]
+    },
+    {
+      "name": "usb_dp",
+      "type": "io",
+      "direction": "inout",
+      "description": "USB data D+",
+      "signals": [
+        {
+          "name": "cio_usb_dp_i",
+          "direction": "input",
+          "width": 1
+        },
+        {
+          "name": "cio_usb_dp_o",
+          "direction": "output",
+          "width": 1
+        },
+        {
+          "name": "cio_usb_dp_en_o",
+          "direction": "output",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "usb_dn",
+      "type": "io",
+      "direction": "inout",
+      "description": "USB data D-",
+      "signals": [
+        {
+          "name": "cio_usb_dn_i",
+          "direction": "input",
+          "width": 1
+        },
+        {
+          "name": "cio_usb_dn_o",
+          "direction": "output",
+          "width": 1
+        },
+        {
+          "name": "cio_usb_dn_en_o",
+          "direction": "output",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "sense",
+      "type": "io",
+      "direction": "input",
+      "description": "USB host VBUS sense",
+      "signals": [
+        {
+          "name": "cio_sense_i",
+          "direction": "input",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "usb_rx_d",
+      "type": "signal",
+      "protocol": "logic",
+      "description": "USB RX data from an external differential receiver, if available",
+      "signals": [
+        {
+          "name": "usb_rx_d_i",
+          "direction": "input",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "usb_tx_d",
+      "type": "signal",
+      "protocol": "logic",
+      "description": "USB transmit data value (not used if usb_tx_se0 is set)",
+      "signals": [
+        {
+          "name": "usb_tx_d_o",
+          "direction": "output",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "usb_tx_se0",
+      "type": "signal",
+      "protocol": "logic",
+      "description": "Force transmission of a USB single-ended zero (i.e. both D+ and D- are low) regardless of usb_tx_d",
+      "signals": [
+        {
+          "name": "usb_tx_se0_o",
+          "direction": "output",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "usb_tx_use_d_se0",
+      "type": "signal",
+      "protocol": "logic",
+      "description": "Use the usb_tx_d and usb_tx_se0 TX interface, instead of usb_dp_o and usb_dn_o",
+      "signals": [
+        {
+          "name": "usb_tx_use_d_se0_o",
+          "direction": "output",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "usb_dp_pullup",
+      "type": "signal",
+      "protocol": "logic",
+      "description": "USB D+ pullup control",
+      "signals": [
+        {
+          "name": "usb_dp_pullup_o",
+          "direction": "output",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "usb_dn_pullup",
+      "type": "signal",
+      "protocol": "logic",
+      "description": "USB D- pullup control",
+      "signals": [
+        {
+          "name": "usb_dn_pullup_o",
+          "direction": "output",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "usb_rx_enable",
+      "type": "signal",
+      "protocol": "logic",
+      "description": "USB differential receiver enable",
+      "signals": [
+        {
+          "name": "usb_rx_enable_o",
+          "direction": "output",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "usb_ref_val",
+      "type": "signal",
+      "protocol": "logic",
+      "description": "This indicates that USB timing reference signal 'usb_ref_pulse' is valid",
+      "signals": [
+        {
+          "name": "usb_ref_val_o",
+          "direction": "output",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "usb_ref_pulse",
+      "type": "signal",
+      "protocol": "logic",
+      "description": "USB timing reference signal. This signal pulses for a single 48MHz clock every 1ms USB frame",
+      "signals": [
+        {
+          "name": "usb_ref_pulse_o",
+          "direction": "output",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "usb_aon_suspend_req",
+      "type": "signal",
+      "protocol": "logic",
+      "description": "Request to activate the AON/Wake module and take control of the USB pullups",
+      "signals": [
+        {
+          "name": "usb_aon_suspend_req_o",
+          "direction": "output",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "usb_aon_wake_ack",
+      "type": "signal",
+      "protocol": "logic",
+      "description": "Acknowledge a wake signal from the AON/Wake and relinquish control of the USB pullups",
+      "signals": [
+        {
+          "name": "usb_aon_wake_ack_o",
+          "direction": "output",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "usb_aon_bus_reset",
+      "type": "signal",
+      "protocol": "logic",
+      "description": "Indicates that the reason for waking was that a USB Bus Reset occurred",
+      "signals": [
+        {
+          "name": "usb_aon_bus_reset_i",
+          "direction": "input",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "usb_aon_sense_lost",
+      "type": "signal",
+      "protocol": "logic",
+      "description": "Indicates that the reason for waking was that the VBUS/SENSE signal became deasserted",
+      "signals": [
+        {
+          "name": "usb_aon_sense_lost_i",
+          "direction": "input",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "usb_aon_bus_not_idle",
+      "type": "signal",
+      "protocol": "logic",
+      "description": "Indicates that the reason for waking was that the USB is in a non-idle state",
+      "signals": [
+        {
+          "name": "usb_aon_bus_not_idle_i",
+          "direction": "input",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "usb_aon_wake_detect_active",
+      "type": "signal",
+      "protocol": "logic",
+      "description": "Indicates that the external AON/Wake module is active and controlling the USB pullups",
+      "signals": [
+        {
+          "name": "usb_aon_wake_detect_active_i",
+          "direction": "input",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "ram_cfg",
+      "type": "signal",
+      "protocol": "prim_ram_1p_pkg::ram_1p_cfg",
+      "description": "req_rsp rsp",
+      "signals": [
+        {
+          "name": "ram_cfg_i",
+          "direction": "input",
+          "width": 13
+        },
+        {
+          "name": "ram_cfg_o",
+          "direction": "output",
+          "width": 1
+        }
+      ]
     }
   ],
   "parameters": [
@@ -193,29 +587,33 @@
   },
   "dependencies": [
     {
-      "name": "prim_assert",
-      "type": "library",
-      "description": "Assertion library for design verification."
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:edge_detector"
     },
     {
-      "name": "tlul_pkg",
-      "type": "library",
-      "description": "TileLink Ultra-Lite protocol package."
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:ram_1p_adv"
     },
     {
-      "name": "usbdev_reg_pkg",
-      "type": "library",
-      "description": "Register package for USB device controller."
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "rtl"
     },
     {
-      "name": "usbdev_pkg",
-      "type": "library",
-      "description": "USB device controller package."
+      "name": "opentitan-tlul",
+      "type": "ip",
+      "fileset": "lowrisc:tlul:socket_1n"
     },
     {
-      "name": "usb_consts_pkg",
-      "type": "library",
-      "description": "USB constants package."
+      "name": "opentitan-tlul",
+      "type": "ip",
+      "fileset": "rtl"
+    },
+    {
+      "name": "lowrisc:prim:flop",
+      "type": "virtual"
     }
   ],
   "test": {
@@ -259,5 +657,2946 @@
     "schema": {
       "version": "1.0.0"
     }
-  }
+  },
+  "registers": [
+    {
+      "name": "INTR_STATE",
+      "offset": "0x0",
+      "access": "MIXED",
+      "description": "Interrupt State Register",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "pkt_received",
+          "lsb": 0,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "Raised if a packet was received using an OUT or SETUP transaction. This interrupt is directly tied to whether the RX FIFO is empty, so it should be cleared only after handling the FIFO entry."
+        },
+        {
+          "name": "pkt_sent",
+          "lsb": 1,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "Raised if a packet was sent as part of an IN transaction. This interrupt is directly tied to whether a sent packet has not been acknowledged in the !!in_sent register. It should be cleared only after clearing all bits in the !!in_sent register."
+        },
+        {
+          "name": "disconnected",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "Raised if VBUS is lost or the pullup is disabled, thus the link is disconnected."
+        },
+        {
+          "name": "host_lost",
+          "lsb": 3,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "Raised if link is active but SOF was not received from host for 4.096 ms. The SOF should be every 1 ms."
+        },
+        {
+          "name": "link_reset",
+          "lsb": 4,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "Raised if the link is at SE0 longer than 3 us indicating a link reset (host asserts for min 10 ms, device can react after 2.5 us)."
+        },
+        {
+          "name": "link_suspend",
+          "lsb": 5,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "Raised if the line has signaled J for longer than 3ms and is therefore in suspend state."
+        },
+        {
+          "name": "link_resume",
+          "lsb": 6,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "Raised when the link becomes active again after being suspended."
+        },
+        {
+          "name": "av_out_empty",
+          "lsb": 7,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "Raised when the Available OUT Buffer FIFO is empty and the device interface is enabled. This interrupt is directly tied to the FIFO status, so the Available OUT Buffer FIFO must be provided with a free buffer before the interrupt can be cleared."
+        },
+        {
+          "name": "rx_full",
+          "lsb": 8,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "Raised when the RX FIFO is full and the device interface is enabled. This interrupt is directly tied to the FIFO status, so the RX FIFO must have an entry removed before the interrupt is cleared. If the condition is not cleared, the interrupt can re-assert."
+        },
+        {
+          "name": "av_overflow",
+          "lsb": 9,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "Raised if a write was done to either the Available OUT Buffer FIFO or the Available SETUP Buffer FIFO when the FIFO was full."
+        },
+        {
+          "name": "link_in_err",
+          "lsb": 10,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "Raised if a packet to an IN endpoint started to be received but was then dropped due to an error. After transmitting the IN payload, the USB device expects a valid ACK handshake packet. This error is raised if either the packet or CRC is invalid, leading to a NAK instead, or if a different token was received."
+        },
+        {
+          "name": "rx_crc_err",
+          "lsb": 11,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "Raised if a CRC error occurred on a received packet."
+        },
+        {
+          "name": "rx_pid_err",
+          "lsb": 12,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "Raised if an invalid Packet IDentifier (PID) was received."
+        },
+        {
+          "name": "rx_bitstuff_err",
+          "lsb": 13,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "Raised if an invalid bitstuffing was received."
+        },
+        {
+          "name": "frame",
+          "lsb": 14,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "Raised when the USB frame number is updated with a valid SOF."
+        },
+        {
+          "name": "powered",
+          "lsb": 15,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "Raised if VBUS is applied."
+        },
+        {
+          "name": "link_out_err",
+          "lsb": 16,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "Raised if a packet to an OUT endpoint started to be received but was then dropped due to an error. This error is raised if the data toggle, token, packet and/or CRC are invalid, or if the appropriate Available OUT Buffer FIFO is empty and/or the Received Buffer FIFO is full when a packet should have been received. Attempting to perform an OUT transaction to an endpoint that is stalled, i.e. its control bit in `out_stall` is set, will also cause this error to be raised."
+        },
+        {
+          "name": "av_setup_empty",
+          "lsb": 17,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "Raised when the Available SETUP Buffer FIFO is empty and the device interface is enabled. This interrupt is directly tied to the FIFO status, so the Available SETUP Buffer FIFO must be provided with a free buffer before the interrupt can be cleared."
+        }
+      ]
+    },
+    {
+      "name": "INTR_ENABLE",
+      "offset": "0x4",
+      "access": "RW",
+      "description": "Interrupt Enable Register",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "pkt_received",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable interrupt when !!INTR_STATE.pkt_received is set."
+        },
+        {
+          "name": "pkt_sent",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable interrupt when !!INTR_STATE.pkt_sent is set."
+        },
+        {
+          "name": "disconnected",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable interrupt when !!INTR_STATE.disconnected is set."
+        },
+        {
+          "name": "host_lost",
+          "lsb": 3,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable interrupt when !!INTR_STATE.host_lost is set."
+        },
+        {
+          "name": "link_reset",
+          "lsb": 4,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable interrupt when !!INTR_STATE.link_reset is set."
+        },
+        {
+          "name": "link_suspend",
+          "lsb": 5,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable interrupt when !!INTR_STATE.link_suspend is set."
+        },
+        {
+          "name": "link_resume",
+          "lsb": 6,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable interrupt when !!INTR_STATE.link_resume is set."
+        },
+        {
+          "name": "av_out_empty",
+          "lsb": 7,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable interrupt when !!INTR_STATE.av_out_empty is set."
+        },
+        {
+          "name": "rx_full",
+          "lsb": 8,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable interrupt when !!INTR_STATE.rx_full is set."
+        },
+        {
+          "name": "av_overflow",
+          "lsb": 9,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable interrupt when !!INTR_STATE.av_overflow is set."
+        },
+        {
+          "name": "link_in_err",
+          "lsb": 10,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable interrupt when !!INTR_STATE.link_in_err is set."
+        },
+        {
+          "name": "rx_crc_err",
+          "lsb": 11,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable interrupt when !!INTR_STATE.rx_crc_err is set."
+        },
+        {
+          "name": "rx_pid_err",
+          "lsb": 12,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable interrupt when !!INTR_STATE.rx_pid_err is set."
+        },
+        {
+          "name": "rx_bitstuff_err",
+          "lsb": 13,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable interrupt when !!INTR_STATE.rx_bitstuff_err is set."
+        },
+        {
+          "name": "frame",
+          "lsb": 14,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable interrupt when !!INTR_STATE.frame is set."
+        },
+        {
+          "name": "powered",
+          "lsb": 15,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable interrupt when !!INTR_STATE.powered is set."
+        },
+        {
+          "name": "link_out_err",
+          "lsb": 16,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable interrupt when !!INTR_STATE.link_out_err is set."
+        },
+        {
+          "name": "av_setup_empty",
+          "lsb": 17,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable interrupt when !!INTR_STATE.av_setup_empty is set."
+        }
+      ]
+    },
+    {
+      "name": "INTR_TEST",
+      "offset": "0x8",
+      "access": "WO",
+      "description": "Interrupt Test Register",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "pkt_received",
+          "lsb": 0,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to force !!INTR_STATE.pkt_received to 1."
+        },
+        {
+          "name": "pkt_sent",
+          "lsb": 1,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to force !!INTR_STATE.pkt_sent to 1."
+        },
+        {
+          "name": "disconnected",
+          "lsb": 2,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to force !!INTR_STATE.disconnected to 1."
+        },
+        {
+          "name": "host_lost",
+          "lsb": 3,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to force !!INTR_STATE.host_lost to 1."
+        },
+        {
+          "name": "link_reset",
+          "lsb": 4,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to force !!INTR_STATE.link_reset to 1."
+        },
+        {
+          "name": "link_suspend",
+          "lsb": 5,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to force !!INTR_STATE.link_suspend to 1."
+        },
+        {
+          "name": "link_resume",
+          "lsb": 6,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to force !!INTR_STATE.link_resume to 1."
+        },
+        {
+          "name": "av_out_empty",
+          "lsb": 7,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to force !!INTR_STATE.av_out_empty to 1."
+        },
+        {
+          "name": "rx_full",
+          "lsb": 8,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to force !!INTR_STATE.rx_full to 1."
+        },
+        {
+          "name": "av_overflow",
+          "lsb": 9,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to force !!INTR_STATE.av_overflow to 1."
+        },
+        {
+          "name": "link_in_err",
+          "lsb": 10,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to force !!INTR_STATE.link_in_err to 1."
+        },
+        {
+          "name": "rx_crc_err",
+          "lsb": 11,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to force !!INTR_STATE.rx_crc_err to 1."
+        },
+        {
+          "name": "rx_pid_err",
+          "lsb": 12,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to force !!INTR_STATE.rx_pid_err to 1."
+        },
+        {
+          "name": "rx_bitstuff_err",
+          "lsb": 13,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to force !!INTR_STATE.rx_bitstuff_err to 1."
+        },
+        {
+          "name": "frame",
+          "lsb": 14,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to force !!INTR_STATE.frame to 1."
+        },
+        {
+          "name": "powered",
+          "lsb": 15,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to force !!INTR_STATE.powered to 1."
+        },
+        {
+          "name": "link_out_err",
+          "lsb": 16,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to force !!INTR_STATE.link_out_err to 1."
+        },
+        {
+          "name": "av_setup_empty",
+          "lsb": 17,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to force !!INTR_STATE.av_setup_empty to 1."
+        }
+      ]
+    },
+    {
+      "name": "ALERT_TEST",
+      "offset": "0xc",
+      "access": "MIXED",
+      "description": "Alert Test Register",
+      "width": 32,
+      "reset": "0x80000000",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "fatal_fault",
+          "lsb": 0,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to trigger one alert event of this kind."
+        },
+        {
+          "name": "regwen",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW0C",
+          "reset": "0x1",
+          "description": "Write 0 to disable alert testing until the next reset."
+        }
+      ]
+    },
+    {
+      "name": "USBCTRL",
+      "offset": "0x10",
+      "access": "MIXED",
+      "description": "USB Control",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "enable",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Set to connect the USB interface (i.e. assert the pullup)."
+        },
+        {
+          "name": "resume_link_active",
+          "lsb": 1,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write a 1 to this bit to instruct usbdev to jump to the LinkResuming state. The write will only have an effect when the device is in the LinkPowered state. Its intention is to handle a resume-from-suspend event after the IP has been powered down."
+        },
+        {
+          "name": "device_address",
+          "lsb": 16,
+          "width": 7,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Device address set by host (this should be copied from the Set Device ID SETUP packet)."
+        }
+      ]
+    },
+    {
+      "name": "EP_OUT_ENABLE",
+      "offset": "0x14",
+      "access": "RW",
+      "description": "Enable an endpoint to respond to transactions in the downstream direction. Note that as the default endpoint, endpoint 0 must be enabled in both the IN and OUT directions before enabling the USB interface to connect.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "enable_0",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "This bit must be set to enable downstream transactions to be received on the endpoint and elicit responses. If the bit is clear, any SETUP or OUT packets sent to the endpoint will be ignored."
+        },
+        {
+          "name": "enable_1",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "This bit must be set to enable downstream transactions to be received on the endpoint and elicit responses. If the bit is clear, any SETUP or OUT packets sent to the endpoint will be ignored."
+        },
+        {
+          "name": "enable_2",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "This bit must be set to enable downstream transactions to be received on the endpoint and elicit responses. If the bit is clear, any SETUP or OUT packets sent to the endpoint will be ignored."
+        },
+        {
+          "name": "enable_3",
+          "lsb": 3,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "This bit must be set to enable downstream transactions to be received on the endpoint and elicit responses. If the bit is clear, any SETUP or OUT packets sent to the endpoint will be ignored."
+        },
+        {
+          "name": "enable_4",
+          "lsb": 4,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "This bit must be set to enable downstream transactions to be received on the endpoint and elicit responses. If the bit is clear, any SETUP or OUT packets sent to the endpoint will be ignored."
+        },
+        {
+          "name": "enable_5",
+          "lsb": 5,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "This bit must be set to enable downstream transactions to be received on the endpoint and elicit responses. If the bit is clear, any SETUP or OUT packets sent to the endpoint will be ignored."
+        },
+        {
+          "name": "enable_6",
+          "lsb": 6,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "This bit must be set to enable downstream transactions to be received on the endpoint and elicit responses. If the bit is clear, any SETUP or OUT packets sent to the endpoint will be ignored."
+        },
+        {
+          "name": "enable_7",
+          "lsb": 7,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "This bit must be set to enable downstream transactions to be received on the endpoint and elicit responses. If the bit is clear, any SETUP or OUT packets sent to the endpoint will be ignored."
+        },
+        {
+          "name": "enable_8",
+          "lsb": 8,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "This bit must be set to enable downstream transactions to be received on the endpoint and elicit responses. If the bit is clear, any SETUP or OUT packets sent to the endpoint will be ignored."
+        },
+        {
+          "name": "enable_9",
+          "lsb": 9,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "This bit must be set to enable downstream transactions to be received on the endpoint and elicit responses. If the bit is clear, any SETUP or OUT packets sent to the endpoint will be ignored."
+        },
+        {
+          "name": "enable_10",
+          "lsb": 10,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "This bit must be set to enable downstream transactions to be received on the endpoint and elicit responses. If the bit is clear, any SETUP or OUT packets sent to the endpoint will be ignored."
+        },
+        {
+          "name": "enable_11",
+          "lsb": 11,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "This bit must be set to enable downstream transactions to be received on the endpoint and elicit responses. If the bit is clear, any SETUP or OUT packets sent to the endpoint will be ignored."
+        }
+      ]
+    },
+    {
+      "name": "EP_IN_ENABLE",
+      "offset": "0x18",
+      "access": "RW",
+      "description": "Enable an endpoint to respond to transactions in the upstream direction. Note that as the default endpoint, endpoint 0 must be enabled in both the IN and OUT directions before enabling the USB interface to connect.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "enable_0",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "This bit must be set to enable upstream transactions to be received on the endpoint and elicit responses. If the bit is clear then any IN packets sent to the endpoint will be ignored."
+        },
+        {
+          "name": "enable_1",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "This bit must be set to enable upstream transactions to be received on the endpoint and elicit responses. If the bit is clear then any IN packets sent to the endpoint will be ignored."
+        },
+        {
+          "name": "enable_2",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "This bit must be set to enable upstream transactions to be received on the endpoint and elicit responses. If the bit is clear then any IN packets sent to the endpoint will be ignored."
+        },
+        {
+          "name": "enable_3",
+          "lsb": 3,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "This bit must be set to enable upstream transactions to be received on the endpoint and elicit responses. If the bit is clear then any IN packets sent to the endpoint will be ignored."
+        },
+        {
+          "name": "enable_4",
+          "lsb": 4,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "This bit must be set to enable upstream transactions to be received on the endpoint and elicit responses. If the bit is clear then any IN packets sent to the endpoint will be ignored."
+        },
+        {
+          "name": "enable_5",
+          "lsb": 5,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "This bit must be set to enable upstream transactions to be received on the endpoint and elicit responses. If the bit is clear then any IN packets sent to the endpoint will be ignored."
+        },
+        {
+          "name": "enable_6",
+          "lsb": 6,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "This bit must be set to enable upstream transactions to be received on the endpoint and elicit responses. If the bit is clear then any IN packets sent to the endpoint will be ignored."
+        },
+        {
+          "name": "enable_7",
+          "lsb": 7,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "This bit must be set to enable upstream transactions to be received on the endpoint and elicit responses. If the bit is clear then any IN packets sent to the endpoint will be ignored."
+        },
+        {
+          "name": "enable_8",
+          "lsb": 8,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "This bit must be set to enable upstream transactions to be received on the endpoint and elicit responses. If the bit is clear then any IN packets sent to the endpoint will be ignored."
+        },
+        {
+          "name": "enable_9",
+          "lsb": 9,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "This bit must be set to enable upstream transactions to be received on the endpoint and elicit responses. If the bit is clear then any IN packets sent to the endpoint will be ignored."
+        },
+        {
+          "name": "enable_10",
+          "lsb": 10,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "This bit must be set to enable upstream transactions to be received on the endpoint and elicit responses. If the bit is clear then any IN packets sent to the endpoint will be ignored."
+        },
+        {
+          "name": "enable_11",
+          "lsb": 11,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "This bit must be set to enable upstream transactions to be received on the endpoint and elicit responses. If the bit is clear then any IN packets sent to the endpoint will be ignored."
+        }
+      ]
+    },
+    {
+      "name": "USBSTAT",
+      "offset": "0x1c",
+      "access": "RO",
+      "description": "USB Status",
+      "width": 32,
+      "reset": "0x80000000",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "frame",
+          "lsb": 0,
+          "width": 11,
+          "access": "RO",
+          "description": "Frame index received from host. On an active link, this will increment every millisecond."
+        },
+        {
+          "name": "host_lost",
+          "lsb": 11,
+          "width": 1,
+          "access": "RO",
+          "description": "Start of frame not received from host for 4.096 ms and the line is active."
+        },
+        {
+          "name": "link_state",
+          "lsb": 12,
+          "width": 3,
+          "access": "RO",
+          "description": "State of USB link, decoded from line.",
+          "enum": [
+            {
+              "name": "disconnected",
+              "value": "0x0",
+              "description": "Link disconnected (no VBUS or no pull-up connected)"
+            },
+            {
+              "name": "powered",
+              "value": "0x1",
+              "description": "Link powered and connected, but not reset yet"
+            },
+            {
+              "name": "powered_suspended",
+              "value": "0x2",
+              "description": "Link suspended (constant idle/J for > 3 ms), but not reset yet"
+            },
+            {
+              "name": "active",
+              "value": "0x3",
+              "description": "Link active"
+            },
+            {
+              "name": "suspended",
+              "value": "0x4",
+              "description": "Link suspended (constant idle for > 3 ms), was active before becoming suspended"
+            },
+            {
+              "name": "active_nosof",
+              "value": "0x5",
+              "description": "Link active but no SOF has been received since the last reset."
+            },
+            {
+              "name": "resuming",
+              "value": "0x6",
+              "description": "Link resuming to an active state, pending the end of resume signaling"
+            }
+          ]
+        },
+        {
+          "name": "sense",
+          "lsb": 15,
+          "width": 1,
+          "access": "RO",
+          "description": "Reflects the state of the sense pin. 1 indicates that the host is providing VBUS. Note that this bit always shows the state of the actual pin and is unaffected by the direct pin driving in phy_pins_drive."
+        },
+        {
+          "name": "av_out_depth",
+          "lsb": 16,
+          "width": 4,
+          "access": "RO",
+          "description": "Number of buffers in the Available OUT Buffer FIFO."
+        },
+        {
+          "name": "av_setup_depth",
+          "lsb": 20,
+          "width": 3,
+          "access": "RO",
+          "description": "Number of buffers in the Available SETUP Buffer FIFO."
+        },
+        {
+          "name": "av_out_full",
+          "lsb": 23,
+          "width": 1,
+          "access": "RO",
+          "description": "Available OUT Buffer FIFO is full."
+        },
+        {
+          "name": "rx_depth",
+          "lsb": 24,
+          "width": 4,
+          "access": "RO",
+          "description": "Number of buffers in the Received Buffer FIFO."
+        },
+        {
+          "name": "av_setup_full",
+          "lsb": 30,
+          "width": 1,
+          "access": "RO",
+          "description": "Available SETUP Buffer FIFO is full."
+        },
+        {
+          "name": "rx_empty",
+          "lsb": 31,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x1",
+          "description": "Received Buffer FIFO is empty."
+        }
+      ]
+    },
+    {
+      "name": "AVOUTBUFFER",
+      "offset": "0x20",
+      "access": "WO",
+      "description": "Available OUT Buffer FIFO",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "buffer",
+          "lsb": 0,
+          "width": 5,
+          "access": "WO",
+          "description": "This field contains the buffer ID being passed to the USB receive engine."
+        }
+      ]
+    },
+    {
+      "name": "AVSETUPBUFFER",
+      "offset": "0x24",
+      "access": "WO",
+      "description": "Available SETUP Buffer FIFO",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "buffer",
+          "lsb": 0,
+          "width": 5,
+          "access": "WO",
+          "description": "This field contains the buffer ID being passed to the USB receive engine."
+        }
+      ]
+    },
+    {
+      "name": "RXFIFO",
+      "offset": "0x28",
+      "access": "RO",
+      "description": "Received Buffer FIFO",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "buffer",
+          "lsb": 0,
+          "width": 5,
+          "access": "RO",
+          "description": "This field contains the buffer ID that data was received into. On read the buffer ID is popped from the Received Buffer FIFO and returned to software."
+        },
+        {
+          "name": "size",
+          "lsb": 8,
+          "width": 7,
+          "access": "RO",
+          "description": "This field contains the data length in bytes of the packet written to the buffer."
+        },
+        {
+          "name": "setup",
+          "lsb": 19,
+          "width": 1,
+          "access": "RO",
+          "description": "This bit indicates if the received transaction is of type SETUP (1) or OUT (0)."
+        },
+        {
+          "name": "ep",
+          "lsb": 20,
+          "width": 4,
+          "access": "RO",
+          "description": "This field contains the endpoint ID to which the packet was directed."
+        }
+      ]
+    },
+    {
+      "name": "RXENABLE_SETUP",
+      "offset": "0x2c",
+      "access": "RW",
+      "description": "Receive SETUP transaction enable",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "setup_0",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "This bit must be set to enable SETUP transactions to be received on the endpoint. If the bit is clear then a SETUP packet will be ignored. The bit should be set for control endpoints (and only control endpoints)."
+        },
+        {
+          "name": "setup_1",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "This bit must be set to enable SETUP transactions to be received on the endpoint. If the bit is clear then a SETUP packet will be ignored. The bit should be set for control endpoints (and only control endpoints)."
+        },
+        {
+          "name": "setup_2",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "This bit must be set to enable SETUP transactions to be received on the endpoint. If the bit is clear then a SETUP packet will be ignored. The bit should be set for control endpoints (and only control endpoints)."
+        },
+        {
+          "name": "setup_3",
+          "lsb": 3,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "This bit must be set to enable SETUP transactions to be received on the endpoint. If the bit is clear then a SETUP packet will be ignored. The bit should be set for control endpoints (and only control endpoints)."
+        },
+        {
+          "name": "setup_4",
+          "lsb": 4,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "This bit must be set to enable SETUP transactions to be received on the endpoint. If the bit is clear then a SETUP packet will be ignored. The bit should be set for control endpoints (and only control endpoints)."
+        },
+        {
+          "name": "setup_5",
+          "lsb": 5,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "This bit must be set to enable SETUP transactions to be received on the endpoint. If the bit is clear then a SETUP packet will be ignored. The bit should be set for control endpoints (and only control endpoints)."
+        },
+        {
+          "name": "setup_6",
+          "lsb": 6,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "This bit must be set to enable SETUP transactions to be received on the endpoint. If the bit is clear then a SETUP packet will be ignored. The bit should be set for control endpoints (and only control endpoints)."
+        },
+        {
+          "name": "setup_7",
+          "lsb": 7,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "This bit must be set to enable SETUP transactions to be received on the endpoint. If the bit is clear then a SETUP packet will be ignored. The bit should be set for control endpoints (and only control endpoints)."
+        },
+        {
+          "name": "setup_8",
+          "lsb": 8,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "This bit must be set to enable SETUP transactions to be received on the endpoint. If the bit is clear then a SETUP packet will be ignored. The bit should be set for control endpoints (and only control endpoints)."
+        },
+        {
+          "name": "setup_9",
+          "lsb": 9,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "This bit must be set to enable SETUP transactions to be received on the endpoint. If the bit is clear then a SETUP packet will be ignored. The bit should be set for control endpoints (and only control endpoints)."
+        },
+        {
+          "name": "setup_10",
+          "lsb": 10,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "This bit must be set to enable SETUP transactions to be received on the endpoint. If the bit is clear then a SETUP packet will be ignored. The bit should be set for control endpoints (and only control endpoints)."
+        },
+        {
+          "name": "setup_11",
+          "lsb": 11,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "This bit must be set to enable SETUP transactions to be received on the endpoint. If the bit is clear then a SETUP packet will be ignored. The bit should be set for control endpoints (and only control endpoints)."
+        }
+      ]
+    },
+    {
+      "name": "RXENABLE_OUT",
+      "offset": "0x30",
+      "access": "MIXED",
+      "description": "Receive OUT transaction enable",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "out",
+          "lsb": 0,
+          "width": 12,
+          "access": "RW",
+          "description": "This bit must be set to enable OUT transactions to be received on the endpoint. If the bit is clear but the endpoint is enabled, then an OUT request will receive a NAK in response. If set_nak_out for this endpoint is set, hardware will clear this bit whenever an OUT transaction is received on this endpoint. Software must set this bit again to receive the next OUT transaction. Until that happens, hardware will continue to NAK any OUT transactions to this endpoint."
+        },
+        {
+          "name": "preserve",
+          "lsb": 16,
+          "width": 12,
+          "access": "WO",
+          "description": "When writing to this register, only those 'out' bits with a corresponding 'preserve' bit of 0 are updated. The 'preserve' field should therefore normally be set to all '1s', except for those bits that the software wishes to modify. This conditional update facility avoids a race with the hardware when it is clearing the 'out' bit for another enabled endpoint."
+        }
+      ]
+    },
+    {
+      "name": "SET_NAK_OUT",
+      "offset": "0x34",
+      "access": "RW",
+      "description": "Set NAK after OUT transactions",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "enable_0",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "When this bit is set, hardware will clear this endpoint's rxenable_out bit whenever an OUT transaction is received on this endpoint. This bit should not be changed while the endpoint is active."
+        },
+        {
+          "name": "enable_1",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "When this bit is set, hardware will clear this endpoint's rxenable_out bit whenever an OUT transaction is received on this endpoint. This bit should not be changed while the endpoint is active."
+        },
+        {
+          "name": "enable_2",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "When this bit is set, hardware will clear this endpoint's rxenable_out bit whenever an OUT transaction is received on this endpoint. This bit should not be changed while the endpoint is active."
+        },
+        {
+          "name": "enable_3",
+          "lsb": 3,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "When this bit is set, hardware will clear this endpoint's rxenable_out bit whenever an OUT transaction is received on this endpoint. This bit should not be changed while the endpoint is active."
+        },
+        {
+          "name": "enable_4",
+          "lsb": 4,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "When this bit is set, hardware will clear this endpoint's rxenable_out bit whenever an OUT transaction is received on this endpoint. This bit should not be changed while the endpoint is active."
+        },
+        {
+          "name": "enable_5",
+          "lsb": 5,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "When this bit is set, hardware will clear this endpoint's rxenable_out bit whenever an OUT transaction is received on this endpoint. This bit should not be changed while the endpoint is active."
+        },
+        {
+          "name": "enable_6",
+          "lsb": 6,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "When this bit is set, hardware will clear this endpoint's rxenable_out bit whenever an OUT transaction is received on this endpoint. This bit should not be changed while the endpoint is active."
+        },
+        {
+          "name": "enable_7",
+          "lsb": 7,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "When this bit is set, hardware will clear this endpoint's rxenable_out bit whenever an OUT transaction is received on this endpoint. This bit should not be changed while the endpoint is active."
+        },
+        {
+          "name": "enable_8",
+          "lsb": 8,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "When this bit is set, hardware will clear this endpoint's rxenable_out bit whenever an OUT transaction is received on this endpoint. This bit should not be changed while the endpoint is active."
+        },
+        {
+          "name": "enable_9",
+          "lsb": 9,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "When this bit is set, hardware will clear this endpoint's rxenable_out bit whenever an OUT transaction is received on this endpoint. This bit should not be changed while the endpoint is active."
+        },
+        {
+          "name": "enable_10",
+          "lsb": 10,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "When this bit is set, hardware will clear this endpoint's rxenable_out bit whenever an OUT transaction is received on this endpoint. This bit should not be changed while the endpoint is active."
+        },
+        {
+          "name": "enable_11",
+          "lsb": 11,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "When this bit is set, hardware will clear this endpoint's rxenable_out bit whenever an OUT transaction is received on this endpoint. This bit should not be changed while the endpoint is active."
+        }
+      ]
+    },
+    {
+      "name": "IN_SENT",
+      "offset": "0x38",
+      "access": "RW1C",
+      "description": "IN Transaction Sent",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "sent_0",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "This bit will be set when the ACK is received from the host to indicate successful packet delivery as part of an IN transaction."
+        },
+        {
+          "name": "sent_1",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "This bit will be set when the ACK is received from the host to indicate successful packet delivery as part of an IN transaction."
+        },
+        {
+          "name": "sent_2",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "This bit will be set when the ACK is received from the host to indicate successful packet delivery as part of an IN transaction."
+        },
+        {
+          "name": "sent_3",
+          "lsb": 3,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "This bit will be set when the ACK is received from the host to indicate successful packet delivery as part of an IN transaction."
+        },
+        {
+          "name": "sent_4",
+          "lsb": 4,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "This bit will be set when the ACK is received from the host to indicate successful packet delivery as part of an IN transaction."
+        },
+        {
+          "name": "sent_5",
+          "lsb": 5,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "This bit will be set when the ACK is received from the host to indicate successful packet delivery as part of an IN transaction."
+        },
+        {
+          "name": "sent_6",
+          "lsb": 6,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "This bit will be set when the ACK is received from the host to indicate successful packet delivery as part of an IN transaction."
+        },
+        {
+          "name": "sent_7",
+          "lsb": 7,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "This bit will be set when the ACK is received from the host to indicate successful packet delivery as part of an IN transaction."
+        },
+        {
+          "name": "sent_8",
+          "lsb": 8,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "This bit will be set when the ACK is received from the host to indicate successful packet delivery as part of an IN transaction."
+        },
+        {
+          "name": "sent_9",
+          "lsb": 9,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "This bit will be set when the ACK is received from the host to indicate successful packet delivery as part of an IN transaction."
+        },
+        {
+          "name": "sent_10",
+          "lsb": 10,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "This bit will be set when the ACK is received from the host to indicate successful packet delivery as part of an IN transaction."
+        },
+        {
+          "name": "sent_11",
+          "lsb": 11,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "This bit will be set when the ACK is received from the host to indicate successful packet delivery as part of an IN transaction."
+        }
+      ]
+    },
+    {
+      "name": "OUT_STALL",
+      "offset": "0x3c",
+      "access": "RW",
+      "description": "OUT Endpoint STALL control",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "endpoint_0",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If this bit is set then an OUT transaction to this endpoint will elicit a STALL handshake, when a non-isochronous endpoint is enabled. If the configuration has both STALL and NAK enabled, the STALL handshake will take priority."
+        },
+        {
+          "name": "endpoint_1",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If this bit is set then an OUT transaction to this endpoint will elicit a STALL handshake, when a non-isochronous endpoint is enabled. If the configuration has both STALL and NAK enabled, the STALL handshake will take priority."
+        },
+        {
+          "name": "endpoint_2",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If this bit is set then an OUT transaction to this endpoint will elicit a STALL handshake, when a non-isochronous endpoint is enabled. If the configuration has both STALL and NAK enabled, the STALL handshake will take priority."
+        },
+        {
+          "name": "endpoint_3",
+          "lsb": 3,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If this bit is set then an OUT transaction to this endpoint will elicit a STALL handshake, when a non-isochronous endpoint is enabled. If the configuration has both STALL and NAK enabled, the STALL handshake will take priority."
+        },
+        {
+          "name": "endpoint_4",
+          "lsb": 4,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If this bit is set then an OUT transaction to this endpoint will elicit a STALL handshake, when a non-isochronous endpoint is enabled. If the configuration has both STALL and NAK enabled, the STALL handshake will take priority."
+        },
+        {
+          "name": "endpoint_5",
+          "lsb": 5,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If this bit is set then an OUT transaction to this endpoint will elicit a STALL handshake, when a non-isochronous endpoint is enabled. If the configuration has both STALL and NAK enabled, the STALL handshake will take priority."
+        },
+        {
+          "name": "endpoint_6",
+          "lsb": 6,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If this bit is set then an OUT transaction to this endpoint will elicit a STALL handshake, when a non-isochronous endpoint is enabled. If the configuration has both STALL and NAK enabled, the STALL handshake will take priority."
+        },
+        {
+          "name": "endpoint_7",
+          "lsb": 7,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If this bit is set then an OUT transaction to this endpoint will elicit a STALL handshake, when a non-isochronous endpoint is enabled. If the configuration has both STALL and NAK enabled, the STALL handshake will take priority."
+        },
+        {
+          "name": "endpoint_8",
+          "lsb": 8,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If this bit is set then an OUT transaction to this endpoint will elicit a STALL handshake, when a non-isochronous endpoint is enabled. If the configuration has both STALL and NAK enabled, the STALL handshake will take priority."
+        },
+        {
+          "name": "endpoint_9",
+          "lsb": 9,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If this bit is set then an OUT transaction to this endpoint will elicit a STALL handshake, when a non-isochronous endpoint is enabled. If the configuration has both STALL and NAK enabled, the STALL handshake will take priority."
+        },
+        {
+          "name": "endpoint_10",
+          "lsb": 10,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If this bit is set then an OUT transaction to this endpoint will elicit a STALL handshake, when a non-isochronous endpoint is enabled. If the configuration has both STALL and NAK enabled, the STALL handshake will take priority."
+        },
+        {
+          "name": "endpoint_11",
+          "lsb": 11,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If this bit is set then an OUT transaction to this endpoint will elicit a STALL handshake, when a non-isochronous endpoint is enabled. If the configuration has both STALL and NAK enabled, the STALL handshake will take priority."
+        }
+      ]
+    },
+    {
+      "name": "IN_STALL",
+      "offset": "0x40",
+      "access": "RW",
+      "description": "IN Endpoint STALL control",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "endpoint_0",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If this bit is set then an IN transaction to this endpoint will elicit a STALL handshake, when a non-isochronous endpoint is enabled. If the configuration has both STALL and NAK enabled, the STALL handshake will take priority."
+        },
+        {
+          "name": "endpoint_1",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If this bit is set then an IN transaction to this endpoint will elicit a STALL handshake, when a non-isochronous endpoint is enabled. If the configuration has both STALL and NAK enabled, the STALL handshake will take priority."
+        },
+        {
+          "name": "endpoint_2",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If this bit is set then an IN transaction to this endpoint will elicit a STALL handshake, when a non-isochronous endpoint is enabled. If the configuration has both STALL and NAK enabled, the STALL handshake will take priority."
+        },
+        {
+          "name": "endpoint_3",
+          "lsb": 3,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If this bit is set then an IN transaction to this endpoint will elicit a STALL handshake, when a non-isochronous endpoint is enabled. If the configuration has both STALL and NAK enabled, the STALL handshake will take priority."
+        },
+        {
+          "name": "endpoint_4",
+          "lsb": 4,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If this bit is set then an IN transaction to this endpoint will elicit a STALL handshake, when a non-isochronous endpoint is enabled. If the configuration has both STALL and NAK enabled, the STALL handshake will take priority."
+        },
+        {
+          "name": "endpoint_5",
+          "lsb": 5,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If this bit is set then an IN transaction to this endpoint will elicit a STALL handshake, when a non-isochronous endpoint is enabled. If the configuration has both STALL and NAK enabled, the STALL handshake will take priority."
+        },
+        {
+          "name": "endpoint_6",
+          "lsb": 6,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If this bit is set then an IN transaction to this endpoint will elicit a STALL handshake, when a non-isochronous endpoint is enabled. If the configuration has both STALL and NAK enabled, the STALL handshake will take priority."
+        },
+        {
+          "name": "endpoint_7",
+          "lsb": 7,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If this bit is set then an IN transaction to this endpoint will elicit a STALL handshake, when a non-isochronous endpoint is enabled. If the configuration has both STALL and NAK enabled, the STALL handshake will take priority."
+        },
+        {
+          "name": "endpoint_8",
+          "lsb": 8,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If this bit is set then an IN transaction to this endpoint will elicit a STALL handshake, when a non-isochronous endpoint is enabled. If the configuration has both STALL and NAK enabled, the STALL handshake will take priority."
+        },
+        {
+          "name": "endpoint_9",
+          "lsb": 9,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If this bit is set then an IN transaction to this endpoint will elicit a STALL handshake, when a non-isochronous endpoint is enabled. If the configuration has both STALL and NAK enabled, the STALL handshake will take priority."
+        },
+        {
+          "name": "endpoint_10",
+          "lsb": 10,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If this bit is set then an IN transaction to this endpoint will elicit a STALL handshake, when a non-isochronous endpoint is enabled. If the configuration has both STALL and NAK enabled, the STALL handshake will take priority."
+        },
+        {
+          "name": "endpoint_11",
+          "lsb": 11,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If this bit is set then an IN transaction to this endpoint will elicit a STALL handshake, when a non-isochronous endpoint is enabled. If the configuration has both STALL and NAK enabled, the STALL handshake will take priority."
+        }
+      ]
+    },
+    {
+      "name": "CONFIGIN_0",
+      "offset": "0x44",
+      "access": "MIXED",
+      "description": "Configure IN Transaction",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "buffer_0",
+          "lsb": 0,
+          "width": 5,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "The buffer ID containing the data to send when an IN transaction is received on the endpoint."
+        },
+        {
+          "name": "size_0",
+          "lsb": 8,
+          "width": 7,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "The number of bytes to send from the buffer."
+        },
+        {
+          "name": "sending_0",
+          "lsb": 29,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "This bit indicates that the buffer is in the process of being collected by the host. It becomes set upon the first attempt by the host to collect a buffer from this endpoint when the rdy bit was set."
+        },
+        {
+          "name": "pend_0",
+          "lsb": 30,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "This bit indicates a pending transaction was canceled by the hardware."
+        },
+        {
+          "name": "rdy_0",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "This bit should be set to indicate the buffer is ready for sending. It will be cleared when the ACK is received indicating the host has accepted the data."
+        }
+      ]
+    },
+    {
+      "name": "CONFIGIN_1",
+      "offset": "0x48",
+      "access": "MIXED",
+      "description": "Configure IN Transaction",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "buffer_1",
+          "lsb": 0,
+          "width": 5,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For Endpoint1"
+        },
+        {
+          "name": "size_1",
+          "lsb": 8,
+          "width": 7,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For Endpoint1"
+        },
+        {
+          "name": "sending_1",
+          "lsb": 29,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "For Endpoint1"
+        },
+        {
+          "name": "pend_1",
+          "lsb": 30,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "For Endpoint1"
+        },
+        {
+          "name": "rdy_1",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For Endpoint1"
+        }
+      ]
+    },
+    {
+      "name": "CONFIGIN_2",
+      "offset": "0x4c",
+      "access": "MIXED",
+      "description": "Configure IN Transaction",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "buffer_2",
+          "lsb": 0,
+          "width": 5,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For Endpoint2"
+        },
+        {
+          "name": "size_2",
+          "lsb": 8,
+          "width": 7,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For Endpoint2"
+        },
+        {
+          "name": "sending_2",
+          "lsb": 29,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "For Endpoint2"
+        },
+        {
+          "name": "pend_2",
+          "lsb": 30,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "For Endpoint2"
+        },
+        {
+          "name": "rdy_2",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For Endpoint2"
+        }
+      ]
+    },
+    {
+      "name": "CONFIGIN_3",
+      "offset": "0x50",
+      "access": "MIXED",
+      "description": "Configure IN Transaction",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "buffer_3",
+          "lsb": 0,
+          "width": 5,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For Endpoint3"
+        },
+        {
+          "name": "size_3",
+          "lsb": 8,
+          "width": 7,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For Endpoint3"
+        },
+        {
+          "name": "sending_3",
+          "lsb": 29,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "For Endpoint3"
+        },
+        {
+          "name": "pend_3",
+          "lsb": 30,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "For Endpoint3"
+        },
+        {
+          "name": "rdy_3",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For Endpoint3"
+        }
+      ]
+    },
+    {
+      "name": "CONFIGIN_4",
+      "offset": "0x54",
+      "access": "MIXED",
+      "description": "Configure IN Transaction",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "buffer_4",
+          "lsb": 0,
+          "width": 5,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For Endpoint4"
+        },
+        {
+          "name": "size_4",
+          "lsb": 8,
+          "width": 7,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For Endpoint4"
+        },
+        {
+          "name": "sending_4",
+          "lsb": 29,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "For Endpoint4"
+        },
+        {
+          "name": "pend_4",
+          "lsb": 30,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "For Endpoint4"
+        },
+        {
+          "name": "rdy_4",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For Endpoint4"
+        }
+      ]
+    },
+    {
+      "name": "CONFIGIN_5",
+      "offset": "0x58",
+      "access": "MIXED",
+      "description": "Configure IN Transaction",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "buffer_5",
+          "lsb": 0,
+          "width": 5,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For Endpoint5"
+        },
+        {
+          "name": "size_5",
+          "lsb": 8,
+          "width": 7,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For Endpoint5"
+        },
+        {
+          "name": "sending_5",
+          "lsb": 29,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "For Endpoint5"
+        },
+        {
+          "name": "pend_5",
+          "lsb": 30,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "For Endpoint5"
+        },
+        {
+          "name": "rdy_5",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For Endpoint5"
+        }
+      ]
+    },
+    {
+      "name": "CONFIGIN_6",
+      "offset": "0x5c",
+      "access": "MIXED",
+      "description": "Configure IN Transaction",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "buffer_6",
+          "lsb": 0,
+          "width": 5,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For Endpoint6"
+        },
+        {
+          "name": "size_6",
+          "lsb": 8,
+          "width": 7,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For Endpoint6"
+        },
+        {
+          "name": "sending_6",
+          "lsb": 29,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "For Endpoint6"
+        },
+        {
+          "name": "pend_6",
+          "lsb": 30,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "For Endpoint6"
+        },
+        {
+          "name": "rdy_6",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For Endpoint6"
+        }
+      ]
+    },
+    {
+      "name": "CONFIGIN_7",
+      "offset": "0x60",
+      "access": "MIXED",
+      "description": "Configure IN Transaction",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "buffer_7",
+          "lsb": 0,
+          "width": 5,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For Endpoint7"
+        },
+        {
+          "name": "size_7",
+          "lsb": 8,
+          "width": 7,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For Endpoint7"
+        },
+        {
+          "name": "sending_7",
+          "lsb": 29,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "For Endpoint7"
+        },
+        {
+          "name": "pend_7",
+          "lsb": 30,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "For Endpoint7"
+        },
+        {
+          "name": "rdy_7",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For Endpoint7"
+        }
+      ]
+    },
+    {
+      "name": "CONFIGIN_8",
+      "offset": "0x64",
+      "access": "MIXED",
+      "description": "Configure IN Transaction",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "buffer_8",
+          "lsb": 0,
+          "width": 5,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For Endpoint8"
+        },
+        {
+          "name": "size_8",
+          "lsb": 8,
+          "width": 7,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For Endpoint8"
+        },
+        {
+          "name": "sending_8",
+          "lsb": 29,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "For Endpoint8"
+        },
+        {
+          "name": "pend_8",
+          "lsb": 30,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "For Endpoint8"
+        },
+        {
+          "name": "rdy_8",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For Endpoint8"
+        }
+      ]
+    },
+    {
+      "name": "CONFIGIN_9",
+      "offset": "0x68",
+      "access": "MIXED",
+      "description": "Configure IN Transaction",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "buffer_9",
+          "lsb": 0,
+          "width": 5,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For Endpoint9"
+        },
+        {
+          "name": "size_9",
+          "lsb": 8,
+          "width": 7,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For Endpoint9"
+        },
+        {
+          "name": "sending_9",
+          "lsb": 29,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "For Endpoint9"
+        },
+        {
+          "name": "pend_9",
+          "lsb": 30,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "For Endpoint9"
+        },
+        {
+          "name": "rdy_9",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For Endpoint9"
+        }
+      ]
+    },
+    {
+      "name": "CONFIGIN_10",
+      "offset": "0x6c",
+      "access": "MIXED",
+      "description": "Configure IN Transaction",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "buffer_10",
+          "lsb": 0,
+          "width": 5,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For Endpoint10"
+        },
+        {
+          "name": "size_10",
+          "lsb": 8,
+          "width": 7,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For Endpoint10"
+        },
+        {
+          "name": "sending_10",
+          "lsb": 29,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "For Endpoint10"
+        },
+        {
+          "name": "pend_10",
+          "lsb": 30,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "For Endpoint10"
+        },
+        {
+          "name": "rdy_10",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For Endpoint10"
+        }
+      ]
+    },
+    {
+      "name": "CONFIGIN_11",
+      "offset": "0x70",
+      "access": "MIXED",
+      "description": "Configure IN Transaction",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "buffer_11",
+          "lsb": 0,
+          "width": 5,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For Endpoint11"
+        },
+        {
+          "name": "size_11",
+          "lsb": 8,
+          "width": 7,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For Endpoint11"
+        },
+        {
+          "name": "sending_11",
+          "lsb": 29,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "For Endpoint11"
+        },
+        {
+          "name": "pend_11",
+          "lsb": 30,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "For Endpoint11"
+        },
+        {
+          "name": "rdy_11",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "For Endpoint11"
+        }
+      ]
+    },
+    {
+      "name": "OUT_ISO",
+      "offset": "0x74",
+      "access": "RW",
+      "description": "OUT Endpoint isochronous setting",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "iso_0",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If this bit is set then the endpoint will be treated as an isochronous endpoint. No handshake packet will be sent for an OUT transaction. Note that if a rxenable_setup is set for this endpoint's number, this bit will not take effect. Control endpoint configuration trumps isochronous endpoint configuration."
+        },
+        {
+          "name": "iso_1",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If this bit is set then the endpoint will be treated as an isochronous endpoint. No handshake packet will be sent for an OUT transaction. Note that if a rxenable_setup is set for this endpoint's number, this bit will not take effect. Control endpoint configuration trumps isochronous endpoint configuration."
+        },
+        {
+          "name": "iso_2",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If this bit is set then the endpoint will be treated as an isochronous endpoint. No handshake packet will be sent for an OUT transaction. Note that if a rxenable_setup is set for this endpoint's number, this bit will not take effect. Control endpoint configuration trumps isochronous endpoint configuration."
+        },
+        {
+          "name": "iso_3",
+          "lsb": 3,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If this bit is set then the endpoint will be treated as an isochronous endpoint. No handshake packet will be sent for an OUT transaction. Note that if a rxenable_setup is set for this endpoint's number, this bit will not take effect. Control endpoint configuration trumps isochronous endpoint configuration."
+        },
+        {
+          "name": "iso_4",
+          "lsb": 4,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If this bit is set then the endpoint will be treated as an isochronous endpoint. No handshake packet will be sent for an OUT transaction. Note that if a rxenable_setup is set for this endpoint's number, this bit will not take effect. Control endpoint configuration trumps isochronous endpoint configuration."
+        },
+        {
+          "name": "iso_5",
+          "lsb": 5,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If this bit is set then the endpoint will be treated as an isochronous endpoint. No handshake packet will be sent for an OUT transaction. Note that if a rxenable_setup is set for this endpoint's number, this bit will not take effect. Control endpoint configuration trumps isochronous endpoint configuration."
+        },
+        {
+          "name": "iso_6",
+          "lsb": 6,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If this bit is set then the endpoint will be treated as an isochronous endpoint. No handshake packet will be sent for an OUT transaction. Note that if a rxenable_setup is set for this endpoint's number, this bit will not take effect. Control endpoint configuration trumps isochronous endpoint configuration."
+        },
+        {
+          "name": "iso_7",
+          "lsb": 7,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If this bit is set then the endpoint will be treated as an isochronous endpoint. No handshake packet will be sent for an OUT transaction. Note that if a rxenable_setup is set for this endpoint's number, this bit will not take effect. Control endpoint configuration trumps isochronous endpoint configuration."
+        },
+        {
+          "name": "iso_8",
+          "lsb": 8,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If this bit is set then the endpoint will be treated as an isochronous endpoint. No handshake packet will be sent for an OUT transaction. Note that if a rxenable_setup is set for this endpoint's number, this bit will not take effect. Control endpoint configuration trumps isochronous endpoint configuration."
+        },
+        {
+          "name": "iso_9",
+          "lsb": 9,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If this bit is set then the endpoint will be treated as an isochronous endpoint. No handshake packet will be sent for an OUT transaction. Note that if a rxenable_setup is set for this endpoint's number, this bit will not take effect. Control endpoint configuration trumps isochronous endpoint configuration."
+        },
+        {
+          "name": "iso_10",
+          "lsb": 10,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If this bit is set then the endpoint will be treated as an isochronous endpoint. No handshake packet will be sent for an OUT transaction. Note that if a rxenable_setup is set for this endpoint's number, this bit will not take effect. Control endpoint configuration trumps isochronous endpoint configuration."
+        },
+        {
+          "name": "iso_11",
+          "lsb": 11,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If this bit is set then the endpoint will be treated as an isochronous endpoint. No handshake packet will be sent for an OUT transaction. Note that if a rxenable_setup is set for this endpoint's number, this bit will not take effect. Control endpoint configuration trumps isochronous endpoint configuration."
+        }
+      ]
+    },
+    {
+      "name": "IN_ISO",
+      "offset": "0x78",
+      "access": "RW",
+      "description": "IN Endpoint isochronous setting",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "iso_0",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If this bit is set then the endpoint will be treated as an isochronous endpoint. No handshake packet will be expected for an IN transaction. Note that if a rxenable_setup is set for this endpoint's number, this bit will not take effect. Control endpoint configuration trumps isochronous endpoint configuration."
+        },
+        {
+          "name": "iso_1",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If this bit is set then the endpoint will be treated as an isochronous endpoint. No handshake packet will be expected for an IN transaction. Note that if a rxenable_setup is set for this endpoint's number, this bit will not take effect. Control endpoint configuration trumps isochronous endpoint configuration."
+        },
+        {
+          "name": "iso_2",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If this bit is set then the endpoint will be treated as an isochronous endpoint. No handshake packet will be expected for an IN transaction. Note that if a rxenable_setup is set for this endpoint's number, this bit will not take effect. Control endpoint configuration trumps isochronous endpoint configuration."
+        },
+        {
+          "name": "iso_3",
+          "lsb": 3,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If this bit is set then the endpoint will be treated as an isochronous endpoint. No handshake packet will be expected for an IN transaction. Note that if a rxenable_setup is set for this endpoint's number, this bit will not take effect. Control endpoint configuration trumps isochronous endpoint configuration."
+        },
+        {
+          "name": "iso_4",
+          "lsb": 4,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If this bit is set then the endpoint will be treated as an isochronous endpoint. No handshake packet will be expected for an IN transaction. Note that if a rxenable_setup is set for this endpoint's number, this bit will not take effect. Control endpoint configuration trumps isochronous endpoint configuration."
+        },
+        {
+          "name": "iso_5",
+          "lsb": 5,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If this bit is set then the endpoint will be treated as an isochronous endpoint. No handshake packet will be expected for an IN transaction. Note that if a rxenable_setup is set for this endpoint's number, this bit will not take effect. Control endpoint configuration trumps isochronous endpoint configuration."
+        },
+        {
+          "name": "iso_6",
+          "lsb": 6,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If this bit is set then the endpoint will be treated as an isochronous endpoint. No handshake packet will be expected for an IN transaction. Note that if a rxenable_setup is set for this endpoint's number, this bit will not take effect. Control endpoint configuration trumps isochronous endpoint configuration."
+        },
+        {
+          "name": "iso_7",
+          "lsb": 7,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If this bit is set then the endpoint will be treated as an isochronous endpoint. No handshake packet will be expected for an IN transaction. Note that if a rxenable_setup is set for this endpoint's number, this bit will not take effect. Control endpoint configuration trumps isochronous endpoint configuration."
+        },
+        {
+          "name": "iso_8",
+          "lsb": 8,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If this bit is set then the endpoint will be treated as an isochronous endpoint. No handshake packet will be expected for an IN transaction. Note that if a rxenable_setup is set for this endpoint's number, this bit will not take effect. Control endpoint configuration trumps isochronous endpoint configuration."
+        },
+        {
+          "name": "iso_9",
+          "lsb": 9,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If this bit is set then the endpoint will be treated as an isochronous endpoint. No handshake packet will be expected for an IN transaction. Note that if a rxenable_setup is set for this endpoint's number, this bit will not take effect. Control endpoint configuration trumps isochronous endpoint configuration."
+        },
+        {
+          "name": "iso_10",
+          "lsb": 10,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If this bit is set then the endpoint will be treated as an isochronous endpoint. No handshake packet will be expected for an IN transaction. Note that if a rxenable_setup is set for this endpoint's number, this bit will not take effect. Control endpoint configuration trumps isochronous endpoint configuration."
+        },
+        {
+          "name": "iso_11",
+          "lsb": 11,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If this bit is set then the endpoint will be treated as an isochronous endpoint. No handshake packet will be expected for an IN transaction. Note that if a rxenable_setup is set for this endpoint's number, this bit will not take effect. Control endpoint configuration trumps isochronous endpoint configuration."
+        }
+      ]
+    },
+    {
+      "name": "OUT_DATA_TOGGLE",
+      "offset": "0x7c",
+      "access": "RW",
+      "description": "OUT Endpoints Data Toggles",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "status",
+          "lsb": 0,
+          "width": 12,
+          "access": "RW",
+          "description": "Reading returns the current state of the OUT endpoint Data Toggle flags. Writing sets the Data Toggle flag for each endpoint if the corresponding mask bit in the upper half of this register is set."
+        },
+        {
+          "name": "mask",
+          "lsb": 16,
+          "width": 12,
+          "access": "RW",
+          "description": "Reads as zero. When writing, a set bit will cause the Data Toggle flag of the corresponding OUT endpoint to be updated. A clear bit will leave the flag for the corresponding endpoint unchanged."
+        }
+      ]
+    },
+    {
+      "name": "IN_DATA_TOGGLE",
+      "offset": "0x80",
+      "access": "RW",
+      "description": "IN Endpoints Data Toggles",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "status",
+          "lsb": 0,
+          "width": 12,
+          "access": "RW",
+          "description": "Reading returns the current state of the IN endpoint Data Toggle flags. Writing sets the Data Toggle flag for each endpoint if the corresponding mask bit in the upper half of this register is set."
+        },
+        {
+          "name": "mask",
+          "lsb": 16,
+          "width": 12,
+          "access": "RW",
+          "description": "Reads as zero. When writing, a set bit will cause the Data Toggle flag of the corresponding IN endpoint to be updated. A clear bit will leave the flag for the corresponding endpoint unchanged."
+        }
+      ]
+    },
+    {
+      "name": "PHY_PINS_SENSE",
+      "offset": "0x84",
+      "access": "RO",
+      "description": "USB PHY pins sense. This register can be used to read out the state of the USB device inputs and outputs from software. This is designed to be used for debugging purposes or during chip testing.",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "rx_dp_i",
+          "lsb": 0,
+          "width": 1,
+          "access": "RO",
+          "description": "USB D+ input."
+        },
+        {
+          "name": "rx_dn_i",
+          "lsb": 1,
+          "width": 1,
+          "access": "RO",
+          "description": "USB D- input."
+        },
+        {
+          "name": "rx_d_i",
+          "lsb": 2,
+          "width": 1,
+          "access": "RO",
+          "description": "USB data input from an external differential receiver, if available."
+        },
+        {
+          "name": "tx_dp_o",
+          "lsb": 8,
+          "width": 1,
+          "access": "RO",
+          "description": "USB transmit D+ output (readback)."
+        },
+        {
+          "name": "tx_dn_o",
+          "lsb": 9,
+          "width": 1,
+          "access": "RO",
+          "description": "USB transmit D- output (readback)."
+        },
+        {
+          "name": "tx_d_o",
+          "lsb": 10,
+          "width": 1,
+          "access": "RO",
+          "description": "USB transmit data value (readback)."
+        },
+        {
+          "name": "tx_se0_o",
+          "lsb": 11,
+          "width": 1,
+          "access": "RO",
+          "description": "USB single-ended zero output (readback)."
+        },
+        {
+          "name": "tx_oe_o",
+          "lsb": 12,
+          "width": 1,
+          "access": "RO",
+          "description": "USB OE output (readback)."
+        },
+        {
+          "name": "pwr_sense",
+          "lsb": 16,
+          "width": 1,
+          "access": "RO",
+          "description": "USB power sense signal."
+        }
+      ]
+    },
+    {
+      "name": "PHY_PINS_DRIVE",
+      "offset": "0x88",
+      "access": "RW",
+      "description": "USB PHY pins drive. This register can be used to control the USB device inputs and outputs from software. This is designed to be used for debugging purposes or during chip testing.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "dp_o",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "USB transmit D+ output, used with dn_o."
+        },
+        {
+          "name": "dn_o",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "USB transmit D- output, used with dp_o."
+        },
+        {
+          "name": "d_o",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "USB transmit data output, encoding K and J when se0_o is 0."
+        },
+        {
+          "name": "se0_o",
+          "lsb": 3,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "USB single-ended zero output."
+        },
+        {
+          "name": "oe_o",
+          "lsb": 4,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "USB OE output."
+        },
+        {
+          "name": "rx_enable_o",
+          "lsb": 5,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable differential receiver."
+        },
+        {
+          "name": "dp_pullup_en_o",
+          "lsb": 6,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "USB D+ pullup enable output."
+        },
+        {
+          "name": "dn_pullup_en_o",
+          "lsb": 7,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "USB D- pullup enable output."
+        },
+        {
+          "name": "en",
+          "lsb": 16,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: Outputs are controlled by the hardware block. 1: Outputs are controlled with this register."
+        }
+      ]
+    },
+    {
+      "name": "PHY_CONFIG",
+      "offset": "0x8c",
+      "access": "RW",
+      "description": "USB PHY Configuration",
+      "width": 32,
+      "reset": "0x4",
+      "fields": [
+        {
+          "name": "use_diff_rcvr",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Detect received K and J symbols from the usb_rx_d signal, which must be driven from an external differential receiver. If 1, make use of the usb_rx_d input. If 0, the usb_rx_d input is ignored and the usb_rx_dp and usb_rx_dn pair are used to detect K and J (useful for some environments, but will be unlikely to pass full USB compliance). Regardless of the state of this field usb_rx_dp and usb_rx_dn are always used to detect SE0. This bit also feeds the rx_enable pin, activating the receiver when the device is not suspended."
+        },
+        {
+          "name": "tx_use_d_se0",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If 1, select the d and se0 TX interface. If 0, select the dp and dn TX interface. This directly controls the output pin of the same name. It is intended to be used to enable the use of a variety of external transceivers, to select an encoding that matches the transceiver."
+        },
+        {
+          "name": "eop_single_bit",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x1",
+          "description": "Recognize a single SE0 bit as an end of packet, otherwise two successive bits are required."
+        },
+        {
+          "name": "pinflip",
+          "lsb": 5,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Flip the D+/D- pins. Particularly useful if D+/D- are mapped to SBU1/SBU2 pins of USB-C."
+        },
+        {
+          "name": "usb_ref_disable",
+          "lsb": 6,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: Enable reference signal generation for clock synchronization, 1: disable it by forcing the associated signals to zero."
+        },
+        {
+          "name": "tx_osc_test_mode",
+          "lsb": 7,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Disable (0) or enable (1) oscillator test mode. If enabled, the device constantly transmits a J/K pattern, which is useful for testing the USB clock. Note that while in oscillator test mode, the device no longer receives SOFs and consequently does not generate the reference signal for clock synchronization. The clock might drift off."
+        }
+      ]
+    },
+    {
+      "name": "WAKE_CONTROL",
+      "offset": "0x90",
+      "access": "WO",
+      "description": "USB wake module control for suspend / resume",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "suspend_req",
+          "lsb": 0,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Suspend request to the wake detection module."
+        },
+        {
+          "name": "wake_ack",
+          "lsb": 1,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Wake acknowledgement."
+        }
+      ]
+    },
+    {
+      "name": "WAKE_EVENTS",
+      "offset": "0x94",
+      "access": "RO",
+      "description": "USB wake module events and debug",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "module_active",
+          "lsb": 0,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "USB aon wake module is active, monitoring events and controlling the pull-ups."
+        },
+        {
+          "name": "disconnected",
+          "lsb": 8,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "USB aon wake module detected VBUS was interrupted while monitoring events."
+        },
+        {
+          "name": "bus_reset",
+          "lsb": 9,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "USB aon wake module detected a bus reset while monitoring events."
+        },
+        {
+          "name": "bus_not_idle",
+          "lsb": 10,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "USB aon wake module detected a non-idle bus while monitoring events."
+        }
+      ]
+    },
+    {
+      "name": "FIFO_CTRL",
+      "offset": "0x98",
+      "access": "WO",
+      "description": "FIFO control register",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "avout_rst",
+          "lsb": 0,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Software reset of the Available OUT Buffer FIFO. This must be used only when the USB device is not connected to the USB."
+        },
+        {
+          "name": "avsetup_rst",
+          "lsb": 1,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Software reset of the Available SETUP Buffer FIFO. This must be used only when the USB device is not connected to the USB."
+        },
+        {
+          "name": "rx_rst",
+          "lsb": 2,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Software reset the of Rx Buffer FIFO. This must be used only when the USB device is not connected to the USB."
+        }
+      ]
+    },
+    {
+      "name": "COUNT_OUT",
+      "offset": "0x9c",
+      "access": "MIXED",
+      "description": "Counter for OUT side USB events.",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "count",
+          "lsb": 0,
+          "width": 8,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "Number of events counted."
+        },
+        {
+          "name": "datatog_out",
+          "lsb": 12,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Count the OUT transactions for which the USB device acknowledged the OUT packet and dropped it internally, which is the correct response to a packet transmitted with an incorrect Data Toggle."
+        },
+        {
+          "name": "drop_rx",
+          "lsb": 13,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Count the SETUP/OUT packets ignored, dropped or NAKed because the RX FIFO was full. SETUP packets have been ignored, Isochronous OUT packets have been dropped, and non-Isochronous OUT packets have been NAKed."
+        },
+        {
+          "name": "drop_avout",
+          "lsb": 14,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Count the OUT packets that could not be accepted because there was no buffer in the Av OUT FIFO. Non-Isochronous OUT packets have been NAKed. Isochronous OUT packets were ignored."
+        },
+        {
+          "name": "ign_avsetup",
+          "lsb": 15,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Count the SETUP packets that were ignored because there was no buffer in the Av SETUP FIFO."
+        },
+        {
+          "name": "endpoints",
+          "lsb": 16,
+          "width": 12,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Set of OUT endpoints for which this counter is enabled."
+        },
+        {
+          "name": "rst",
+          "lsb": 31,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to reset the counter."
+        }
+      ]
+    },
+    {
+      "name": "COUNT_IN",
+      "offset": "0xa0",
+      "access": "MIXED",
+      "description": "Counter for IN side USB events.",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "count",
+          "lsb": 0,
+          "width": 8,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "Number of events counted."
+        },
+        {
+          "name": "nodata",
+          "lsb": 13,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Count the IN transactions that were attempted when there was no packet available in the corresponding 'configin' register(s). This is not necessarily an error condition, and the counter primarily offers some visibility into when the IN traffic is underusing the available bus bandwidth. It is of particular utility to Isochronous IN endpoints."
+        },
+        {
+          "name": "nak",
+          "lsb": 14,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Count the IN transactions rejected by the host responding with a NAK handshake."
+        },
+        {
+          "name": "timeout",
+          "lsb": 15,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Count the IN transactions for which the USB host did not respond with a handshake, and the transactions timed out. This indicates that the host did not receive it and decode it as a valid packet, suggesting that communication is unreliable."
+        },
+        {
+          "name": "endpoints",
+          "lsb": 16,
+          "width": 12,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Set of endpoints for which this counter is enabled."
+        },
+        {
+          "name": "rst",
+          "lsb": 31,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to reset the counter."
+        }
+      ]
+    },
+    {
+      "name": "COUNT_NODATA_IN",
+      "offset": "0xa4",
+      "access": "MIXED",
+      "description": "Count of IN transactions for which no packet data was available.",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "count",
+          "lsb": 0,
+          "width": 8,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "Number of IN transactions that were attempted when there was no packet available in the corresponding 'configin' register(s)."
+        },
+        {
+          "name": "endpoints",
+          "lsb": 16,
+          "width": 12,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Set of endpoints for which this counter is enabled."
+        },
+        {
+          "name": "rst",
+          "lsb": 31,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to reset the counter."
+        }
+      ]
+    },
+    {
+      "name": "COUNT_ERRORS",
+      "offset": "0xa8",
+      "access": "MIXED",
+      "description": "Count of error conditions detected on token packets from the host.",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "count",
+          "lsb": 0,
+          "width": 8,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "Number of events counted."
+        },
+        {
+          "name": "pid_invalid",
+          "lsb": 27,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Number of Invalid PIDs detected on packets from the host. Invalid PIDs may indicate very unreliable communication and/or a substantial frequency mismatch between the host and the device."
+        },
+        {
+          "name": "bitstuff",
+          "lsb": 28,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Number of SETUP/OUT packets that were ignored, dropped or NAKed because a Bit Stuffing error was detected."
+        },
+        {
+          "name": "crc16",
+          "lsb": 29,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Count SETUP/OUT DATA packets that were ignored, dropped or NAKed because a CRC16 error was detected."
+        },
+        {
+          "name": "crc5",
+          "lsb": 30,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Count CRC5 errors detected on token packets sent by the host. CRC5 errors on token packets received from the host indicate very unreliable communication and possibly a substantial frequency mismatch between the host and the device."
+        },
+        {
+          "name": "rst",
+          "lsb": 31,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to reset the counter."
+        }
+      ]
+    },
+    {
+      "name": "BUFFER",
+      "offset": "0x800",
+      "access": "RW",
+      "description": "2 KiB packet buffer. Divided into thirty two 64-byte buffers.",
+      "kind": "window",
+      "size_bytes": 2048
+    }
+  ],
+  "filesets": {
+    "lowrisc:ip:usb_fs_nb_pe": {
+      "type": "rtl",
+      "files": [
+        "rtl/usb_consts_pkg.sv",
+        "rtl/usb_fs_nb_in_pe.sv",
+        "rtl/usb_fs_nb_out_pe.sv",
+        "rtl/usb_fs_nb_pe.sv",
+        "rtl/usb_fs_rx.sv",
+        "rtl/usb_fs_tx.sv",
+        "rtl/usb_fs_tx_mux.sv"
+      ],
+      "depends": [
+        "opentitan-prim",
+        "lowrisc:prim:flop"
+      ]
+    },
+    "rtl": {
+      "type": "rtl",
+      "files": [
+        "rtl/usbdev_reg_pkg.sv",
+        "rtl/usbdev_reg_top.sv",
+        "rtl/usbdev_usbif.sv",
+        "rtl/usbdev_linkstate.sv",
+        "rtl/usbdev_iomux.sv",
+        "rtl/usbdev_counter.sv",
+        "rtl/usbdev_aon_wake.sv",
+        "rtl/usbdev.sv"
+      ],
+      "depends": [
+        "opentitan-prim",
+        "opentitan-tlul",
+        "lowrisc:tlul:socket_1n",
+        "lowrisc:prim:edge_detector",
+        "lowrisc:prim:ram_1p_adv",
+        "lowrisc:ip:usb_fs_nb_pe",
+        "lowrisc:ip:usbdev_pkg"
+      ]
+    },
+    "lowrisc:ip:usbdev_pkg": {
+      "type": "rtl",
+      "files": [
+        "rtl/usbdev_pkg.sv"
+      ]
+    }
+  },
+  "top_module": "usbdev"
 }

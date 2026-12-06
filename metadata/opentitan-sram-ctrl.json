@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-19T06:12:46Z",
-  "updated": "2026-04-19T06:12:46Z",
+  "updated": "2026-12-06T22:09:23Z",
   "source": {
     "type": "git",
     "url": "https://github.com/lowRISC/opentitan",
@@ -50,43 +50,11 @@
       "description": "Active-low reset signal"
     },
     {
-      "type": "bus",
-      "direction": "slave",
-      "protocol": "TL-UL",
-      "port": "tl_i",
-      "width": 32,
-      "description": "TileLink host-to-device interface"
-    },
-    {
-      "type": "bus",
-      "direction": "master",
-      "protocol": "TL-UL",
-      "port": "tl_o",
-      "width": 32,
-      "description": "TileLink device-to-host interface"
-    },
-    {
-      "type": "data",
-      "direction": "output",
-      "protocol": "custom",
-      "port": "reg2hw",
-      "width": 32,
-      "description": "Data written to hardware registers"
-    },
-    {
-      "type": "data",
-      "direction": "input",
-      "protocol": "custom",
-      "port": "hw2reg",
-      "width": 32,
-      "description": "Data read from hardware registers"
-    },
-    {
       "type": "data",
       "direction": "input",
       "protocol": "custom",
       "port": "racl_policies_i",
-      "width": 9,
+      "width": 4,
       "description": "RACL policy input vector"
     },
     {
@@ -94,16 +62,178 @@
       "direction": "output",
       "protocol": "custom",
       "port": "racl_error_o",
-      "width": 1,
+      "width": 37,
       "description": "RACL error log output"
     },
     {
-      "type": "interrupt",
-      "direction": "output",
-      "protocol": "custom",
-      "port": "intg_err_o",
-      "width": 1,
-      "description": "Integrity check error output"
+      "name": "clk_otp_i",
+      "type": "clock",
+      "direction": "input",
+      "description": "Clock",
+      "signals": [
+        {
+          "name": "clk_otp_i",
+          "direction": "input",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "rst_otp_ni",
+      "type": "reset",
+      "direction": "input",
+      "description": "Active-low reset",
+      "signals": [
+        {
+          "name": "rst_otp_ni",
+          "direction": "input",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "alerts",
+      "type": "alert",
+      "protocol": "prim_alert",
+      "description": "Alert senders: fatal_error",
+      "signals": [
+        {
+          "name": "alert_rx_i",
+          "direction": "input",
+          "width": 4
+        },
+        {
+          "name": "alert_tx_o",
+          "direction": "output",
+          "width": 2
+        }
+      ]
+    },
+    {
+      "name": "sram_otp_key",
+      "type": "signal",
+      "protocol": "otp_ctrl_pkg::sram_otp_key",
+      "description": "req_rsp req",
+      "signals": [
+        {
+          "name": "sram_otp_key_i",
+          "direction": "input",
+          "width": 258
+        },
+        {
+          "name": "sram_otp_key_o",
+          "direction": "output",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "ram_cfg",
+      "type": "signal",
+      "protocol": "prim_ram_1p_pkg::ram_1p_cfg",
+      "description": "req_rsp rsp",
+      "signals": [
+        {
+          "name": "ram_cfg_i",
+          "direction": "input",
+          "width": 13
+        },
+        {
+          "name": "ram_cfg_o",
+          "direction": "output",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "lc_escalate_en",
+      "type": "signal",
+      "protocol": "lc_ctrl_pkg::lc_tx",
+      "description": "uni rcv",
+      "signals": [
+        {
+          "name": "lc_escalate_en_i",
+          "direction": "input",
+          "width": 4
+        }
+      ]
+    },
+    {
+      "name": "lc_hw_debug_en",
+      "type": "signal",
+      "protocol": "lc_ctrl_pkg::lc_tx",
+      "description": "uni rcv",
+      "signals": [
+        {
+          "name": "lc_hw_debug_en_i",
+          "direction": "input",
+          "width": 4
+        }
+      ]
+    },
+    {
+      "name": "otp_en_sram_ifetch",
+      "type": "signal",
+      "protocol": "prim_mubi_pkg::mubi8",
+      "description": "uni rcv",
+      "signals": [
+        {
+          "name": "otp_en_sram_ifetch_i",
+          "direction": "input",
+          "width": 8
+        }
+      ]
+    },
+    {
+      "name": "sram_rerror",
+      "type": "signal",
+      "protocol": "sram_ctrl_pkg::sram_error_t",
+      "description": "SRAM read error indicating correctable and uncorrectable ECC errors.",
+      "signals": [
+        {
+          "name": "sram_rerror_o",
+          "direction": "output",
+          "width": 34
+        }
+      ]
+    },
+    {
+      "name": "regs_tl",
+      "type": "bus",
+      "protocol": "TL-UL",
+      "direction": "slave",
+      "description": "TL-UL device port",
+      "signals": [
+        {
+          "name": "regs_tl_i",
+          "direction": "input",
+          "width": 109
+        },
+        {
+          "name": "regs_tl_o",
+          "direction": "output",
+          "width": 66
+        }
+      ]
+    },
+    {
+      "name": "ram_tl",
+      "type": "bus",
+      "protocol": "TL-UL",
+      "direction": "slave",
+      "description": "TL-UL device port",
+      "signals": [
+        {
+          "name": "ram_tl_i",
+          "direction": "input",
+          "width": 109
+        },
+        {
+          "name": "ram_tl_o",
+          "direction": "output",
+          "width": 66
+        }
+      ]
     }
   ],
   "parameters": [
@@ -153,34 +283,73 @@
   },
   "dependencies": [
     {
-      "name": "tlul_pkg",
-      "type": "library",
-      "description": "TileLink UL protocol package"
+      "name": "opentitan-lc-ctrl",
+      "type": "ip",
+      "fileset": "lowrisc:ip:lc_ctrl_pkg"
     },
     {
-      "name": "prim_assert",
-      "type": "library",
-      "description": "Primitive assertions for design verification"
+      "name": "opentitan-otp-ctrl",
+      "type": "ip",
+      "fileset": "lowrisc:ip:otp_ctrl_pkg"
     },
     {
-      "name": "prim_reg_we_check",
-      "type": "library",
-      "description": "Primitive for write enable checking"
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:count"
     },
     {
-      "name": "tlul_adapter_reg",
-      "type": "core",
-      "description": "TileLink register adapter"
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:lc_sync"
     },
     {
-      "name": "tlul_cmd_intg_chk",
-      "type": "core",
-      "description": "TileLink command integrity checker"
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:lfsr"
     },
     {
-      "name": "tlul_rsp_intg_gen",
-      "type": "core",
-      "description": "TileLink response integrity generator"
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:mubi"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:racl_error_arb"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:ram_1p_scr"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:util"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "rtl"
+    },
+    {
+      "name": "opentitan-tlul",
+      "type": "ip",
+      "fileset": "lowrisc:tlul:adapter_sram"
+    },
+    {
+      "name": "opentitan-tlul",
+      "type": "ip",
+      "fileset": "lowrisc:tlul:headers"
+    },
+    {
+      "name": "opentitan-tlul",
+      "type": "ip",
+      "fileset": "rtl"
+    },
+    {
+      "name": "lowrisc:virtual_constants:top_racl_pkg",
+      "type": "virtual"
     }
   ],
   "test": {
@@ -226,5 +395,327 @@
     "schema": {
       "version": "1.0.0"
     }
-  }
+  },
+  "registers": [
+    {
+      "name": "ALERT_TEST",
+      "offset": "0x0",
+      "access": "MIXED",
+      "description": "Alert Test Register",
+      "width": 32,
+      "reset": "0x80000000",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "fatal_error",
+          "lsb": 0,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to trigger one alert event of this kind."
+        },
+        {
+          "name": "regwen",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW0C",
+          "reset": "0x1",
+          "description": "Write 0 to disable alert testing until the next reset."
+        }
+      ]
+    },
+    {
+      "name": "STATUS",
+      "offset": "0x4",
+      "access": "RO",
+      "description": "SRAM status register.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "BUS_INTEG_ERROR",
+          "lsb": 0,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "This bit is set to 1 if a fatal bus integrity fault is detected. This error triggers a fatal_error alert. This condition is terminal."
+        },
+        {
+          "name": "INIT_ERROR",
+          "lsb": 1,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "This bit is set to 1 if a the initialization counter has reached an invalid state. This error triggers a fatal_error alert. This condition is terminal."
+        },
+        {
+          "name": "ESCALATED",
+          "lsb": 2,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "Set to 1 if the sram controller has received an escalate request. If this is set to 1, the scrambling keys have been reset to the default values and all subsequent memory requests will be blocked. This condition is terminal."
+        },
+        {
+          "name": "SCR_KEY_VALID",
+          "lsb": 3,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "Set to 1 if a new scrambling key has been successfully obtained from OTP. Note that if this is set to 0, the SRAM contents are still scrambled, but a default all-zero key and nonce are used to do so."
+        },
+        {
+          "name": "SCR_KEY_SEED_VALID",
+          "lsb": 4,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "Set to 1 if the scrambling key has been derived from a valid key seed in OTP. If !!STATUS.SCR_KEY_VALID is set to 1, !!STATUS.SCR_KEY_SEED_VALID should be 1 except for cases where the scrambling key seeds have not yet been provisioned to OTP. In such a case, the scrambling key is still ephemeral (i.e., it is derived using entropy from CSRNG), but a default all-zero value is used as the key seed."
+        },
+        {
+          "name": "INIT_DONE",
+          "lsb": 5,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "Set to 1 if the hardware initialization triggered via !!CTRL.INIT has completed."
+        },
+        {
+          "name": "READBACK_ERROR",
+          "lsb": 6,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "This bit is set to 1 if a SRAM readback check failed. This error triggers a fatal_error alert. This condition is terminal."
+        },
+        {
+          "name": "SRAM_ALERT",
+          "lsb": 7,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "This bit is set to 1 if a multi bit encoding error has been detected inside the RAM modules. This error triggers a fatal_error alert. This condition is terminal."
+        },
+        {
+          "name": "RMW_INTG_ERROR",
+          "lsb": 8,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "This bit is set to 1 if the integrity check of the read data in a read-modify-write transaction failed (see !!RMW_INTG_CHECK). This error triggers a fatal_error alert. This condition is terminal."
+        }
+      ]
+    },
+    {
+      "name": "EXEC_REGWEN",
+      "offset": "0x8",
+      "access": "RW0C",
+      "description": "Lock register for execution enable register.",
+      "width": 32,
+      "reset": "0x1",
+      "fields": [
+        {
+          "name": "EXEC_REGWEN",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW0C",
+          "reset": "0x1",
+          "description": "When cleared to zero, !!EXEC can not be written anymore."
+        }
+      ]
+    },
+    {
+      "name": "EXEC",
+      "offset": "0xc",
+      "access": "RW",
+      "description": "Sram execution enable.",
+      "width": 32,
+      "reset": "0x9",
+      "regwen": "EXEC_REGWEN",
+      "fields": [
+        {
+          "name": "EN",
+          "lsb": 0,
+          "width": 4,
+          "access": "RW",
+          "reset": "0x9",
+          "description": "This register only has any effect if the value of the incoming otp_en_sram_ifetch_i signal is set to kMultiBitBool8True (in Earlgrey, this comes from the OTP HW_CFG1 partition)."
+        }
+      ]
+    },
+    {
+      "name": "CTRL_REGWEN",
+      "offset": "0x10",
+      "access": "RW0C",
+      "description": "Lock register for control register.",
+      "width": 32,
+      "reset": "0x1",
+      "fields": [
+        {
+          "name": "CTRL_REGWEN",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW0C",
+          "reset": "0x1",
+          "description": "When cleared to zero, !!CTRL can not be written anymore."
+        }
+      ]
+    },
+    {
+      "name": "CTRL",
+      "offset": "0x14",
+      "access": "WO",
+      "description": "SRAM ctrl register.",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "CTRL_REGWEN",
+      "fields": [
+        {
+          "name": "RENEW_SCR_KEY",
+          "lsb": 0,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to request a new scrambling key from OTP. After writing to this register, SRAM transactions will be blocked until !!STATUS.SCR_KEY_VALID has been set to 1. If !!STATUS.SCR_KEY_VALID was already 1 before triggering a key renewal, hardware will automatically clear that status bit such that software can poll its status. Note that requesting a new scrambling key takes ~200 OTP cycles, which translates to ~800 CPU cycles (OTP runs at 24MHz, CPU runs at 100MHz). Note that writing 1 to this register while a key request or a memory initialization request is already pending has no effect."
+        },
+        {
+          "name": "INIT",
+          "lsb": 1,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to request memory init. The init mechanism uses an LFSR that is seeded with a part of the nonce supplied when requesting a scrambling key. Once seeded, the memory is initialized with pseudo-random data pulled from the LFSR. Note that !!CTRL.RENEW_SCR_KEY takes priority when writing 1 to both !!CTRL.RENEW_SCR_KEY and !!CTRL.INIT with the same write transaction. This means that the key request will complete first, followed by SRAM initialization. Note that writing 1 to this register while an init request is already pending has no effect."
+        }
+      ]
+    },
+    {
+      "name": "SCR_KEY_ROTATED",
+      "offset": "0x18",
+      "access": "RW1C",
+      "description": "Clearable SRAM key request status.",
+      "width": 32,
+      "reset": "0x9",
+      "fields": [
+        {
+          "name": "SUCCESS",
+          "lsb": 0,
+          "width": 4,
+          "access": "RW1C",
+          "reset": "0x9",
+          "description": "This status register is similar to !!SCR_KEY_VALID with the difference that the status is multibit encoded, SW clearable and sticky (i.e., HW does not auto-clear the register except during escalation). That way, SW can use this for a hardened acknowledgement mechanism where it clears the register before requesting a key."
+        }
+      ]
+    },
+    {
+      "name": "READBACK_REGWEN",
+      "offset": "0x1c",
+      "access": "RW0C",
+      "description": "Lock register for readback enable register.",
+      "width": 32,
+      "reset": "0x1",
+      "fields": [
+        {
+          "name": "READBACK_REGWEN",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW0C",
+          "reset": "0x1",
+          "description": "When cleared to zero, !!READBACK can not be written anymore."
+        }
+      ]
+    },
+    {
+      "name": "READBACK",
+      "offset": "0x20",
+      "access": "RW",
+      "description": "readback enable.",
+      "width": 32,
+      "reset": "0x9",
+      "regwen": "READBACK_REGWEN",
+      "fields": [
+        {
+          "name": "EN",
+          "lsb": 0,
+          "width": 4,
+          "access": "RW",
+          "reset": "0x9",
+          "description": "Write kMultiBitBool4True to this field to enable the readback security feature for the SRAM. A readback of each memory write or read request will be performed and a comparison happens. Any other value than kMultiBitBool4False written to this field is interpreted as kMultiBitBool4True."
+        }
+      ]
+    },
+    {
+      "name": "RMW_INTG_CHECK_REGWEN",
+      "offset": "0x24",
+      "access": "RW0C",
+      "description": "Lock register for the read-modify-write integrity check enable register.",
+      "width": 32,
+      "reset": "0x1",
+      "fields": [
+        {
+          "name": "RMW_INTG_CHECK_REGWEN",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW0C",
+          "reset": "0x1",
+          "description": "When cleared to zero, !!RMW_INTG_CHECK can not be written anymore."
+        }
+      ]
+    },
+    {
+      "name": "RMW_INTG_CHECK",
+      "offset": "0x28",
+      "access": "RW",
+      "description": "Read-modify-write integrity check enable.",
+      "width": 32,
+      "reset": "0x9",
+      "regwen": "RMW_INTG_CHECK_REGWEN",
+      "fields": [
+        {
+          "name": "EN",
+          "lsb": 0,
+          "width": 4,
+          "access": "RW",
+          "reset": "0x9",
+          "description": "Write kMultiBitBool4True to this field to enable the integrity check of the data read from the SRAM during a read-modify-write transaction (i.e., a sub-word write). If the check fails, the write is not performed, !!STATUS.RMW_INTG_ERROR is set and a fatal_error alert is triggered."
+        }
+      ]
+    }
+  ],
+  "filesets": {
+    "rtl": {
+      "type": "rtl",
+      "files": [
+        "rtl/sram_ctrl_regs_reg_top.sv",
+        "rtl/sram_ctrl.sv"
+      ],
+      "depends": [
+        "opentitan-prim",
+        "lowrisc:prim:util",
+        "lowrisc:prim:lc_sync",
+        "lowrisc:prim:lfsr",
+        "lowrisc:prim:mubi",
+        "lowrisc:prim:count",
+        "lowrisc:prim:ram_1p_scr",
+        "lowrisc:prim:racl_error_arb",
+        "lowrisc:tlul:adapter_sram",
+        "opentitan-tlul",
+        "lowrisc:ip:sram_ctrl_pkg",
+        "lowrisc:ip:lc_ctrl_pkg",
+        "lowrisc:ip:otp_ctrl_pkg",
+        "lowrisc:virtual_constants:top_racl_pkg"
+      ]
+    },
+    "lowrisc:ip:sram_ctrl_pkg": {
+      "type": "rtl",
+      "files": [
+        "rtl/sram_ctrl_reg_pkg.sv",
+        "rtl/sram_ctrl_pkg.sv"
+      ],
+      "depends": [
+        "lowrisc:tlul:headers",
+        "lowrisc:ip:otp_ctrl_pkg"
+      ]
+    }
+  },
+  "top_module": "sram_ctrl"
 }

@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-19T06:12:38Z",
-  "updated": "2026-04-19T06:12:38Z",
+  "updated": "2026-12-06T22:09:23Z",
   "source": {
     "type": "git",
     "url": "https://github.com/lowRISC/opentitan",
@@ -38,7 +38,7 @@
       "direction": "slave",
       "protocol": "TL-UL",
       "port": "rom_tl_i",
-      "width": 39,
+      "width": 109,
       "description": "TL-UL interface for ROM access."
     },
     {
@@ -46,7 +46,7 @@
       "direction": "master",
       "protocol": "TL-UL",
       "port": "rom_tl_o",
-      "width": 39,
+      "width": 66,
       "description": "TL-UL interface for ROM response."
     },
     {
@@ -54,7 +54,7 @@
       "direction": "slave",
       "protocol": "TL-UL",
       "port": "regs_tl_i",
-      "width": 39,
+      "width": 109,
       "description": "TL-UL interface for register access."
     },
     {
@@ -62,7 +62,7 @@
       "direction": "master",
       "protocol": "TL-UL",
       "port": "regs_tl_o",
-      "width": 39,
+      "width": 66,
       "description": "TL-UL interface for register response."
     },
     {
@@ -70,16 +70,8 @@
       "direction": "input",
       "protocol": "custom",
       "port": "alert_rx_i",
-      "width": 1,
+      "width": 4,
       "description": "Input alert signal for error reporting."
-    },
-    {
-      "type": "interrupt",
-      "direction": "output",
-      "protocol": "custom",
-      "port": "alert_tx_o",
-      "width": 1,
-      "description": "Output alert signal for error reporting."
     },
     {
       "type": "clock",
@@ -96,6 +88,81 @@
       "port": "rst_ni",
       "width": 1,
       "description": "Active-low reset input."
+    },
+    {
+      "name": "alerts",
+      "type": "alert",
+      "protocol": "prim_alert",
+      "description": "Alert senders: fatal",
+      "signals": [
+        {
+          "name": "alert_tx_o",
+          "direction": "output",
+          "width": 2
+        }
+      ]
+    },
+    {
+      "name": "rom_cfg",
+      "type": "signal",
+      "protocol": "prim_rom_pkg::rom_cfg",
+      "description": "req_rsp rsp",
+      "signals": [
+        {
+          "name": "rom_cfg_i",
+          "direction": "input",
+          "width": 4
+        },
+        {
+          "name": "rom_cfg_o",
+          "direction": "output",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "pwrmgr_data",
+      "type": "signal",
+      "protocol": "rom_ctrl_pkg::pwrmgr_data",
+      "description": "uni req",
+      "signals": [
+        {
+          "name": "pwrmgr_data_o",
+          "direction": "output",
+          "width": 8
+        }
+      ]
+    },
+    {
+      "name": "keymgr_data",
+      "type": "signal",
+      "protocol": "rom_ctrl_pkg::keymgr_data",
+      "description": "uni req",
+      "signals": [
+        {
+          "name": "keymgr_data_o",
+          "direction": "output",
+          "width": 257
+        }
+      ]
+    },
+    {
+      "name": "kmac_data",
+      "type": "signal",
+      "protocol": "kmac_pkg::app",
+      "description": "req_rsp req",
+      "signals": [
+        {
+          "name": "kmac_data_i",
+          "direction": "input",
+          "width": 1028
+        },
+        {
+          "name": "kmac_data_o",
+          "direction": "output",
+          "width": 139
+        }
+      ]
     }
   ],
   "parameters": [
@@ -175,24 +242,68 @@
   },
   "dependencies": [
     {
-      "name": "prim_util_pkg",
-      "type": "library",
-      "description": "Utility package for primitive operations."
+      "name": "opentitan-kmac",
+      "type": "ip",
+      "fileset": "lowrisc:ip:kmac_pkg"
     },
     {
-      "name": "prim_alert_pkg",
-      "type": "library",
-      "description": "Package for alert signaling."
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:alert"
     },
     {
-      "name": "tlul_pkg",
-      "type": "bus",
-      "description": "Package for TL-UL bus protocol."
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:assert"
     },
     {
-      "name": "kmac_pkg",
-      "type": "core",
-      "description": "Package for KMAC cryptographic operations."
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:cipher"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:count"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:mubi"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:rom_adv"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:sec_anchor"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:sparse_fsm"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:subreg"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:util"
+    },
+    {
+      "name": "opentitan-tlul",
+      "type": "ip",
+      "fileset": "rtl"
+    },
+    {
+      "name": "lowrisc:prim:buf",
+      "type": "virtual"
     }
   ],
   "test": {
@@ -239,5 +350,389 @@
     "schema": {
       "version": "1.0.0"
     }
-  }
+  },
+  "registers": [
+    {
+      "name": "ALERT_TEST",
+      "offset": "0x0",
+      "access": "MIXED",
+      "description": "Alert Test Register",
+      "width": 32,
+      "reset": "0x80000000",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "fatal",
+          "lsb": 0,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to trigger one alert event of this kind."
+        },
+        {
+          "name": "regwen",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW0C",
+          "reset": "0x1",
+          "description": "Write 0 to disable alert testing until the next reset."
+        }
+      ]
+    },
+    {
+      "name": "FATAL_ALERT_CAUSE",
+      "offset": "0x4",
+      "access": "RO",
+      "description": "The cause of a fatal alert.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "checker_error",
+          "lsb": 0,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "Set on a fatal error detected by the ROM checker."
+        },
+        {
+          "name": "integrity_error",
+          "lsb": 1,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "Set on an integrity error from the register interface."
+        }
+      ]
+    },
+    {
+      "name": "DIGEST_0",
+      "offset": "0x8",
+      "access": "RO",
+      "description": "The digest computed from the contents of ROM",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "DIGEST_0",
+          "lsb": 0,
+          "width": 32,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "32 bits of the digest"
+        }
+      ]
+    },
+    {
+      "name": "DIGEST_1",
+      "offset": "0xc",
+      "access": "RO",
+      "description": "The digest computed from the contents of ROM",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "DIGEST_1",
+          "lsb": 0,
+          "width": 32,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For ROM_CTRL1"
+        }
+      ]
+    },
+    {
+      "name": "DIGEST_2",
+      "offset": "0x10",
+      "access": "RO",
+      "description": "The digest computed from the contents of ROM",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "DIGEST_2",
+          "lsb": 0,
+          "width": 32,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For ROM_CTRL2"
+        }
+      ]
+    },
+    {
+      "name": "DIGEST_3",
+      "offset": "0x14",
+      "access": "RO",
+      "description": "The digest computed from the contents of ROM",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "DIGEST_3",
+          "lsb": 0,
+          "width": 32,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For ROM_CTRL3"
+        }
+      ]
+    },
+    {
+      "name": "DIGEST_4",
+      "offset": "0x18",
+      "access": "RO",
+      "description": "The digest computed from the contents of ROM",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "DIGEST_4",
+          "lsb": 0,
+          "width": 32,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For ROM_CTRL4"
+        }
+      ]
+    },
+    {
+      "name": "DIGEST_5",
+      "offset": "0x1c",
+      "access": "RO",
+      "description": "The digest computed from the contents of ROM",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "DIGEST_5",
+          "lsb": 0,
+          "width": 32,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For ROM_CTRL5"
+        }
+      ]
+    },
+    {
+      "name": "DIGEST_6",
+      "offset": "0x20",
+      "access": "RO",
+      "description": "The digest computed from the contents of ROM",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "DIGEST_6",
+          "lsb": 0,
+          "width": 32,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For ROM_CTRL6"
+        }
+      ]
+    },
+    {
+      "name": "DIGEST_7",
+      "offset": "0x24",
+      "access": "RO",
+      "description": "The digest computed from the contents of ROM",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "DIGEST_7",
+          "lsb": 0,
+          "width": 32,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For ROM_CTRL7"
+        }
+      ]
+    },
+    {
+      "name": "EXP_DIGEST_0",
+      "offset": "0x28",
+      "access": "RO",
+      "description": "The expected digest, stored in the top words of ROM",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "DIGEST_0",
+          "lsb": 0,
+          "width": 32,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "32 bits of the digest"
+        }
+      ]
+    },
+    {
+      "name": "EXP_DIGEST_1",
+      "offset": "0x2c",
+      "access": "RO",
+      "description": "The expected digest, stored in the top words of ROM",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "DIGEST_1",
+          "lsb": 0,
+          "width": 32,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For ROM_CTRL1"
+        }
+      ]
+    },
+    {
+      "name": "EXP_DIGEST_2",
+      "offset": "0x30",
+      "access": "RO",
+      "description": "The expected digest, stored in the top words of ROM",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "DIGEST_2",
+          "lsb": 0,
+          "width": 32,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For ROM_CTRL2"
+        }
+      ]
+    },
+    {
+      "name": "EXP_DIGEST_3",
+      "offset": "0x34",
+      "access": "RO",
+      "description": "The expected digest, stored in the top words of ROM",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "DIGEST_3",
+          "lsb": 0,
+          "width": 32,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For ROM_CTRL3"
+        }
+      ]
+    },
+    {
+      "name": "EXP_DIGEST_4",
+      "offset": "0x38",
+      "access": "RO",
+      "description": "The expected digest, stored in the top words of ROM",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "DIGEST_4",
+          "lsb": 0,
+          "width": 32,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For ROM_CTRL4"
+        }
+      ]
+    },
+    {
+      "name": "EXP_DIGEST_5",
+      "offset": "0x3c",
+      "access": "RO",
+      "description": "The expected digest, stored in the top words of ROM",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "DIGEST_5",
+          "lsb": 0,
+          "width": 32,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For ROM_CTRL5"
+        }
+      ]
+    },
+    {
+      "name": "EXP_DIGEST_6",
+      "offset": "0x40",
+      "access": "RO",
+      "description": "The expected digest, stored in the top words of ROM",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "DIGEST_6",
+          "lsb": 0,
+          "width": 32,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For ROM_CTRL6"
+        }
+      ]
+    },
+    {
+      "name": "EXP_DIGEST_7",
+      "offset": "0x44",
+      "access": "RO",
+      "description": "The expected digest, stored in the top words of ROM",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "DIGEST_7",
+          "lsb": 0,
+          "width": 32,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "For ROM_CTRL7"
+        }
+      ]
+    }
+  ],
+  "filesets": {
+    "rtl": {
+      "type": "rtl",
+      "files": [
+        "rtl/rom_ctrl_regs_reg_top.sv",
+        "rtl/rom_ctrl.sv",
+        "rtl/rom_ctrl_compare.sv",
+        "rtl/rom_ctrl_counter.sv",
+        "rtl/rom_ctrl_fsm.sv",
+        "rtl/rom_ctrl_mux.sv",
+        "rtl/rom_ctrl_scrambled_rom.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:alert",
+        "lowrisc:prim:assert",
+        "lowrisc:prim:buf",
+        "lowrisc:prim:cipher",
+        "lowrisc:prim:count",
+        "lowrisc:prim:rom_adv",
+        "lowrisc:prim:sec_anchor",
+        "lowrisc:prim:sparse_fsm",
+        "lowrisc:prim:subreg",
+        "lowrisc:prim:util",
+        "lowrisc:ip:kmac_pkg",
+        "lowrisc:ip:rom_ctrl_pkg",
+        "opentitan-tlul"
+      ]
+    },
+    "lowrisc:ip:rom_ctrl_pkg": {
+      "type": "rtl",
+      "files": [
+        "rtl/rom_ctrl_pkg.sv",
+        "rtl/rom_ctrl_reg_pkg.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:assert",
+        "lowrisc:prim:mubi"
+      ]
+    }
+  },
+  "top_module": "rom_ctrl"
 }

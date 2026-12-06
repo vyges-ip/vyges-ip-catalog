@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-19T06:12:22Z",
-  "updated": "2026-04-19T06:12:22Z",
+  "updated": "2026-12-06T22:09:23Z",
   "source": {
     "type": "git",
     "url": "https://github.com/lowRISC/opentitan",
@@ -165,29 +165,28 @@
   },
   "dependencies": [
     {
-      "name": "tlul_pkg",
-      "type": "library",
-      "description": "TL-UL protocol package for transaction-level communication."
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:racl_error_arb"
     },
     {
-      "name": "mbx_reg_pkg",
-      "type": "library",
-      "description": "Mailbox register package for register definitions and structures."
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "rtl"
     },
     {
-      "name": "prim_assert",
-      "type": "library",
-      "description": "Assertion library for design verification."
+      "name": "opentitan-tlul",
+      "type": "ip",
+      "fileset": "lowrisc:tlul:headers"
     },
     {
-      "name": "prim_reg_we_check",
-      "type": "library",
-      "description": "Primitive for write enable checking."
+      "name": "opentitan-tlul",
+      "type": "ip",
+      "fileset": "rtl"
     },
     {
-      "name": "tlul_adapter_reg",
-      "type": "library",
-      "description": "TL-UL adapter for register interface."
+      "name": "lowrisc:virtual_constants:top_racl_pkg",
+      "type": "virtual"
     }
   ],
   "test": {
@@ -230,6 +229,30 @@
     },
     "schema": {
       "version": "1.0.0"
+    }
+  },
+  "filesets": {
+    "rtl": {
+      "type": "rtl",
+      "files": [
+        "rtl/mbx_reg_pkg.sv",
+        "rtl/mbx.sv",
+        "rtl/mbx_core_reg_top.sv",
+        "rtl/mbx_soc_reg_top.sv",
+        "rtl/mbx_hostif.sv",
+        "rtl/mbx_sysif.sv",
+        "rtl/mbx_sramrwarb.sv",
+        "rtl/mbx_fsm.sv",
+        "rtl/mbx_imbx.sv",
+        "rtl/mbx_ombx.sv"
+      ],
+      "depends": [
+        "opentitan-prim",
+        "lowrisc:prim:racl_error_arb",
+        "lowrisc:tlul:headers",
+        "opentitan-tlul",
+        "lowrisc:virtual_constants:top_racl_pkg"
+      ]
     }
   }
 }

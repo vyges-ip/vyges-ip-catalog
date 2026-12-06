@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-19T06:12:11Z",
-  "updated": "2026-04-19T06:12:11Z",
+  "updated": "2026-12-06T22:09:23Z",
   "source": {
     "type": "git",
     "url": "https://github.com/lowRISC/opentitan",
@@ -54,7 +54,7 @@
       "direction": "slave",
       "protocol": "TL-UL",
       "port": "tl_i",
-      "width": 1,
+      "width": 109,
       "description": "TileLink host-to-device interface"
     },
     {
@@ -62,48 +62,76 @@
       "direction": "master",
       "protocol": "TL-UL",
       "port": "tl_o",
-      "width": 1,
+      "width": 66,
       "description": "TileLink device-to-host interface"
-    },
-    {
-      "type": "bus",
-      "direction": "master",
-      "protocol": "TL-UL",
-      "port": "tl_win_o",
-      "width": 1,
-      "description": "TileLink window host-to-device interface"
-    },
-    {
-      "type": "bus",
-      "direction": "slave",
-      "protocol": "TL-UL",
-      "port": "tl_win_i",
-      "width": 1,
-      "description": "TileLink window device-to-host interface"
-    },
-    {
-      "type": "custom",
-      "direction": "output",
-      "protocol": "hmac_reg2hw_t",
-      "port": "reg2hw",
-      "width": 1,
-      "description": "Output port for hardware write operations"
-    },
-    {
-      "type": "custom",
-      "direction": "input",
-      "protocol": "hmac_hw2reg_t",
-      "port": "hw2reg",
-      "width": 1,
-      "description": "Input port for hardware read operations"
     },
     {
       "type": "interrupt",
       "direction": "output",
-      "protocol": "standard",
-      "port": "intg_err_o",
+      "protocol": "level",
+      "port": "intr_hmac_done_o",
       "width": 1,
-      "description": "Integrity check error output signal"
+      "description": "HMAC/SHA-2 has completed. (event interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_fifo_empty_o",
+      "width": 1,
+      "description": "The message FIFO is empty. This interrupt is raised only if the message FIFO is actually writable by software, i.e., if all of the following conditions are met: i) The HMAC block is not running in HMAC mode and performing the second round of computing the final hash of the outer key as well as the result of the first round using the inner key. ii) Software has not yet written the Process or Stop command to finish the hashing operation. For the interrupt to be raised, the message FIFO must also have been full previously. Otherwise, the hardware empties the FIFO faster than software can fill it and there is no point in interrupting the software to inform it about the message FIFO being empty. (status interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_hmac_err_o",
+      "width": 1,
+      "description": "HMAC error has occurred. ERR_CODE register shows which error occurred. (event interrupt)"
+    },
+    {
+      "name": "alerts",
+      "type": "alert",
+      "protocol": "prim_alert",
+      "description": "Alert senders: fatal_fault",
+      "signals": [
+        {
+          "name": "alert_rx_i",
+          "direction": "input",
+          "width": 4
+        },
+        {
+          "name": "alert_tx_o",
+          "direction": "output",
+          "width": 2
+        }
+      ]
+    },
+    {
+      "name": "idle",
+      "type": "signal",
+      "protocol": "prim_mubi_pkg::mubi4",
+      "description": "uni req",
+      "signals": [
+        {
+          "name": "idle_o",
+          "direction": "output",
+          "width": 4
+        }
+      ]
+    },
+    {
+      "name": "keymgr_key",
+      "type": "signal",
+      "protocol": "keymgr_dpe_pkg::wide_hw_key_req",
+      "description": "uni rcv",
+      "signals": [
+        {
+          "name": "keymgr_key_i",
+          "direction": "input",
+          "width": 1025
+        }
+      ]
     }
   ],
   "parameters": [
@@ -183,44 +211,19 @@
   },
   "dependencies": [
     {
-      "name": "tlul_pkg",
-      "type": "library",
-      "description": "TileLink Ultra-Lite protocol package"
+      "name": "opentitan-keymgr-dpe",
+      "type": "ip",
+      "fileset": "lowrisc:ip:keymgr_dpe_pkg"
     },
     {
-      "name": "hmac_reg_pkg",
-      "type": "library",
-      "description": "HMAC register package containing data structures and parameters"
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "rtl"
     },
     {
-      "name": "prim_assert",
-      "type": "library",
-      "description": "Primitive assertion library for verification"
-    },
-    {
-      "name": "prim_reg_we_check",
-      "type": "library",
-      "description": "Primitive module for write enable checking"
-    },
-    {
-      "name": "tlul_cmd_intg_chk",
-      "type": "library",
-      "description": "TileLink command integrity check module"
-    },
-    {
-      "name": "tlul_rsp_intg_gen",
-      "type": "library",
-      "description": "TileLink response integrity generation module"
-    },
-    {
-      "name": "tlul_socket_1n",
-      "type": "library",
-      "description": "TileLink 1-to-N socket module"
-    },
-    {
-      "name": "tlul_adapter_reg",
-      "type": "library",
-      "description": "TileLink adapter for register interface"
+      "name": "opentitan-tlul",
+      "type": "ip",
+      "fileset": "rtl"
     }
   ],
   "test": {
@@ -265,5 +268,1305 @@
     "schema": {
       "version": "1.0.0"
     }
-  }
+  },
+  "registers": [
+    {
+      "name": "INTR_STATE",
+      "offset": "0x0",
+      "access": "MIXED",
+      "description": "Interrupt State Register",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "hmac_done",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "HMAC/SHA-2 has completed."
+        },
+        {
+          "name": "fifo_empty",
+          "lsb": 1,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "The message FIFO is empty. This interrupt is raised only if the message FIFO is actually writable by software, i.e., if all of the following conditions are met: i) The HMAC block is not running in HMAC mode and performing the second round of computing the final hash of the outer key as well as the result of the first round using the inner key. ii) Software has not yet written the Process or Stop command to finish the hashing operation. For the interrupt to be raised, the message FIFO must also have been full previously. Otherwise, the hardware empties the FIFO faster than software can fill it and there is no point in interrupting the software to inform it about the message FIFO being empty."
+        },
+        {
+          "name": "hmac_err",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "HMAC error has occurred. ERR_CODE register shows which error occurred."
+        }
+      ]
+    },
+    {
+      "name": "INTR_ENABLE",
+      "offset": "0x4",
+      "access": "RW",
+      "description": "Interrupt Enable Register",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "hmac_done",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable interrupt when !!INTR_STATE.hmac_done is set."
+        },
+        {
+          "name": "fifo_empty",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable interrupt when !!INTR_STATE.fifo_empty is set."
+        },
+        {
+          "name": "hmac_err",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable interrupt when !!INTR_STATE.hmac_err is set."
+        }
+      ]
+    },
+    {
+      "name": "INTR_TEST",
+      "offset": "0x8",
+      "access": "WO",
+      "description": "Interrupt Test Register",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "hmac_done",
+          "lsb": 0,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to force !!INTR_STATE.hmac_done to 1."
+        },
+        {
+          "name": "fifo_empty",
+          "lsb": 1,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to force !!INTR_STATE.fifo_empty to 1."
+        },
+        {
+          "name": "hmac_err",
+          "lsb": 2,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to force !!INTR_STATE.hmac_err to 1."
+        }
+      ]
+    },
+    {
+      "name": "ALERT_TEST",
+      "offset": "0xc",
+      "access": "MIXED",
+      "description": "Alert Test Register",
+      "width": 32,
+      "reset": "0x80000000",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "fatal_fault",
+          "lsb": 0,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to trigger one alert event of this kind."
+        },
+        {
+          "name": "regwen",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW0C",
+          "reset": "0x1",
+          "description": "Write 0 to disable alert testing until the next reset."
+        }
+      ]
+    },
+    {
+      "name": "CFG",
+      "offset": "0x10",
+      "access": "RW",
+      "description": "HMAC Configuration register.",
+      "width": 32,
+      "reset": "0x4100",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "hmac_en",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "description": "HMAC datapath enable."
+        },
+        {
+          "name": "sha_en",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW",
+          "description": "SHA-2 enable."
+        },
+        {
+          "name": "endian_swap",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Endian swap."
+        },
+        {
+          "name": "digest_swap",
+          "lsb": 3,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Digest register byte swap."
+        },
+        {
+          "name": "key_swap",
+          "lsb": 4,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Key register byte swap."
+        },
+        {
+          "name": "digest_size",
+          "lsb": 5,
+          "width": 4,
+          "access": "RW",
+          "reset": "0x8",
+          "description": "Digest size configuration.",
+          "enum": [
+            {
+              "name": "SHA2_256",
+              "value": "0x1",
+              "description": "4'b0001: SHA-2 256 digest."
+            },
+            {
+              "name": "SHA2_384",
+              "value": "0x2",
+              "description": "4'b0010: SHA-2 384 digest."
+            },
+            {
+              "name": "SHA2_512",
+              "value": "0x4",
+              "description": "4'b0100: SHA-2 512 digest."
+            },
+            {
+              "name": "SHA2_None",
+              "value": "0x8",
+              "description": "4'b1000: Unsupported/invalid values and all-zero values are mapped to SHA2_None. With this value, when HMAC/SHA-2 is triggered to start operation (via `hash_start` or `hash_continue`), it will be blocked from starting and an error is signalled to the SW."
+            }
+          ]
+        },
+        {
+          "name": "key_length",
+          "lsb": 9,
+          "width": 6,
+          "access": "RW",
+          "reset": "0x20",
+          "description": "Key length configuration.",
+          "enum": [
+            {
+              "name": "Key_128",
+              "value": "0x1",
+              "description": "6'b00_0001: 128-bit secret key."
+            },
+            {
+              "name": "Key_256",
+              "value": "0x2",
+              "description": "6'b00_0010: 256-bit secret key."
+            },
+            {
+              "name": "Key_384",
+              "value": "0x4",
+              "description": "6'b00_0100: 384-bit secret key."
+            },
+            {
+              "name": "Key_512",
+              "value": "0x8",
+              "description": "6'b00_1000: 512-bit secret key."
+            },
+            {
+              "name": "Key_1024",
+              "value": "0x10",
+              "description": "6'b01_0000: 1024-bit secret key."
+            },
+            {
+              "name": "Key_None",
+              "value": "0x20",
+              "description": "6'b10_0000: Unsupported/invalid values and all-zero values are mapped to Key_None. With this value, when HMAC is triggered to start operation (via `hash_start` or `hash_continue`), it will be blocked from starting and an error is signalled to the SW. If only unkeyed SHA-2 is configured (`hmac_en == 0`), starting is not blocked, since this does not require a key."
+            }
+          ]
+        },
+        {
+          "name": "sideload",
+          "lsb": 15,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Sideloaded Key."
+        }
+      ]
+    },
+    {
+      "name": "CMD",
+      "offset": "0x14",
+      "access": "R0W1C",
+      "description": "HMAC command register",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "hash_start",
+          "lsb": 0,
+          "width": 1,
+          "access": "R0W1C",
+          "description": "If 1 is written into this field, SHA-2 or HMAC begins its operation. CPU must configure relative information first, such as the digest size, secret key and the key length."
+        },
+        {
+          "name": "hash_process",
+          "lsb": 1,
+          "width": 1,
+          "access": "R0W1C",
+          "description": "If 1 is written to this field, SHA-2 or HMAC calculates the digest or signing based on currently received message."
+        },
+        {
+          "name": "hash_stop",
+          "lsb": 2,
+          "width": 1,
+          "access": "R0W1C",
+          "description": "When 1 is written to this field, SHA-2 or HMAC will afterwards set the `hmac_done` interrupt as soon as the current block has been hashed. The hash can then be read from the registers !!DIGEST_0 to !!DIGEST_15. Together with the message length in !!MSG_LENGTH_LOWER and !!MSG_LENGTH_UPPER, this forms the information that has to be saved before switching context."
+        },
+        {
+          "name": "hash_continue",
+          "lsb": 3,
+          "width": 1,
+          "access": "R0W1C",
+          "description": "When 1 is written to this field, SHA-2 or HMAC will continue hashing based on the current hash in the digest registers and the message length, which both have to be restored to switch context."
+        }
+      ]
+    },
+    {
+      "name": "STATUS",
+      "offset": "0x18",
+      "access": "RO",
+      "description": "HMAC Status register",
+      "width": 32,
+      "reset": "0x3",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "hmac_idle",
+          "lsb": 0,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x1",
+          "description": "HMAC idle status. When IDLE, the `DIGEST` and the `MSG_LENGTH_LOWER`/`MSG_LENGTH_UPPER` can be written to from SW which enables restoring context (to support context switching)."
+        },
+        {
+          "name": "fifo_empty",
+          "lsb": 1,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x1",
+          "description": "FIFO empty"
+        },
+        {
+          "name": "fifo_full",
+          "lsb": 2,
+          "width": 1,
+          "access": "RO",
+          "description": "FIFO full. Data written to the FIFO whilst it is full will cause back-pressure on the interconnect"
+        },
+        {
+          "name": "fifo_depth",
+          "lsb": 4,
+          "width": 6,
+          "access": "RO",
+          "description": "FIFO entry count."
+        }
+      ]
+    },
+    {
+      "name": "ERR_CODE",
+      "offset": "0x1c",
+      "access": "RO",
+      "description": "HMAC Error Code",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "err_code",
+          "lsb": 0,
+          "width": 32,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "If an error interrupt occurs, this register has information of error cause. Please take a look at `hw/ip/prim/rtl/prim_sha2_pkg.sv:err_code_e enum type."
+        }
+      ]
+    },
+    {
+      "name": "WIPE_SECRET",
+      "offset": "0x20",
+      "access": "WO",
+      "description": "Clear internal secret registers.",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "secret",
+          "lsb": 0,
+          "width": 32,
+          "access": "WO",
+          "description": "Secret value"
+        }
+      ]
+    },
+    {
+      "name": "KEY_0",
+      "offset": "0x24",
+      "access": "WO",
+      "description": "HMAC Secret Key",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "key_0",
+          "lsb": 0,
+          "width": 32,
+          "access": "WO",
+          "description": "32-bit chunk of 1024-bit secret key"
+        }
+      ]
+    },
+    {
+      "name": "KEY_1",
+      "offset": "0x28",
+      "access": "WO",
+      "description": "HMAC Secret Key",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "key_1",
+          "lsb": 0,
+          "width": 32,
+          "access": "WO",
+          "description": "For HMAC1"
+        }
+      ]
+    },
+    {
+      "name": "KEY_2",
+      "offset": "0x2c",
+      "access": "WO",
+      "description": "HMAC Secret Key",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "key_2",
+          "lsb": 0,
+          "width": 32,
+          "access": "WO",
+          "description": "For HMAC2"
+        }
+      ]
+    },
+    {
+      "name": "KEY_3",
+      "offset": "0x30",
+      "access": "WO",
+      "description": "HMAC Secret Key",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "key_3",
+          "lsb": 0,
+          "width": 32,
+          "access": "WO",
+          "description": "For HMAC3"
+        }
+      ]
+    },
+    {
+      "name": "KEY_4",
+      "offset": "0x34",
+      "access": "WO",
+      "description": "HMAC Secret Key",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "key_4",
+          "lsb": 0,
+          "width": 32,
+          "access": "WO",
+          "description": "For HMAC4"
+        }
+      ]
+    },
+    {
+      "name": "KEY_5",
+      "offset": "0x38",
+      "access": "WO",
+      "description": "HMAC Secret Key",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "key_5",
+          "lsb": 0,
+          "width": 32,
+          "access": "WO",
+          "description": "For HMAC5"
+        }
+      ]
+    },
+    {
+      "name": "KEY_6",
+      "offset": "0x3c",
+      "access": "WO",
+      "description": "HMAC Secret Key",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "key_6",
+          "lsb": 0,
+          "width": 32,
+          "access": "WO",
+          "description": "For HMAC6"
+        }
+      ]
+    },
+    {
+      "name": "KEY_7",
+      "offset": "0x40",
+      "access": "WO",
+      "description": "HMAC Secret Key",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "key_7",
+          "lsb": 0,
+          "width": 32,
+          "access": "WO",
+          "description": "For HMAC7"
+        }
+      ]
+    },
+    {
+      "name": "KEY_8",
+      "offset": "0x44",
+      "access": "WO",
+      "description": "HMAC Secret Key",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "key_8",
+          "lsb": 0,
+          "width": 32,
+          "access": "WO",
+          "description": "For HMAC8"
+        }
+      ]
+    },
+    {
+      "name": "KEY_9",
+      "offset": "0x48",
+      "access": "WO",
+      "description": "HMAC Secret Key",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "key_9",
+          "lsb": 0,
+          "width": 32,
+          "access": "WO",
+          "description": "For HMAC9"
+        }
+      ]
+    },
+    {
+      "name": "KEY_10",
+      "offset": "0x4c",
+      "access": "WO",
+      "description": "HMAC Secret Key",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "key_10",
+          "lsb": 0,
+          "width": 32,
+          "access": "WO",
+          "description": "For HMAC10"
+        }
+      ]
+    },
+    {
+      "name": "KEY_11",
+      "offset": "0x50",
+      "access": "WO",
+      "description": "HMAC Secret Key",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "key_11",
+          "lsb": 0,
+          "width": 32,
+          "access": "WO",
+          "description": "For HMAC11"
+        }
+      ]
+    },
+    {
+      "name": "KEY_12",
+      "offset": "0x54",
+      "access": "WO",
+      "description": "HMAC Secret Key",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "key_12",
+          "lsb": 0,
+          "width": 32,
+          "access": "WO",
+          "description": "For HMAC12"
+        }
+      ]
+    },
+    {
+      "name": "KEY_13",
+      "offset": "0x58",
+      "access": "WO",
+      "description": "HMAC Secret Key",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "key_13",
+          "lsb": 0,
+          "width": 32,
+          "access": "WO",
+          "description": "For HMAC13"
+        }
+      ]
+    },
+    {
+      "name": "KEY_14",
+      "offset": "0x5c",
+      "access": "WO",
+      "description": "HMAC Secret Key",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "key_14",
+          "lsb": 0,
+          "width": 32,
+          "access": "WO",
+          "description": "For HMAC14"
+        }
+      ]
+    },
+    {
+      "name": "KEY_15",
+      "offset": "0x60",
+      "access": "WO",
+      "description": "HMAC Secret Key",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "key_15",
+          "lsb": 0,
+          "width": 32,
+          "access": "WO",
+          "description": "For HMAC15"
+        }
+      ]
+    },
+    {
+      "name": "KEY_16",
+      "offset": "0x64",
+      "access": "WO",
+      "description": "HMAC Secret Key",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "key_16",
+          "lsb": 0,
+          "width": 32,
+          "access": "WO",
+          "description": "For HMAC16"
+        }
+      ]
+    },
+    {
+      "name": "KEY_17",
+      "offset": "0x68",
+      "access": "WO",
+      "description": "HMAC Secret Key",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "key_17",
+          "lsb": 0,
+          "width": 32,
+          "access": "WO",
+          "description": "For HMAC17"
+        }
+      ]
+    },
+    {
+      "name": "KEY_18",
+      "offset": "0x6c",
+      "access": "WO",
+      "description": "HMAC Secret Key",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "key_18",
+          "lsb": 0,
+          "width": 32,
+          "access": "WO",
+          "description": "For HMAC18"
+        }
+      ]
+    },
+    {
+      "name": "KEY_19",
+      "offset": "0x70",
+      "access": "WO",
+      "description": "HMAC Secret Key",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "key_19",
+          "lsb": 0,
+          "width": 32,
+          "access": "WO",
+          "description": "For HMAC19"
+        }
+      ]
+    },
+    {
+      "name": "KEY_20",
+      "offset": "0x74",
+      "access": "WO",
+      "description": "HMAC Secret Key",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "key_20",
+          "lsb": 0,
+          "width": 32,
+          "access": "WO",
+          "description": "For HMAC20"
+        }
+      ]
+    },
+    {
+      "name": "KEY_21",
+      "offset": "0x78",
+      "access": "WO",
+      "description": "HMAC Secret Key",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "key_21",
+          "lsb": 0,
+          "width": 32,
+          "access": "WO",
+          "description": "For HMAC21"
+        }
+      ]
+    },
+    {
+      "name": "KEY_22",
+      "offset": "0x7c",
+      "access": "WO",
+      "description": "HMAC Secret Key",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "key_22",
+          "lsb": 0,
+          "width": 32,
+          "access": "WO",
+          "description": "For HMAC22"
+        }
+      ]
+    },
+    {
+      "name": "KEY_23",
+      "offset": "0x80",
+      "access": "WO",
+      "description": "HMAC Secret Key",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "key_23",
+          "lsb": 0,
+          "width": 32,
+          "access": "WO",
+          "description": "For HMAC23"
+        }
+      ]
+    },
+    {
+      "name": "KEY_24",
+      "offset": "0x84",
+      "access": "WO",
+      "description": "HMAC Secret Key",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "key_24",
+          "lsb": 0,
+          "width": 32,
+          "access": "WO",
+          "description": "For HMAC24"
+        }
+      ]
+    },
+    {
+      "name": "KEY_25",
+      "offset": "0x88",
+      "access": "WO",
+      "description": "HMAC Secret Key",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "key_25",
+          "lsb": 0,
+          "width": 32,
+          "access": "WO",
+          "description": "For HMAC25"
+        }
+      ]
+    },
+    {
+      "name": "KEY_26",
+      "offset": "0x8c",
+      "access": "WO",
+      "description": "HMAC Secret Key",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "key_26",
+          "lsb": 0,
+          "width": 32,
+          "access": "WO",
+          "description": "For HMAC26"
+        }
+      ]
+    },
+    {
+      "name": "KEY_27",
+      "offset": "0x90",
+      "access": "WO",
+      "description": "HMAC Secret Key",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "key_27",
+          "lsb": 0,
+          "width": 32,
+          "access": "WO",
+          "description": "For HMAC27"
+        }
+      ]
+    },
+    {
+      "name": "KEY_28",
+      "offset": "0x94",
+      "access": "WO",
+      "description": "HMAC Secret Key",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "key_28",
+          "lsb": 0,
+          "width": 32,
+          "access": "WO",
+          "description": "For HMAC28"
+        }
+      ]
+    },
+    {
+      "name": "KEY_29",
+      "offset": "0x98",
+      "access": "WO",
+      "description": "HMAC Secret Key",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "key_29",
+          "lsb": 0,
+          "width": 32,
+          "access": "WO",
+          "description": "For HMAC29"
+        }
+      ]
+    },
+    {
+      "name": "KEY_30",
+      "offset": "0x9c",
+      "access": "WO",
+      "description": "HMAC Secret Key",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "key_30",
+          "lsb": 0,
+          "width": 32,
+          "access": "WO",
+          "description": "For HMAC30"
+        }
+      ]
+    },
+    {
+      "name": "KEY_31",
+      "offset": "0xa0",
+      "access": "WO",
+      "description": "HMAC Secret Key",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "key_31",
+          "lsb": 0,
+          "width": 32,
+          "access": "WO",
+          "description": "For HMAC31"
+        }
+      ]
+    },
+    {
+      "name": "DIGEST_0",
+      "offset": "0xa4",
+      "access": "RW",
+      "description": "Digest output.",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "digest_0",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "description": "32-bit chunk of 512-bit digest"
+        }
+      ]
+    },
+    {
+      "name": "DIGEST_1",
+      "offset": "0xa8",
+      "access": "RW",
+      "description": "Digest output.",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "digest_1",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "description": "For HMAC1"
+        }
+      ]
+    },
+    {
+      "name": "DIGEST_2",
+      "offset": "0xac",
+      "access": "RW",
+      "description": "Digest output.",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "digest_2",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "description": "For HMAC2"
+        }
+      ]
+    },
+    {
+      "name": "DIGEST_3",
+      "offset": "0xb0",
+      "access": "RW",
+      "description": "Digest output.",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "digest_3",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "description": "For HMAC3"
+        }
+      ]
+    },
+    {
+      "name": "DIGEST_4",
+      "offset": "0xb4",
+      "access": "RW",
+      "description": "Digest output.",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "digest_4",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "description": "For HMAC4"
+        }
+      ]
+    },
+    {
+      "name": "DIGEST_5",
+      "offset": "0xb8",
+      "access": "RW",
+      "description": "Digest output.",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "digest_5",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "description": "For HMAC5"
+        }
+      ]
+    },
+    {
+      "name": "DIGEST_6",
+      "offset": "0xbc",
+      "access": "RW",
+      "description": "Digest output.",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "digest_6",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "description": "For HMAC6"
+        }
+      ]
+    },
+    {
+      "name": "DIGEST_7",
+      "offset": "0xc0",
+      "access": "RW",
+      "description": "Digest output.",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "digest_7",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "description": "For HMAC7"
+        }
+      ]
+    },
+    {
+      "name": "DIGEST_8",
+      "offset": "0xc4",
+      "access": "RW",
+      "description": "Digest output.",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "digest_8",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "description": "For HMAC8"
+        }
+      ]
+    },
+    {
+      "name": "DIGEST_9",
+      "offset": "0xc8",
+      "access": "RW",
+      "description": "Digest output.",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "digest_9",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "description": "For HMAC9"
+        }
+      ]
+    },
+    {
+      "name": "DIGEST_10",
+      "offset": "0xcc",
+      "access": "RW",
+      "description": "Digest output.",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "digest_10",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "description": "For HMAC10"
+        }
+      ]
+    },
+    {
+      "name": "DIGEST_11",
+      "offset": "0xd0",
+      "access": "RW",
+      "description": "Digest output.",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "digest_11",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "description": "For HMAC11"
+        }
+      ]
+    },
+    {
+      "name": "DIGEST_12",
+      "offset": "0xd4",
+      "access": "RW",
+      "description": "Digest output.",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "digest_12",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "description": "For HMAC12"
+        }
+      ]
+    },
+    {
+      "name": "DIGEST_13",
+      "offset": "0xd8",
+      "access": "RW",
+      "description": "Digest output.",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "digest_13",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "description": "For HMAC13"
+        }
+      ]
+    },
+    {
+      "name": "DIGEST_14",
+      "offset": "0xdc",
+      "access": "RW",
+      "description": "Digest output.",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "digest_14",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "description": "For HMAC14"
+        }
+      ]
+    },
+    {
+      "name": "DIGEST_15",
+      "offset": "0xe0",
+      "access": "RW",
+      "description": "Digest output.",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "digest_15",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "description": "For HMAC15"
+        }
+      ]
+    },
+    {
+      "name": "MSG_LENGTH_LOWER",
+      "offset": "0xe4",
+      "access": "RW",
+      "description": "Received Message Length calculated by the HMAC in bits [31:0]",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "v",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "description": "Message Length [31:0]"
+        }
+      ]
+    },
+    {
+      "name": "MSG_LENGTH_UPPER",
+      "offset": "0xe8",
+      "access": "RW",
+      "description": "Received Message Length calculated by the HMAC in bits [63:32]",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "v",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "description": "Message Length [63:32]"
+        }
+      ]
+    },
+    {
+      "name": "MSG_FIFO",
+      "offset": "0x1000",
+      "access": "WO",
+      "description": "Message FIFO. Any write to this window will be appended to the FIFO. Only the lower [1:0] bits of the address matter to writes within the window (for correctly dealing with non 32-bit writes)",
+      "kind": "window",
+      "size_bytes": 4096
+    }
+  ],
+  "filesets": {
+    "rtl": {
+      "type": "rtl",
+      "files": [
+        "rtl/hmac_reg_pkg.sv",
+        "rtl/hmac_reg_top.sv",
+        "rtl/hmac_core.sv",
+        "rtl/hmac.sv"
+      ],
+      "depends": [
+        "opentitan-prim",
+        "opentitan-tlul",
+        "lowrisc:ip:keymgr_dpe_pkg"
+      ]
+    }
+  },
+  "top_module": "hmac"
 }

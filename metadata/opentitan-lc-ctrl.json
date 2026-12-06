@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-19T06:12:19Z",
-  "updated": "2026-04-19T06:12:19Z",
+  "updated": "2026-12-06T22:09:23Z",
   "source": {
     "type": "git",
     "url": "https://github.com/lowRISC/opentitan",
@@ -137,39 +137,82 @@
   },
   "dependencies": [
     {
-      "name": "tlul_pkg",
-      "type": "library",
-      "description": "TileLink Uncached Lightweight (TL-UL) protocol package."
+      "name": "opentitan-kmac",
+      "type": "ip",
+      "fileset": "lowrisc:ip:kmac_pkg"
     },
     {
-      "name": "lc_ctrl_reg_pkg",
-      "type": "library",
-      "description": "Package defining register interfaces for the lifecycle controller."
+      "name": "opentitan-otp-ctrl",
+      "type": "ip",
+      "fileset": "lowrisc:ip:otp_ctrl_pkg"
     },
     {
-      "name": "prim_assert",
-      "type": "library",
-      "description": "Primitive assertions for design verification."
+      "name": "opentitan-otp-macro",
+      "type": "ip",
+      "fileset": "lowrisc:ip:otp_macro_pkg"
     },
     {
-      "name": "prim_reg_we_check",
-      "type": "library",
-      "description": "Primitive module for write enable checking."
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:assert"
     },
     {
-      "name": "tlul_cmd_intg_chk",
-      "type": "library",
-      "description": "Module for checking integrity of incoming TileLink commands."
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:esc"
     },
     {
-      "name": "tlul_rsp_intg_gen",
-      "type": "library",
-      "description": "Module for generating integrity checks for outgoing TileLink responses."
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:lc_sender"
     },
     {
-      "name": "tlul_adapter_reg",
-      "type": "library",
-      "description": "TileLink adapter for register interface."
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:lc_sync"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:mubi"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:sparse_fsm"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:util"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "rtl"
+    },
+    {
+      "name": "opentitan-rv-dm",
+      "type": "ip",
+      "fileset": "rtl"
+    },
+    {
+      "name": "opentitan-tlul",
+      "type": "ip",
+      "fileset": "lowrisc:tlul:headers"
+    },
+    {
+      "name": "opentitan-tlul",
+      "type": "ip",
+      "fileset": "rtl"
+    },
+    {
+      "name": "lowrisc:prim:clock_mux2",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:virtual_constants:lc_ctrl_token_pkg",
+      "type": "virtual"
     }
   ],
   "test": {
@@ -212,6 +255,58 @@
     },
     "schema": {
       "version": "1.0.0"
+    }
+  },
+  "filesets": {
+    "rtl": {
+      "type": "rtl",
+      "files": [
+        "rtl/lc_ctrl_regs_reg_top.sv",
+        "rtl/lc_ctrl_dmi_reg_top.sv",
+        "rtl/lc_ctrl_state_decode.sv",
+        "rtl/lc_ctrl_state_transition.sv",
+        "rtl/lc_ctrl_signal_decode.sv",
+        "rtl/lc_ctrl_fsm.sv",
+        "rtl/lc_ctrl_kmac_if.sv",
+        "rtl/lc_ctrl.sv"
+      ],
+      "depends": [
+        "opentitan-prim",
+        "lowrisc:prim:esc",
+        "lowrisc:prim:clock_mux2",
+        "lowrisc:prim:lc_sync",
+        "lowrisc:prim:lc_sender",
+        "lowrisc:prim:mubi",
+        "lowrisc:prim:sparse_fsm",
+        "lowrisc:ip:lc_ctrl_pkg",
+        "opentitan-tlul",
+        "lowrisc:ip:otp_ctrl_pkg",
+        "lowrisc:ip:otp_macro_pkg",
+        "lowrisc:ip:kmac_pkg",
+        "opentitan-rv-dm",
+        "lowrisc:virtual_constants:lc_ctrl_token_pkg"
+      ]
+    },
+    "lowrisc:ip:lc_ctrl_pkg": {
+      "type": "rtl",
+      "files": [
+        "rtl/lc_ctrl_reg_pkg.sv",
+        "rtl/lc_ctrl_pkg.sv"
+      ],
+      "depends": [
+        "lowrisc:tlul:headers",
+        "lowrisc:ip:lc_ctrl_state_pkg",
+        "lowrisc:prim:assert"
+      ]
+    },
+    "lowrisc:ip:lc_ctrl_state_pkg": {
+      "type": "rtl",
+      "files": [
+        "rtl/lc_ctrl_state_pkg.sv"
+      ],
+      "depends": [
+        "lowrisc:prim:util"
+      ]
     }
   }
 }

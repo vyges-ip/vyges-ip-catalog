@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-19T06:12:43Z",
-  "updated": "2026-04-19T06:12:43Z",
+  "updated": "2026-12-06T22:09:23Z",
   "source": {
     "type": "git",
     "url": "https://github.com/lowRISC/opentitan",
@@ -60,13 +60,13 @@
           "name": "tl_i",
           "direction": "input",
           "type": "bus",
-          "width": 1
+          "width": 109
         },
         {
           "name": "tl_o",
           "direction": "output",
           "type": "bus",
-          "width": 1
+          "width": 66
         }
       ]
     },
@@ -105,10 +105,10 @@
     {
       "type": "interrupt",
       "direction": "output",
-      "protocol": "generic",
+      "protocol": "level",
       "port": "intr_timer_expired_hart0_timer0_o",
       "width": 1,
-      "description": "Timer expired interrupt output for hart 0, timer 0"
+      "description": "raised if hart0's timer0 expired (mtime >= mtimecmp) (event interrupt)"
     }
   ],
   "parameters": [
@@ -170,29 +170,14 @@
   },
   "dependencies": [
     {
-      "name": "tlul_pkg",
-      "type": "library",
-      "description": "TL-UL bus protocol package"
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "rtl"
     },
     {
-      "name": "prim_assert.sv",
-      "type": "library",
-      "description": "Assertion primitives for OpenTitan"
-    },
-    {
-      "name": "prim_reg_we_check",
-      "type": "library",
-      "description": "Primitive for register write enable checks"
-    },
-    {
-      "name": "tlul_cmd_intg_chk",
-      "type": "library",
-      "description": "TL-UL command integrity check module"
-    },
-    {
-      "name": "tlul_rsp_intg_gen",
-      "type": "library",
-      "description": "TL-UL response integrity generation module"
+      "name": "opentitan-tlul",
+      "type": "ip",
+      "fileset": "rtl"
     }
   ],
   "test": {
@@ -236,5 +221,226 @@
     "schema": {
       "version": "1.0.0"
     }
-  }
+  },
+  "registers": [
+    {
+      "name": "ALERT_TEST",
+      "offset": "0x0",
+      "access": "MIXED",
+      "description": "Alert Test Register",
+      "width": 32,
+      "reset": "0x80000000",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "fatal_fault",
+          "lsb": 0,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to trigger one alert event of this kind."
+        },
+        {
+          "name": "regwen",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW0C",
+          "reset": "0x1",
+          "description": "Write 0 to disable alert testing until the next reset."
+        }
+      ]
+    },
+    {
+      "name": "CTRL",
+      "offset": "0x4",
+      "access": "RW",
+      "description": "Control register",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "active_0",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If 1, timer operates"
+        }
+      ]
+    },
+    {
+      "name": "INTR_ENABLE0",
+      "offset": "0x100",
+      "access": "RW",
+      "description": "Interrupt Enable",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "IE_0",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Interrupt Enable for timer"
+        }
+      ]
+    },
+    {
+      "name": "INTR_STATE0",
+      "offset": "0x104",
+      "access": "RW1C",
+      "description": "Interrupt Status",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "IS_0",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "Interrupt status for timer"
+        }
+      ]
+    },
+    {
+      "name": "INTR_TEST0",
+      "offset": "0x108",
+      "access": "WO",
+      "description": "Interrupt test register",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "T_0",
+          "lsb": 0,
+          "width": 1,
+          "access": "WO",
+          "description": "Interrupt test for timer"
+        }
+      ]
+    },
+    {
+      "name": "CFG0",
+      "offset": "0x10c",
+      "access": "RW",
+      "description": "Configuration for Hart 0",
+      "width": 32,
+      "reset": "0x10000",
+      "fields": [
+        {
+          "name": "prescale",
+          "lsb": 0,
+          "width": 12,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Prescaler to generate tick"
+        },
+        {
+          "name": "step",
+          "lsb": 16,
+          "width": 8,
+          "access": "RW",
+          "reset": "0x1",
+          "description": "Incremental value for each tick"
+        }
+      ]
+    },
+    {
+      "name": "TIMER_V_LOWER0",
+      "offset": "0x110",
+      "access": "RW",
+      "description": "Timer value Lower",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "v",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Timer value [31:0]"
+        }
+      ]
+    },
+    {
+      "name": "TIMER_V_UPPER0",
+      "offset": "0x114",
+      "access": "RW",
+      "description": "Timer value Upper",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "v",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Timer value [63:32]"
+        }
+      ]
+    },
+    {
+      "name": "COMPARE_LOWER0_0",
+      "offset": "0x118",
+      "access": "RW",
+      "description": "Timer value Lower",
+      "width": 32,
+      "reset": "0xffffffff",
+      "fields": [
+        {
+          "name": "v",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0xffffffff",
+          "description": "Timer compare value [31:0]"
+        }
+      ]
+    },
+    {
+      "name": "COMPARE_UPPER0_0",
+      "offset": "0x11c",
+      "access": "RW",
+      "description": "Timer value Upper",
+      "width": 32,
+      "reset": "0xffffffff",
+      "fields": [
+        {
+          "name": "v",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0xffffffff",
+          "description": "Timer compare value [63:32]"
+        }
+      ]
+    }
+  ],
+  "filesets": {
+    "rtl": {
+      "type": "rtl",
+      "files": [
+        "rtl/rv_timer_reg_top.sv",
+        "rtl/timer_core.sv",
+        "rtl/rv_timer.sv"
+      ],
+      "depends": [
+        "opentitan-prim",
+        "opentitan-tlul",
+        "lowrisc:ip:rv_timer_reg_pkg"
+      ]
+    },
+    "lowrisc:ip:rv_timer_reg_pkg": {
+      "type": "rtl",
+      "files": [
+        "rtl/rv_timer_reg_pkg.sv"
+      ]
+    }
+  },
+  "top_module": "rv_timer"
 }

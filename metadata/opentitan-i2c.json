@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-19T06:12:11Z",
-  "updated": "2026-04-19T06:12:11Z",
+  "updated": "2026-12-06T22:09:23Z",
   "source": {
     "type": "git",
     "url": "https://github.com/lowRISC/opentitan",
@@ -54,7 +54,7 @@
       "direction": "slave",
       "protocol": "TL-UL",
       "port": "tl_i",
-      "width": 32,
+      "width": 109,
       "description": "TL-UL host-to-device bus interface"
     },
     {
@@ -62,31 +62,15 @@
       "direction": "master",
       "protocol": "TL-UL",
       "port": "tl_o",
-      "width": 32,
+      "width": 66,
       "description": "TL-UL device-to-host bus interface"
-    },
-    {
-      "type": "data",
-      "direction": "output",
-      "protocol": "custom",
-      "port": "reg2hw",
-      "width": 32,
-      "description": "Register-to-hardware data output"
-    },
-    {
-      "type": "data",
-      "direction": "input",
-      "protocol": "custom",
-      "port": "hw2reg",
-      "width": 32,
-      "description": "Hardware-to-register data input"
     },
     {
       "type": "data",
       "direction": "input",
       "protocol": "custom",
       "port": "racl_policies_i",
-      "width": 32,
+      "width": 4,
       "description": "RACL policy vector input"
     },
     {
@@ -94,16 +78,223 @@
       "direction": "output",
       "protocol": "custom",
       "port": "racl_error_o",
-      "width": 32,
+      "width": 37,
       "description": "RACL error log output"
     },
     {
       "type": "interrupt",
       "direction": "output",
-      "protocol": "custom",
-      "port": "intg_err_o",
+      "protocol": "level",
+      "port": "intr_fmt_threshold_o",
       "width": 1,
-      "description": "Integrity error output signal"
+      "description": "host mode interrupt: asserted whilst the FMT FIFO level is below the low threshold. This is a level status interrupt. (status interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_rx_threshold_o",
+      "width": 1,
+      "description": "host mode interrupt: asserted whilst the RX FIFO level is above the high threshold. This is a level status interrupt. (status interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_acq_threshold_o",
+      "width": 1,
+      "description": "target mode interrupt: asserted whilst the ACQ FIFO level is above the high threshold. This is a level status interrupt. (status interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_rx_overflow_o",
+      "width": 1,
+      "description": "host mode interrupt: raised if the RX FIFO has overflowed. (event interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_controller_halt_o",
+      "width": 1,
+      "description": "host mode interrupt: raised if the controller FSM is halted, such as on an unexpected NACK or lost arbitration. Check !!CONTROLLER_EVENTS for the reason. The interrupt will be released when the bits in !!CONTROLLER_EVENTS are cleared. (status interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_scl_interference_o",
+      "width": 1,
+      "description": "host mode interrupt: raised if the SCL line drops early (not supported without clock synchronization). (event interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_sda_interference_o",
+      "width": 1,
+      "description": "host mode interrupt: raised if the SDA line goes low when host is trying to assert high (event interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_stretch_timeout_o",
+      "width": 1,
+      "description": "host mode interrupt: raised if target stretches the clock beyond the allowed timeout period (event interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_sda_unstable_o",
+      "width": 1,
+      "description": "host mode interrupt: raised if the target does not assert a constant value of SDA during transmission. (event interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_cmd_complete_o",
+      "width": 1,
+      "description": "host and target mode interrupt. In host mode, raised if the host issues a repeated START or terminates the transaction by issuing STOP. In target mode, raised if the external host issues a STOP or repeated START. (event interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_tx_stretch_o",
+      "width": 1,
+      "description": "target mode interrupt: raised if the target is stretching clocks for a read command. This is a level status interrupt. (status interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_tx_threshold_o",
+      "width": 1,
+      "description": "target mode interrupt: asserted whilst the TX FIFO level is below the low threshold. This is a level status interrupt. (status interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_acq_stretch_o",
+      "width": 1,
+      "description": "target mode interrupt: raised if the target is stretching clocks due to full ACQ FIFO or zero count in !!TARGET_ACK_CTRL.NBYTES (if enabled). This is a level status interrupt. (status interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_unexp_stop_o",
+      "width": 1,
+      "description": "target mode interrupt: raised if STOP is received without a preceding NACK during an external host read. (event interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_host_timeout_o",
+      "width": 1,
+      "description": "target mode interrupt: raised if the host stops sending the clock during an ongoing transaction. (event interrupt)"
+    },
+    {
+      "name": "alerts",
+      "type": "alert",
+      "protocol": "prim_alert",
+      "description": "Alert senders: fatal_fault",
+      "signals": [
+        {
+          "name": "alert_rx_i",
+          "direction": "input",
+          "width": 4
+        },
+        {
+          "name": "alert_tx_o",
+          "direction": "output",
+          "width": 2
+        }
+      ]
+    },
+    {
+      "name": "sda",
+      "type": "io",
+      "direction": "inout",
+      "description": "Serial input data bit",
+      "signals": [
+        {
+          "name": "cio_sda_i",
+          "direction": "input",
+          "width": 1
+        },
+        {
+          "name": "cio_sda_o",
+          "direction": "output",
+          "width": 1
+        },
+        {
+          "name": "cio_sda_en_o",
+          "direction": "output",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "scl",
+      "type": "io",
+      "direction": "inout",
+      "description": "Serial input clock bit",
+      "signals": [
+        {
+          "name": "cio_scl_i",
+          "direction": "input",
+          "width": 1
+        },
+        {
+          "name": "cio_scl_o",
+          "direction": "output",
+          "width": 1
+        },
+        {
+          "name": "cio_scl_en_o",
+          "direction": "output",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "ram_cfg",
+      "type": "signal",
+      "protocol": "prim_ram_1p_pkg::ram_1p_cfg",
+      "description": "req_rsp rsp",
+      "signals": [
+        {
+          "name": "ram_cfg_i",
+          "direction": "input",
+          "width": 13
+        },
+        {
+          "name": "ram_cfg_o",
+          "direction": "output",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "lsio_trigger",
+      "type": "signal",
+      "protocol": "logic",
+      "description": "Self-clearing status trigger for the DMA. Set when RX TX FIFO is past their configured watermark matching watermark interrupt behaviour.",
+      "signals": [
+        {
+          "name": "lsio_trigger_o",
+          "direction": "output",
+          "width": 1
+        }
+      ]
     }
   ],
   "parameters": [
@@ -153,39 +344,31 @@
   },
   "dependencies": [
     {
-      "name": "tlul_pkg",
-      "type": "library",
-      "description": "TileLink Uncached Lightweight (TL-UL) protocol package"
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:ram_1p_adv"
     },
     {
-      "name": "i2c_pkg",
-      "type": "library",
-      "description": "I2C package containing data structures and parameters"
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "rtl"
     },
     {
-      "name": "i2c_reg_pkg",
-      "type": "library",
-      "description": "I2C register package auto-generated by reggen"
+      "name": "opentitan-tlul",
+      "type": "ip",
+      "fileset": "rtl"
     },
     {
-      "name": "prim_assert",
-      "type": "library",
-      "description": "Primitive assertions for design verification"
+      "name": "lowrisc:prim:ram_1p_pkg",
+      "type": "virtual"
     },
     {
-      "name": "prim_reg_we_check",
-      "type": "library",
-      "description": "Primitive module for write enable checks"
+      "name": "lowrisc:virtual_constants:top_pkg",
+      "type": "virtual"
     },
     {
-      "name": "tlul_adapter_reg",
-      "type": "core",
-      "description": "TL-UL to register interface adapter"
-    },
-    {
-      "name": "tlul_rsp_intg_gen",
-      "type": "core",
-      "description": "TL-UL response integrity generator"
+      "name": "lowrisc:virtual_constants:top_racl_pkg",
+      "type": "virtual"
     }
   ],
   "test": {
@@ -230,5 +413,1396 @@
     "schema": {
       "version": "1.0.0"
     }
-  }
+  },
+  "registers": [
+    {
+      "name": "INTR_STATE",
+      "offset": "0x0",
+      "access": "MIXED",
+      "description": "Interrupt State Register",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "fmt_threshold",
+          "lsb": 0,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "host mode interrupt: asserted whilst the FMT FIFO level is below the low threshold. This is a level status interrupt."
+        },
+        {
+          "name": "rx_threshold",
+          "lsb": 1,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "host mode interrupt: asserted whilst the RX FIFO level is above the high threshold. This is a level status interrupt."
+        },
+        {
+          "name": "acq_threshold",
+          "lsb": 2,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "target mode interrupt: asserted whilst the ACQ FIFO level is above the high threshold. This is a level status interrupt."
+        },
+        {
+          "name": "rx_overflow",
+          "lsb": 3,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "host mode interrupt: raised if the RX FIFO has overflowed."
+        },
+        {
+          "name": "controller_halt",
+          "lsb": 4,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "host mode interrupt: raised if the controller FSM is halted, such as on an unexpected NACK or lost arbitration. Check !!CONTROLLER_EVENTS for the reason. The interrupt will be released when the bits in !!CONTROLLER_EVENTS are cleared."
+        },
+        {
+          "name": "scl_interference",
+          "lsb": 5,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "host mode interrupt: raised if the SCL line drops early (not supported without clock synchronization)."
+        },
+        {
+          "name": "sda_interference",
+          "lsb": 6,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "host mode interrupt: raised if the SDA line goes low when host is trying to assert high"
+        },
+        {
+          "name": "stretch_timeout",
+          "lsb": 7,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "host mode interrupt: raised if target stretches the clock beyond the allowed timeout period"
+        },
+        {
+          "name": "sda_unstable",
+          "lsb": 8,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "host mode interrupt: raised if the target does not assert a constant value of SDA during transmission."
+        },
+        {
+          "name": "cmd_complete",
+          "lsb": 9,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "host and target mode interrupt. In host mode, raised if the host issues a repeated START or terminates the transaction by issuing STOP. In target mode, raised if the external host issues a STOP or repeated START."
+        },
+        {
+          "name": "tx_stretch",
+          "lsb": 10,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "target mode interrupt: raised if the target is stretching clocks for a read command. This is a level status interrupt."
+        },
+        {
+          "name": "tx_threshold",
+          "lsb": 11,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "target mode interrupt: asserted whilst the TX FIFO level is below the low threshold. This is a level status interrupt."
+        },
+        {
+          "name": "acq_stretch",
+          "lsb": 12,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0",
+          "description": "target mode interrupt: raised if the target is stretching clocks due to full ACQ FIFO or zero count in !!TARGET_ACK_CTRL.NBYTES (if enabled). This is a level status interrupt."
+        },
+        {
+          "name": "unexp_stop",
+          "lsb": 13,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "target mode interrupt: raised if STOP is received without a preceding NACK during an external host read."
+        },
+        {
+          "name": "host_timeout",
+          "lsb": 14,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "target mode interrupt: raised if the host stops sending the clock during an ongoing transaction."
+        }
+      ]
+    },
+    {
+      "name": "INTR_ENABLE",
+      "offset": "0x4",
+      "access": "RW",
+      "description": "Interrupt Enable Register",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "fmt_threshold",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable interrupt when !!INTR_STATE.fmt_threshold is set."
+        },
+        {
+          "name": "rx_threshold",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable interrupt when !!INTR_STATE.rx_threshold is set."
+        },
+        {
+          "name": "acq_threshold",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable interrupt when !!INTR_STATE.acq_threshold is set."
+        },
+        {
+          "name": "rx_overflow",
+          "lsb": 3,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable interrupt when !!INTR_STATE.rx_overflow is set."
+        },
+        {
+          "name": "controller_halt",
+          "lsb": 4,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable interrupt when !!INTR_STATE.controller_halt is set."
+        },
+        {
+          "name": "scl_interference",
+          "lsb": 5,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable interrupt when !!INTR_STATE.scl_interference is set."
+        },
+        {
+          "name": "sda_interference",
+          "lsb": 6,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable interrupt when !!INTR_STATE.sda_interference is set."
+        },
+        {
+          "name": "stretch_timeout",
+          "lsb": 7,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable interrupt when !!INTR_STATE.stretch_timeout is set."
+        },
+        {
+          "name": "sda_unstable",
+          "lsb": 8,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable interrupt when !!INTR_STATE.sda_unstable is set."
+        },
+        {
+          "name": "cmd_complete",
+          "lsb": 9,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable interrupt when !!INTR_STATE.cmd_complete is set."
+        },
+        {
+          "name": "tx_stretch",
+          "lsb": 10,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable interrupt when !!INTR_STATE.tx_stretch is set."
+        },
+        {
+          "name": "tx_threshold",
+          "lsb": 11,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable interrupt when !!INTR_STATE.tx_threshold is set."
+        },
+        {
+          "name": "acq_stretch",
+          "lsb": 12,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable interrupt when !!INTR_STATE.acq_stretch is set."
+        },
+        {
+          "name": "unexp_stop",
+          "lsb": 13,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable interrupt when !!INTR_STATE.unexp_stop is set."
+        },
+        {
+          "name": "host_timeout",
+          "lsb": 14,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable interrupt when !!INTR_STATE.host_timeout is set."
+        }
+      ]
+    },
+    {
+      "name": "INTR_TEST",
+      "offset": "0x8",
+      "access": "WO",
+      "description": "Interrupt Test Register",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "fmt_threshold",
+          "lsb": 0,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to force !!INTR_STATE.fmt_threshold to 1."
+        },
+        {
+          "name": "rx_threshold",
+          "lsb": 1,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to force !!INTR_STATE.rx_threshold to 1."
+        },
+        {
+          "name": "acq_threshold",
+          "lsb": 2,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to force !!INTR_STATE.acq_threshold to 1."
+        },
+        {
+          "name": "rx_overflow",
+          "lsb": 3,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to force !!INTR_STATE.rx_overflow to 1."
+        },
+        {
+          "name": "controller_halt",
+          "lsb": 4,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to force !!INTR_STATE.controller_halt to 1."
+        },
+        {
+          "name": "scl_interference",
+          "lsb": 5,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to force !!INTR_STATE.scl_interference to 1."
+        },
+        {
+          "name": "sda_interference",
+          "lsb": 6,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to force !!INTR_STATE.sda_interference to 1."
+        },
+        {
+          "name": "stretch_timeout",
+          "lsb": 7,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to force !!INTR_STATE.stretch_timeout to 1."
+        },
+        {
+          "name": "sda_unstable",
+          "lsb": 8,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to force !!INTR_STATE.sda_unstable to 1."
+        },
+        {
+          "name": "cmd_complete",
+          "lsb": 9,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to force !!INTR_STATE.cmd_complete to 1."
+        },
+        {
+          "name": "tx_stretch",
+          "lsb": 10,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to force !!INTR_STATE.tx_stretch to 1."
+        },
+        {
+          "name": "tx_threshold",
+          "lsb": 11,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to force !!INTR_STATE.tx_threshold to 1."
+        },
+        {
+          "name": "acq_stretch",
+          "lsb": 12,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to force !!INTR_STATE.acq_stretch to 1."
+        },
+        {
+          "name": "unexp_stop",
+          "lsb": 13,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to force !!INTR_STATE.unexp_stop to 1."
+        },
+        {
+          "name": "host_timeout",
+          "lsb": 14,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to force !!INTR_STATE.host_timeout to 1."
+        }
+      ]
+    },
+    {
+      "name": "ALERT_TEST",
+      "offset": "0xc",
+      "access": "MIXED",
+      "description": "Alert Test Register",
+      "width": 32,
+      "reset": "0x80000000",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "fatal_fault",
+          "lsb": 0,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to trigger one alert event of this kind."
+        },
+        {
+          "name": "regwen",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW0C",
+          "reset": "0x1",
+          "description": "Write 0 to disable alert testing until the next reset."
+        }
+      ]
+    },
+    {
+      "name": "CTRL",
+      "offset": "0x10",
+      "access": "RW",
+      "description": "I2C Control Register",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "ENABLEHOST",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable Host I2C functionality"
+        },
+        {
+          "name": "ENABLETARGET",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable Target I2C functionality"
+        },
+        {
+          "name": "LLPBK",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable I2C line loopback test. If line loopback is enabled, the internal design sees ACQ and RX data as \"1\""
+        },
+        {
+          "name": "NACK_ADDR_AFTER_TIMEOUT",
+          "lsb": 3,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable NACKing the address on a stretch timeout."
+        },
+        {
+          "name": "ACK_CTRL_EN",
+          "lsb": 4,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable I2C Target ACK Control Mode."
+        },
+        {
+          "name": "MULTI_CONTROLLER_MONITOR_EN",
+          "lsb": 5,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable the bus monitor in multi-controller mode."
+        },
+        {
+          "name": "TX_STRETCH_CTRL_EN",
+          "lsb": 6,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "If set to 1, this bit causes a read transfer addressed to this target to set the corresponding bit in !!TARGET_EVENTS."
+        }
+      ]
+    },
+    {
+      "name": "STATUS",
+      "offset": "0x14",
+      "access": "RO",
+      "description": "I2C Live Status Register for Host and Target modes",
+      "width": 32,
+      "reset": "0x33c",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "FMTFULL",
+          "lsb": 0,
+          "width": 1,
+          "access": "RO",
+          "description": "Host mode FMT FIFO is full"
+        },
+        {
+          "name": "RXFULL",
+          "lsb": 1,
+          "width": 1,
+          "access": "RO",
+          "description": "Host mode RX FIFO is full"
+        },
+        {
+          "name": "FMTEMPTY",
+          "lsb": 2,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x1",
+          "description": "Host mode FMT FIFO is empty"
+        },
+        {
+          "name": "HOSTIDLE",
+          "lsb": 3,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x1",
+          "description": "Host functionality is idle. No Host transaction is in progress"
+        },
+        {
+          "name": "TARGETIDLE",
+          "lsb": 4,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x1",
+          "description": "Target functionality is idle. No Target transaction is in progress"
+        },
+        {
+          "name": "RXEMPTY",
+          "lsb": 5,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x1",
+          "description": "Host mode RX FIFO is empty"
+        },
+        {
+          "name": "TXFULL",
+          "lsb": 6,
+          "width": 1,
+          "access": "RO",
+          "description": "Target mode TX FIFO is full"
+        },
+        {
+          "name": "ACQFULL",
+          "lsb": 7,
+          "width": 1,
+          "access": "RO",
+          "description": "Target mode receive FIFO is full"
+        },
+        {
+          "name": "TXEMPTY",
+          "lsb": 8,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x1",
+          "description": "Target mode TX FIFO is empty"
+        },
+        {
+          "name": "ACQEMPTY",
+          "lsb": 9,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x1",
+          "description": "Target mode receive FIFO is empty"
+        },
+        {
+          "name": "ACK_CTRL_STRETCH",
+          "lsb": 10,
+          "width": 1,
+          "access": "RO",
+          "description": "Target mode stretching at (N)ACK phase due to zero count in !!TARGET_ACK_CTRL.NBYTES"
+        }
+      ]
+    },
+    {
+      "name": "RDATA",
+      "offset": "0x18",
+      "access": "RO",
+      "description": "I2C Read Data",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "RDATA",
+          "lsb": 0,
+          "width": 8,
+          "access": "RO"
+        }
+      ]
+    },
+    {
+      "name": "FDATA",
+      "offset": "0x1c",
+      "access": "WO",
+      "description": "I2C Host Format Data",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "FBYTE",
+          "lsb": 0,
+          "width": 8,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Format Byte."
+        },
+        {
+          "name": "START",
+          "lsb": 8,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Issue a START condition before transmitting FBYTE."
+        },
+        {
+          "name": "STOP",
+          "lsb": 9,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Issue a STOP condition after transmitting FBYTE."
+        },
+        {
+          "name": "READB",
+          "lsb": 10,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Transfer Direction Indicator."
+        },
+        {
+          "name": "RCONT",
+          "lsb": 11,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Do not NACK the last byte read, let the read operation continue."
+        },
+        {
+          "name": "NAKOK",
+          "lsb": 12,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "For the currrent controller-transmitter byte (WRITE), do not halt via CONTROLLER_EVENTS or assert the 'controller_halt' interrupt if the current byte is not ACK'd."
+        }
+      ]
+    },
+    {
+      "name": "FIFO_CTRL",
+      "offset": "0x20",
+      "access": "WO",
+      "description": "I2C FIFO control register",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "RXRST",
+          "lsb": 0,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "RX fifo reset. Write 1 to the register resets RX_FIFO. Read returns 0"
+        },
+        {
+          "name": "FMTRST",
+          "lsb": 1,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "FMT fifo reset. Write 1 to the register resets FMT_FIFO. Read returns 0"
+        },
+        {
+          "name": "ACQRST",
+          "lsb": 7,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "ACQ FIFO reset. Write 1 to the register resets it. Read returns 0"
+        },
+        {
+          "name": "TXRST",
+          "lsb": 8,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "TX FIFO reset. Write 1 to the register resets it. Read returns 0"
+        }
+      ]
+    },
+    {
+      "name": "HOST_FIFO_CONFIG",
+      "offset": "0x24",
+      "access": "RW",
+      "description": "Host mode FIFO configuration",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "RX_THRESH",
+          "lsb": 0,
+          "width": 12,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Threshold level for RX interrupts. Whilst the level of data in the RX FIFO is above this setting, the rx_threshold interrupt will be asserted."
+        },
+        {
+          "name": "FMT_THRESH",
+          "lsb": 16,
+          "width": 12,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Threshold level for FMT interrupts. Whilst the number of used entries in the FMT FIFO is below this setting, the fmt_threshold interrupt will be asserted."
+        }
+      ]
+    },
+    {
+      "name": "TARGET_FIFO_CONFIG",
+      "offset": "0x28",
+      "access": "RW",
+      "description": "Target mode FIFO configuration",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "TX_THRESH",
+          "lsb": 0,
+          "width": 12,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Threshold level for TX interrupts. Whilst the number of used entries in the TX FIFO is below this setting, the tx_threshold interrupt will be asserted."
+        },
+        {
+          "name": "ACQ_THRESH",
+          "lsb": 16,
+          "width": 12,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Threshold level for ACQ interrupts. Whilst the level of data in the ACQ FIFO is above this setting, the acq_threshold interrupt will be asserted."
+        }
+      ]
+    },
+    {
+      "name": "HOST_FIFO_STATUS",
+      "offset": "0x2c",
+      "access": "RO",
+      "description": "Host mode FIFO status register",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "FMTLVL",
+          "lsb": 0,
+          "width": 12,
+          "access": "RO",
+          "description": "Current fill level of FMT fifo"
+        },
+        {
+          "name": "RXLVL",
+          "lsb": 16,
+          "width": 12,
+          "access": "RO",
+          "description": "Current fill level of RX fifo"
+        }
+      ]
+    },
+    {
+      "name": "TARGET_FIFO_STATUS",
+      "offset": "0x30",
+      "access": "RO",
+      "description": "Target mode FIFO status register",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "TXLVL",
+          "lsb": 0,
+          "width": 12,
+          "access": "RO",
+          "description": "Current fill level of TX fifo"
+        },
+        {
+          "name": "ACQLVL",
+          "lsb": 16,
+          "width": 12,
+          "access": "RO",
+          "description": "Current fill level of ACQ fifo"
+        }
+      ]
+    },
+    {
+      "name": "OVRD",
+      "offset": "0x34",
+      "access": "RW",
+      "description": "I2C Override Control Register",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "TXOVRDEN",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Override the SDA and SCL TX signals."
+        },
+        {
+          "name": "SCLVAL",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Value for SCL Override. Set to 0 to drive TX Low, and set to 1 for high-Z"
+        },
+        {
+          "name": "SDAVAL",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Value for SDA Override. Set to 0 to drive TX Low, and set to 1 for high-Z"
+        }
+      ]
+    },
+    {
+      "name": "VAL",
+      "offset": "0x38",
+      "access": "RO",
+      "description": "Oversampled RX values",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "SCL_RX",
+          "lsb": 0,
+          "width": 16,
+          "access": "RO",
+          "description": "Last 16 oversampled values of SCL. Most recent bit is bit 0, oldest 15."
+        },
+        {
+          "name": "SDA_RX",
+          "lsb": 16,
+          "width": 16,
+          "access": "RO",
+          "description": "Last 16 oversampled values of SDA. Most recent bit is bit 16, oldest 31."
+        }
+      ]
+    },
+    {
+      "name": "TIMING0",
+      "offset": "0x3c",
+      "access": "RW",
+      "description": "Detailed I2C Timings (directly corresponding to table 10 in the I<sup>2</sup>C Specification (rev. 6)). All values are expressed in units of the input clock period. These must be greater than 2 in order for the change in SCL to propagate to the input of the FSM so that acknowledgements are detected correctly.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "THIGH",
+          "lsb": 0,
+          "width": 13,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "The actual time to hold SCL high in a given pulse. This field is sized to have a range of at least Standard Mode's 4.0 us max with a core clock at 1 GHz."
+        },
+        {
+          "name": "TLOW",
+          "lsb": 16,
+          "width": 13,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "The actual time to hold SCL low between any two SCL pulses. This field is sized to have a range of at least Standard Mode's 4.7 us max with a core clock at 1 GHz."
+        }
+      ]
+    },
+    {
+      "name": "TIMING1",
+      "offset": "0x40",
+      "access": "RW",
+      "description": "Detailed I2C Timings (directly corresponding to table 10 in the I<sup>2</sup>C Specification (rev. 6)). All values are expressed in units of the input clock period.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "T_R",
+          "lsb": 0,
+          "width": 10,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "The nominal rise time to anticipate for the bus (depends on capacitance). This field is sized to have a range of at least Standard Mode's 1000 ns max with a core clock at 1 GHz."
+        },
+        {
+          "name": "T_F",
+          "lsb": 16,
+          "width": 9,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "The nominal fall time to anticipate for the bus (influences SDA hold times). This field is sized to have a range of at least Standard Mode's 300 ns max with a core clock at 1 GHz."
+        }
+      ]
+    },
+    {
+      "name": "TIMING2",
+      "offset": "0x44",
+      "access": "RW",
+      "description": "Detailed I2C Timings (directly corresponding to table 10 in the I<sup>2</sup>C Specification (rev. 6)). All values are expressed in units of the input clock period.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "TSU_STA",
+          "lsb": 0,
+          "width": 13,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Actual setup time for repeated start signals. This field is sized to have a range of at least Standard Mode's 4.7 us max with a core clock at 1 GHz."
+        },
+        {
+          "name": "THD_STA",
+          "lsb": 16,
+          "width": 13,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Actual hold time for start signals. This field is sized to have a range of at least Standard Mode's 4.0 us max with a core clock at 1 GHz."
+        }
+      ]
+    },
+    {
+      "name": "TIMING3",
+      "offset": "0x48",
+      "access": "RW",
+      "description": "Detailed I2C Timings (directly corresponding to table 10 in the I<sup>2</sup>C Specification (rev. 6)). All values are expressed in units of the input clock period.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "TSU_DAT",
+          "lsb": 0,
+          "width": 9,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Actual setup time for data (or ack) bits. This field is sized to have a range of at least Standard Mode's 250 ns max with a core clock at 1 GHz."
+        },
+        {
+          "name": "THD_DAT",
+          "lsb": 16,
+          "width": 13,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Actual hold time for data (or ack) bits. (Note, where required, the parameters TVD_DAT is taken to be THD_DAT+T_F) This field is sized to have a range that accommodates Standard Mode's 3.45 us max for TVD_DAT with a core clock at 1 GHz. However, this field is generally expected to represent a time substantially shorter than that. It should be long enough to cover the maximum round-trip latency from output pins, through pads and voltage transitions on the board, and back to the input pins, but it should not be substantially greater."
+        }
+      ]
+    },
+    {
+      "name": "TIMING4",
+      "offset": "0x4c",
+      "access": "RW",
+      "description": "Detailed I2C Timings (directly corresponding to table 10 in the I<sup>2</sup>C Specification (rev. 6)). All values are expressed in units of the input clock period.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "TSU_STO",
+          "lsb": 0,
+          "width": 13,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Actual setup time for stop signals. This field is sized to have a range of at least Standard Mode's 4.0 us max with a core clock at 1 GHz."
+        },
+        {
+          "name": "T_BUF",
+          "lsb": 16,
+          "width": 13,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Actual time between each STOP signal and the following START signal. This field is sized to have a range of at least Standard Mode's 4.7 us max with a core clock at 1 GHz."
+        }
+      ]
+    },
+    {
+      "name": "TIMEOUT_CTRL",
+      "offset": "0x50",
+      "access": "RW",
+      "description": "I2C clock stretching and bus timeout control.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "VAL",
+          "lsb": 0,
+          "width": 30,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Clock stretching timeout value (in units of input clock frequency)"
+        },
+        {
+          "name": "MODE",
+          "lsb": 30,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Selects the timeout mode, between a stretch timeout and a bus timeout.",
+          "enum": [
+            {
+              "name": "STRETCH_TIMEOUT",
+              "value": "0x0",
+              "description": "The timeout is a target stretch timeout. The counter will track how long the clock has been stretched by another device while the controller is active."
+            },
+            {
+              "name": "BUS_TIMEOUT",
+              "value": "0x1",
+              "description": "The timeout is a clock low timeout. The counter will track how long the clock low period is, inclusive of the controller's ordinary low count. A timeout will set !!CONTROLLER_EVENTS.BUS_TIMEOUT and cause a \"controller_halt\" interrupt."
+            }
+          ]
+        },
+        {
+          "name": "EN",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable stretch timeout or bus timeout feature"
+        }
+      ]
+    },
+    {
+      "name": "TARGET_ID",
+      "offset": "0x54",
+      "access": "RW",
+      "description": "I2C target address and mask pairs",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "ADDRESS0",
+          "lsb": 0,
+          "width": 7,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "I2C target address number 0"
+        },
+        {
+          "name": "MASK0",
+          "lsb": 7,
+          "width": 7,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "I2C target mask number 0. At least one bit in MASK0 must be set to 1 for ADDRESS0 to be used."
+        },
+        {
+          "name": "ADDRESS1",
+          "lsb": 14,
+          "width": 7,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "I2C target address number 1"
+        },
+        {
+          "name": "MASK1",
+          "lsb": 21,
+          "width": 7,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "I2C target mask number 1. At least one bit in MASK1 must be set to 1 for ADDRESS1 to be used."
+        }
+      ]
+    },
+    {
+      "name": "ACQDATA",
+      "offset": "0x58",
+      "access": "RO",
+      "description": "I2C target acquired data",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "ABYTE",
+          "lsb": 0,
+          "width": 8,
+          "access": "RO",
+          "description": "Address for accepted transaction or acquired byte"
+        },
+        {
+          "name": "SIGNAL",
+          "lsb": 8,
+          "width": 3,
+          "access": "RO",
+          "description": "Indicates any control symbols associated with the ABYTE.",
+          "enum": [
+            {
+              "name": "NONE",
+              "value": "0x0",
+              "description": "ABYTE contains an ordinary data byte that was received and ACK'd."
+            },
+            {
+              "name": "START",
+              "value": "0x1",
+              "description": "A START condition preceded the ABYTE to start a new transaction. ABYTE contains the 7-bit I<sup>2</sup>C address plus R/W command bit in the order received on the bus, MSB first."
+            },
+            {
+              "name": "STOP",
+              "value": "0x2",
+              "description": "A STOP condition was received for a transaction including a transfer that addressed this Target. No transfers addressing this Target in that transaction were NACK'd. ABYTE contains no data."
+            },
+            {
+              "name": "RESTART",
+              "value": "0x3",
+              "description": "A repeated START condition preceded the ABYTE, extending the current transaction with a new transfer. ABYTE contains the 7-bit I<sup>2</sup>C address plus R/W command bit in the order received on the bus, MSB first."
+            },
+            {
+              "name": "NACK",
+              "value": "0x4",
+              "description": "ABYTE contains an ordinary data byte that was received and NACK'd."
+            },
+            {
+              "name": "NACK_START",
+              "value": "0x5",
+              "description": "A START condition preceded the ABYTE (including repeated START) that was part of a NACK'd transfer. The ABYTE contains the matching I<sup>2</sup>C address and command bit. The ABYTE was ACK'd, but the rest of the transaction was NACK'ed."
+            },
+            {
+              "name": "NACK_STOP",
+              "value": "0x6",
+              "description": "A transaction including a transfer that addressed this Target was ended, but the transaction ended abnormally and/or the transfer was NACK'd. The end can be due to a STOP condition or unexpected events, such as a bus timeout (if enabled). ABYTE contains no data."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TXDATA",
+      "offset": "0x5c",
+      "access": "WO",
+      "description": "I2C target transmit data",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "TXDATA",
+          "lsb": 0,
+          "width": 8,
+          "access": "WO",
+          "reset": "0x0"
+        }
+      ]
+    },
+    {
+      "name": "HOST_TIMEOUT_CTRL",
+      "offset": "0x60",
+      "access": "RW",
+      "description": "I2C host clock generation timeout value (in units of input clock frequency).",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "HOST_TIMEOUT_CTRL",
+          "lsb": 0,
+          "width": 20,
+          "access": "RW",
+          "reset": "0x0"
+        }
+      ]
+    },
+    {
+      "name": "TARGET_TIMEOUT_CTRL",
+      "offset": "0x64",
+      "access": "RW",
+      "description": "I2C target internal stretching timeout control. When the target has stretched beyond this time it will send a NACK for incoming data bytes or release SDA for outgoing data bytes. The behavior for the address byte is configurable via !!CTRL.ACK_ADDR_AFTER_TIMEOUT. Note that the count accumulates stretching time over the course of a transaction. In other words, this is equivalent to the SMBus cumulative target clock extension time.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "VAL",
+          "lsb": 0,
+          "width": 31,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Clock stretching timeout value (in units of input clock frequency)"
+        },
+        {
+          "name": "EN",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Enable timeout feature and send NACK once the timeout has been reached"
+        }
+      ]
+    },
+    {
+      "name": "TARGET_NACK_COUNT",
+      "offset": "0x68",
+      "access": "RC",
+      "description": "Number of times the I2C target has NACK'ed a new transaction since the last read of this register. Reading this register clears it. This is useful because when the ACQ FIFO is full the software know that a NACK has occurred, but without this register would not know how many transactions it missed. When it reaches its maximum value it will stay at that value.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "TARGET_NACK_COUNT",
+          "lsb": 0,
+          "width": 8,
+          "access": "RC",
+          "reset": "0x0"
+        }
+      ]
+    },
+    {
+      "name": "TARGET_ACK_CTRL",
+      "offset": "0x6c",
+      "access": "MIXED",
+      "description": "Controls for mid-transfer (N)ACK phase handling",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "NBYTES",
+          "lsb": 0,
+          "width": 9,
+          "access": "RW",
+          "description": "Remaining number of bytes the Target module may ACK automatically."
+        },
+        {
+          "name": "NACK",
+          "lsb": 31,
+          "width": 1,
+          "access": "WO",
+          "description": "When the Target module stretches on the (N)ACK phase of a Write due to !!TARGET_ACK_CTRL.NBYTES being 0, writing a 1 here will cause it to send a NACK."
+        }
+      ]
+    },
+    {
+      "name": "ACQ_FIFO_NEXT_DATA",
+      "offset": "0x70",
+      "access": "RO",
+      "description": "The data byte pending to be written to the ACQ FIFO.",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "ACQ_FIFO_NEXT_DATA",
+          "lsb": 0,
+          "width": 8,
+          "access": "RO"
+        }
+      ]
+    },
+    {
+      "name": "HOST_NACK_HANDLER_TIMEOUT",
+      "offset": "0x74",
+      "access": "RW",
+      "description": "Timeout in Host-Mode for an unhandled NACK before hardware automatically ends the transaction. (in units of input clock frequency)",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "VAL",
+          "lsb": 0,
+          "width": 31,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Unhandled NAK timeout value (in units of input clock frequency)"
+        },
+        {
+          "name": "EN",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Timeout enable"
+        }
+      ]
+    },
+    {
+      "name": "CONTROLLER_EVENTS",
+      "offset": "0x78",
+      "access": "RW1C",
+      "description": "Latched events that explain why the controller halted.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "NACK",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "Received an unexpected NACK"
+        },
+        {
+          "name": "UNHANDLED_NACK_TIMEOUT",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "A Host-Mode active transaction has been ended by the !!HOST_NACK_HANDLER_TIMEOUT mechanism."
+        },
+        {
+          "name": "BUS_TIMEOUT",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "A Host-Mode active transaction has terminated due to a bus timeout activated by !!TIMEOUT_CTRL."
+        },
+        {
+          "name": "ARBITRATION_LOST",
+          "lsb": 3,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "A Host-Mode active transaction has terminated due to lost arbitration."
+        }
+      ]
+    },
+    {
+      "name": "TARGET_EVENTS",
+      "offset": "0x7c",
+      "access": "RW1C",
+      "description": "Latched events that can cause the target module to stretch the clock at the beginning of a read transfer.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "TX_PENDING",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "A new Target-Mode read transfer has arrived that addressed this target."
+        },
+        {
+          "name": "BUS_TIMEOUT",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "A Target-Mode read transfer has terminated due to a bus timeout activated by !!TIMEOUT_CTRL."
+        },
+        {
+          "name": "ARBITRATION_LOST",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "A Target-Mode read transfer has terminated due to lost arbitration."
+        }
+      ]
+    }
+  ],
+  "filesets": {
+    "rtl": {
+      "type": "rtl",
+      "files": [
+        "rtl/i2c_reg_pkg.sv",
+        "rtl/i2c_reg_top.sv",
+        "rtl/i2c_fifo_sync_sram_adapter.sv",
+        "rtl/i2c_fifos.sv",
+        "rtl/i2c_core.sv",
+        "rtl/i2c_bus_monitor.sv",
+        "rtl/i2c_controller_fsm.sv",
+        "rtl/i2c_target_fsm.sv",
+        "rtl/i2c.sv"
+      ],
+      "depends": [
+        "lowrisc:virtual_constants:top_pkg",
+        "opentitan-prim",
+        "lowrisc:prim:ram_1p_pkg",
+        "lowrisc:prim:ram_1p_adv",
+        "opentitan-tlul",
+        "lowrisc:ip:i2c_pkg",
+        "lowrisc:virtual_constants:top_racl_pkg"
+      ]
+    },
+    "lowrisc:ip:i2c_pkg": {
+      "type": "rtl",
+      "files": [
+        "rtl/i2c_pkg.sv"
+      ]
+    }
+  },
+  "top_module": "i2c"
 }

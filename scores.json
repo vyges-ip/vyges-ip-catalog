@@ -695,7 +695,71 @@
       ]
     },
     {
+      "ip": "opentitan-dma",
+      "score": 95,
+      "tier": "Good",
+      "breakdown": {
+        "identity": 20,
+        "interfaces": 25,
+        "parameters": 10,
+        "implementation": 20,
+        "verification": 10,
+        "provenance": 10
+      },
+      "gaps": [
+        "verification: test.testbenches"
+      ]
+    },
+    {
+      "ip": "opentitan-keymgr-dpe",
+      "score": 95,
+      "tier": "Good",
+      "breakdown": {
+        "identity": 20,
+        "interfaces": 25,
+        "parameters": 10,
+        "implementation": 20,
+        "verification": 10,
+        "provenance": 10
+      },
+      "gaps": [
+        "verification: test.testbenches"
+      ]
+    },
+    {
+      "ip": "opentitan-otbn",
+      "score": 95,
+      "tier": "Good",
+      "breakdown": {
+        "identity": 20,
+        "interfaces": 25,
+        "parameters": 10,
+        "implementation": 20,
+        "verification": 10,
+        "provenance": 10
+      },
+      "gaps": [
+        "verification: test.testbenches"
+      ]
+    },
+    {
       "ip": "opentitan-rv-timer",
+      "score": 95,
+      "tier": "Good",
+      "breakdown": {
+        "identity": 20,
+        "interfaces": 25,
+        "parameters": 10,
+        "implementation": 20,
+        "verification": 10,
+        "provenance": 10
+      },
+      "gaps": [
+        "verification: test.testbenches"
+      ]
+    },
+    {
+      "ip": "opentitan-sram-ctrl",
       "score": 95,
       "tier": "Good",
       "breakdown": {
@@ -1117,23 +1181,6 @@
       ]
     },
     {
-      "ip": "opentitan-dma",
-      "score": 93,
-      "tier": "Good",
-      "breakdown": {
-        "identity": 20,
-        "interfaces": 23,
-        "parameters": 10,
-        "implementation": 20,
-        "verification": 10,
-        "provenance": 10
-      },
-      "gaps": [
-        "interfaces: interfaces[].bus.signals",
-        "verification: test.testbenches"
-      ]
-    },
-    {
       "ip": "opentitan-edn",
       "score": 93,
       "tier": "Good",
@@ -1287,23 +1334,6 @@
       ]
     },
     {
-      "ip": "opentitan-otbn",
-      "score": 93,
-      "tier": "Good",
-      "breakdown": {
-        "identity": 20,
-        "interfaces": 23,
-        "parameters": 10,
-        "implementation": 20,
-        "verification": 10,
-        "provenance": 10
-      },
-      "gaps": [
-        "interfaces: interfaces[].bus.signals",
-        "verification: test.testbenches"
-      ]
-    },
-    {
       "ip": "opentitan-otp-macro",
       "score": 93,
       "tier": "Good",
@@ -1441,23 +1471,6 @@
     },
     {
       "ip": "opentitan-spi-host",
-      "score": 93,
-      "tier": "Good",
-      "breakdown": {
-        "identity": 20,
-        "interfaces": 23,
-        "parameters": 10,
-        "implementation": 20,
-        "verification": 10,
-        "provenance": 10
-      },
-      "gaps": [
-        "interfaces: interfaces[].bus.signals",
-        "verification: test.testbenches"
-      ]
-    },
-    {
-      "ip": "opentitan-sram-ctrl",
       "score": 93,
       "tier": "Good",
       "breakdown": {
@@ -1844,23 +1857,6 @@
     },
     {
       "ip": "mlow-codec",
-      "score": 85,
-      "tier": "Good",
-      "breakdown": {
-        "identity": 20,
-        "interfaces": 15,
-        "parameters": 10,
-        "implementation": 20,
-        "verification": 10,
-        "provenance": 10
-      },
-      "gaps": [
-        "interfaces: interfaces[].type=bus",
-        "verification: test.testbenches"
-      ]
-    },
-    {
-      "ip": "opentitan-keymgr-dpe",
       "score": 85,
       "tier": "Good",
       "breakdown": {

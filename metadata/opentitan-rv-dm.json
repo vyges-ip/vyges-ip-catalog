@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-19T06:12:42Z",
-  "updated": "2026-04-19T06:12:42Z",
+  "updated": "2026-12-06T22:09:23Z",
   "source": {
     "type": "git",
     "url": "https://github.com/lowRISC/opentitan",
@@ -167,14 +167,47 @@
   },
   "dependencies": [
     {
-      "name": "TileLink",
-      "type": "bus",
-      "description": "TileLink protocol for communication interfaces"
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:lc_or_hardened"
     },
     {
-      "name": "OpenTitan",
-      "type": "core",
-      "description": "OpenTitan project as the upstream source"
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:lc_sender"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:lc_sync"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:mubi"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "rtl"
+    },
+    {
+      "name": "opentitan-tlul",
+      "type": "ip",
+      "fileset": "lowrisc:tlul:adapter_host"
+    },
+    {
+      "name": "opentitan-tlul",
+      "type": "ip",
+      "fileset": "rtl"
+    },
+    {
+      "name": "lowrisc:prim:clock_mux2",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:virtual_constants:top_racl_pkg",
+      "type": "virtual"
     }
   ],
   "test": {
@@ -217,6 +250,37 @@
     },
     "schema": {
       "version": "1.0.0"
+    }
+  },
+  "filesets": {
+    "lowrisc:ip:jtag_pkg": {
+      "type": "rtl",
+      "files": [
+        "rtl/jtag_pkg.sv"
+      ]
+    },
+    "rtl": {
+      "type": "rtl",
+      "files": [
+        "rtl/rv_dm_reg_pkg.sv",
+        "rtl/rv_dm_regs_reg_top.sv",
+        "rtl/rv_dm_dbg_reg_top.sv",
+        "rtl/rv_dm_dmi_gate.sv",
+        "rtl/rv_dm_pkg.sv",
+        "rtl/rv_dm.sv"
+      ],
+      "depends": [
+        "lowrisc:ip:jtag_pkg",
+        "opentitan-tlul",
+        "opentitan-prim",
+        "lowrisc:prim:lc_or_hardened",
+        "lowrisc:prim:lc_sender",
+        "lowrisc:prim:lc_sync",
+        "lowrisc:prim:clock_mux2",
+        "lowrisc:prim:mubi",
+        "lowrisc:tlul:adapter_host",
+        "lowrisc:virtual_constants:top_racl_pkg"
+      ]
     }
   }
 }
