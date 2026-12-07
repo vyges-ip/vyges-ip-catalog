@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-19T06:12:06Z",
-  "updated": "2026-12-06T22:09:23Z",
+  "updated": "2026-12-07T03:16:41Z",
   "source": {
     "type": "git",
     "url": "https://github.com/lowRISC/opentitan",
@@ -71,7 +71,22 @@
       "protocol": "level",
       "port": "intr_cs_cmd_req_done_o",
       "width": 1,
-      "description": "Asserted when a command request is completed, or when a CSRNG instance halted via INT_STATE_HALT has quiesced. (event interrupt)"
+      "description": "Asserted when a command request is completed, or when a CSRNG instance halted via INT_STATE_HALT has quiesced. (event interrupt)",
+      "irq": {
+        "kind": "event",
+        "state": {
+          "register": "INTR_STATE",
+          "lsb": 0
+        },
+        "enable": {
+          "register": "INTR_ENABLE",
+          "lsb": 0
+        },
+        "test": {
+          "register": "INTR_TEST",
+          "lsb": 0
+        }
+      }
     },
     {
       "type": "interrupt",
@@ -79,7 +94,22 @@
       "protocol": "level",
       "port": "intr_cs_entropy_req_o",
       "width": 1,
-      "description": "Asserted when an instantiate or reseed command requiring entropy is blocked because no seed is available. (event interrupt)"
+      "description": "Asserted when an instantiate or reseed command requiring entropy is blocked because no seed is available. (event interrupt)",
+      "irq": {
+        "kind": "event",
+        "state": {
+          "register": "INTR_STATE",
+          "lsb": 1
+        },
+        "enable": {
+          "register": "INTR_ENABLE",
+          "lsb": 1
+        },
+        "test": {
+          "register": "INTR_TEST",
+          "lsb": 1
+        }
+      }
     },
     {
       "type": "interrupt",
@@ -87,7 +117,22 @@
       "protocol": "level",
       "port": "intr_cs_hw_inst_exc_o",
       "width": 1,
-      "description": "Asserted when a hardware-attached CSRNG instance encounters a command exception (event interrupt)"
+      "description": "Asserted when a hardware-attached CSRNG instance encounters a command exception (event interrupt)",
+      "irq": {
+        "kind": "event",
+        "state": {
+          "register": "INTR_STATE",
+          "lsb": 2
+        },
+        "enable": {
+          "register": "INTR_ENABLE",
+          "lsb": 2
+        },
+        "test": {
+          "register": "INTR_TEST",
+          "lsb": 2
+        }
+      }
     },
     {
       "type": "interrupt",
@@ -95,7 +140,22 @@
       "protocol": "level",
       "port": "intr_cs_fatal_err_o",
       "width": 1,
-      "description": "Asserted when a FIFO error or a fatal alert occurs. Check the !!ERR_CODE register to get more information. (event interrupt)"
+      "description": "Asserted when a FIFO error or a fatal alert occurs. Check the !!ERR_CODE register to get more information. (event interrupt)",
+      "irq": {
+        "kind": "event",
+        "state": {
+          "register": "INTR_STATE",
+          "lsb": 3
+        },
+        "enable": {
+          "register": "INTR_ENABLE",
+          "lsb": 3
+        },
+        "test": {
+          "register": "INTR_TEST",
+          "lsb": 3
+        }
+      }
     },
     {
       "name": "alerts",

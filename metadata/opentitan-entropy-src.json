@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-19T06:12:08Z",
-  "updated": "2026-12-06T22:09:23Z",
+  "updated": "2026-12-07T03:16:41Z",
   "source": {
     "type": "git",
     "url": "https://github.com/lowRISC/opentitan",
@@ -71,7 +71,22 @@
       "protocol": "level",
       "port": "intr_es_entropy_valid_o",
       "width": 1,
-      "description": "Asserted when entropy source bits are available for firmware for consumption via !!ENTROPY_DATA register as indicated in the !!ENTROPY_DATA_VALID register. (event interrupt)"
+      "description": "Asserted when entropy source bits are available for firmware for consumption via !!ENTROPY_DATA register as indicated in the !!ENTROPY_DATA_VALID register. (event interrupt)",
+      "irq": {
+        "kind": "event",
+        "state": {
+          "register": "INTR_STATE",
+          "lsb": 0
+        },
+        "enable": {
+          "register": "INTR_ENABLE",
+          "lsb": 0
+        },
+        "test": {
+          "register": "INTR_TEST",
+          "lsb": 0
+        }
+      }
     },
     {
       "type": "interrupt",
@@ -79,7 +94,22 @@
       "protocol": "level",
       "port": "intr_es_health_test_failed_o",
       "width": 1,
-      "description": "Asserted whenever the main state machine is in the alert state, e.g., due to health tests failing and reaching the threshold value configured in !!ALERT_THRESHOLD. (event interrupt)"
+      "description": "Asserted whenever the main state machine is in the alert state, e.g., due to health tests failing and reaching the threshold value configured in !!ALERT_THRESHOLD. (event interrupt)",
+      "irq": {
+        "kind": "event",
+        "state": {
+          "register": "INTR_STATE",
+          "lsb": 1
+        },
+        "enable": {
+          "register": "INTR_ENABLE",
+          "lsb": 1
+        },
+        "test": {
+          "register": "INTR_TEST",
+          "lsb": 1
+        }
+      }
     },
     {
       "type": "interrupt",
@@ -87,7 +117,22 @@
       "protocol": "level",
       "port": "intr_es_observe_fifo_ready_o",
       "width": 1,
-      "description": "Asserted when the observe FIFO has filled to the configured threshold level (see !!OBSERVE_FIFO_THRESH). (event interrupt)"
+      "description": "Asserted when the observe FIFO has filled to the configured threshold level (see !!OBSERVE_FIFO_THRESH). (event interrupt)",
+      "irq": {
+        "kind": "event",
+        "state": {
+          "register": "INTR_STATE",
+          "lsb": 2
+        },
+        "enable": {
+          "register": "INTR_ENABLE",
+          "lsb": 2
+        },
+        "test": {
+          "register": "INTR_TEST",
+          "lsb": 2
+        }
+      }
     },
     {
       "type": "interrupt",
@@ -95,7 +140,22 @@
       "protocol": "level",
       "port": "intr_es_fatal_err_o",
       "width": 1,
-      "description": "Asserted when an fatal error condition is met, e.g., upon FIFO errors, or if an illegal state machine state is reached. (event interrupt)"
+      "description": "Asserted when an fatal error condition is met, e.g., upon FIFO errors, or if an illegal state machine state is reached. (event interrupt)",
+      "irq": {
+        "kind": "event",
+        "state": {
+          "register": "INTR_STATE",
+          "lsb": 3
+        },
+        "enable": {
+          "register": "INTR_ENABLE",
+          "lsb": 3
+        },
+        "test": {
+          "register": "INTR_TEST",
+          "lsb": 3
+        }
+      }
     },
     {
       "name": "alerts",

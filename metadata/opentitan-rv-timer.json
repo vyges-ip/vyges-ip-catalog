@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-19T06:12:43Z",
-  "updated": "2026-12-06T22:09:23Z",
+  "updated": "2026-12-07T03:21:36Z",
   "source": {
     "type": "git",
     "url": "https://github.com/lowRISC/opentitan",
@@ -108,7 +108,22 @@
       "protocol": "level",
       "port": "intr_timer_expired_hart0_timer0_o",
       "width": 1,
-      "description": "raised if hart0's timer0 expired (mtime >= mtimecmp) (event interrupt)"
+      "description": "raised if hart0's timer0 expired (mtime >= mtimecmp) (event interrupt)",
+      "irq": {
+        "kind": "event",
+        "state": {
+          "register": "INTR_STATE0",
+          "lsb": 0
+        },
+        "enable": {
+          "register": "INTR_ENABLE0",
+          "lsb": 0
+        },
+        "test": {
+          "register": "INTR_TEST0",
+          "lsb": 0
+        }
+      }
     }
   ],
   "parameters": [
