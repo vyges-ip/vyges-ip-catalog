@@ -1,11 +1,11 @@
 {
   "schema": "vyges-ip-catalog/index-v1",
-  "generated_at": "2026-12-10T21:55:16+00:00",
-  "generated_sha": "c106dbc5addc3c9f5d096063caca61e311994cb9",
+  "generated_at": "2026-12-11T13:29:26+00:00",
+  "generated_sha": "1f888ec9505d6c82ac8bedaf30ae5edd2e50401d",
   "repo": "vyges-ip/vyges-ip-catalog",
   "org": "vyges-ip",
-  "repo_count": 170,
-  "with_metadata": 159,
+  "repo_count": 172,
+  "with_metadata": 161,
   "without_metadata": 8,
   "ips": [
     {
@@ -1901,6 +1901,38 @@
       }
     },
     {
+      "repo": "vyges-ip/egorxe-gf180mcu-re-efuse",
+      "name": "egorxe-gf180mcu-re-efuse",
+      "version": "0.1.0",
+      "content_hash": "30d15d91ac30275164e455a463319724089de4013133eda80946f960997a6a73",
+      "default_branch": "main",
+      "metadata_path": "metadata/egorxe-gf180mcu-re-efuse.json",
+      "manifest_url": "https://raw.githubusercontent.com/vyges-ip/egorxe-gf180mcu-re-efuse/main/vyges-metadata.json",
+      "search": {
+        "category": null,
+        "subcategories": [
+          {
+            "main_category": "Memory Subsystems",
+            "sub_category": "OTP / eFuse"
+          }
+        ],
+        "keywords": [
+          {
+            "main_category": "Memory Subsystems",
+            "sub_category": "OTP / eFuse"
+          }
+        ],
+        "design_type": [
+          "hard-ip",
+          "memory",
+          "mixed-signal"
+        ],
+        "maturity": "experimental",
+        "license": "Apache-2.0",
+        "summary": "Precompiled one-time-programmable eFuse memory macros for the gf180mcuD open PDK (poly eFuse device from gf180mcu_fd_pr, sense amplifier and programming switch "
+      }
+    },
+    {
       "repo": "vyges-ip/fast-fourier-transform-ip",
       "name": "fast-fourier-transform-ip",
       "version": "1.1.0",
@@ -2146,6 +2178,37 @@
       }
     },
     {
+      "repo": "vyges-ip/mferuscomelo-tt-trng",
+      "name": "mferuscomelo-tt-trng",
+      "version": "0.1.0",
+      "content_hash": "05bf1f209eb58f43a735ceca73b905f2deba47abbda75e2a7f53a9aa96463bee",
+      "default_branch": "main",
+      "metadata_path": "metadata/mferuscomelo-tt-trng.json",
+      "manifest_url": "https://raw.githubusercontent.com/vyges-ip/mferuscomelo-tt-trng/main/vyges-metadata.json",
+      "search": {
+        "category": null,
+        "subcategories": [
+          {
+            "main_category": "Security IP",
+            "sub_category": "TRNG / noise source"
+          }
+        ],
+        "keywords": [
+          {
+            "main_category": "Security IP",
+            "sub_category": "TRNG / noise source"
+          }
+        ],
+        "design_type": [
+          "digital",
+          "crypto"
+        ],
+        "maturity": "experimental",
+        "license": "Apache-2.0",
+        "summary": "Ring-oscillator true random number generator for sky130A (Tiny Tapeout 1x1 tile project, never submitted to a shuttle, NOT silicon-proven). Eight free-running r"
+      }
+    },
+    {
       "repo": "vyges-ip/michaelbell-tinyqv",
       "name": "michaelbell-tinyqv",
       "version": "0.1.0",
@@ -2330,7 +2393,7 @@
       "repo": "vyges-ip/opentitan-aes",
       "name": "opentitan-aes",
       "version": "0.1.0",
-      "content_hash": "c8fa2ee45fb0cf076a27fdc0ac72a514569f741aef7b8d6b5f46a5929adc37e2",
+      "content_hash": "68d1f692441a9dd88335c5d2774225f38ee638de269ed00e4bda2233a40a8301",
       "default_branch": "main",
       "metadata_path": "metadata/opentitan-aes.json",
       "manifest_url": "https://raw.githubusercontent.com/vyges-ip/opentitan-aes/main/vyges-metadata.json",
@@ -2360,7 +2423,7 @@
       "repo": "vyges-ip/opentitan-aon-timer",
       "name": "opentitan-aon-timer",
       "version": "0.1.0",
-      "content_hash": "2e76306b6fc92079cf84bee0ec6d5324037044657287d1b1001762f617f7f163",
+      "content_hash": "edd7867ff3fd2710458bad6fca465b36213d1b52c63fa4db94b70a69a9e773d3",
       "default_branch": "main",
       "metadata_path": "metadata/opentitan-aon-timer.json",
       "manifest_url": "https://raw.githubusercontent.com/vyges-ip/opentitan-aon-timer/main/vyges-metadata.json",
@@ -2420,7 +2483,7 @@
       "repo": "vyges-ip/opentitan-csrng",
       "name": "opentitan-csrng",
       "version": "0.1.0",
-      "content_hash": "a3366b25dd2ec92836e6eb7ac6a18f622b0e06a04f59bb374bb13a5f29a1e0b9",
+      "content_hash": "7d6d41b5efa452a1489e8f4cfbee94e0c7c38c00ab88dff9f2f3e1848d41425f",
       "default_branch": "main",
       "metadata_path": "metadata/opentitan-csrng.json",
       "manifest_url": "https://raw.githubusercontent.com/vyges-ip/opentitan-csrng/main/vyges-metadata.json",
@@ -2480,7 +2543,7 @@
       "repo": "vyges-ip/opentitan-edn",
       "name": "opentitan-edn",
       "version": "0.1.0",
-      "content_hash": "62aa946af3bb93068fec9e65a5b0aece9202a3251c8c4fa6b5f14f717cf715b6",
+      "content_hash": "e1b821bf471d9fae620c11b97503c41001f35e1a22be9de9a9a4d52da4fdc350",
       "default_branch": "main",
       "metadata_path": "metadata/opentitan-edn.json",
       "manifest_url": "https://raw.githubusercontent.com/vyges-ip/opentitan-edn/main/vyges-metadata.json",
@@ -2510,7 +2573,7 @@
       "repo": "vyges-ip/opentitan-entropy-src",
       "name": "opentitan-entropy-src",
       "version": "0.1.0",
-      "content_hash": "aa3402839ca4de173bbb1b7f138d6e8823b4adacde11e23ec897ec9a7546e5b5",
+      "content_hash": "ceeadc7967596a4ba2fba3b6ba826572832e0116aac4dbc8b4d211985cce8395",
       "default_branch": "main",
       "metadata_path": "metadata/opentitan-entropy-src.json",
       "manifest_url": "https://raw.githubusercontent.com/vyges-ip/opentitan-entropy-src/main/vyges-metadata.json",
@@ -2570,7 +2633,7 @@
       "repo": "vyges-ip/opentitan-hmac",
       "name": "opentitan-hmac",
       "version": "0.1.0",
-      "content_hash": "9662d9f2febad6985cad6381a26d0910fee25941117974ea6855d462802bd7de",
+      "content_hash": "76e8978b96967fefee3f82644b36ea5e36144edae003e52f870afb970b6c8e2a",
       "default_branch": "main",
       "metadata_path": "metadata/opentitan-hmac.json",
       "manifest_url": "https://raw.githubusercontent.com/vyges-ip/opentitan-hmac/main/vyges-metadata.json",
@@ -2690,7 +2753,7 @@
       "repo": "vyges-ip/opentitan-kmac",
       "name": "opentitan-kmac",
       "version": "0.1.0",
-      "content_hash": "d66eb8e2a77be4d994ef0d0ed4ee0c160f444f7c37bdefe658d1f14433a5426f",
+      "content_hash": "d32a8aa1e7d75eedefbfc6448fec180dfd768641043db23fa5133677c4dff68d",
       "default_branch": "main",
       "metadata_path": "metadata/opentitan-kmac.json",
       "manifest_url": "https://raw.githubusercontent.com/vyges-ip/opentitan-kmac/main/vyges-metadata.json",
@@ -3140,7 +3203,7 @@
       "repo": "vyges-ip/opentitan-rv-core-ibex",
       "name": "opentitan-rv-core-ibex",
       "version": "0.1.0",
-      "content_hash": "630b90ad6cc31ee1ebe487959e2c8ac67e4396d13cc9499dcbd10c03dc9e65dd",
+      "content_hash": "a9b5081c405457e000dbf270d8407c00d7155be9c9897590d872b89b0e0a7f71",
       "default_branch": "main",
       "metadata_path": "metadata/opentitan-rv-core-ibex.json",
       "manifest_url": "https://raw.githubusercontent.com/vyges-ip/opentitan-rv-core-ibex/main/vyges-metadata.json",
@@ -3200,7 +3263,7 @@
       "repo": "vyges-ip/opentitan-rv-timer",
       "name": "opentitan-rv-timer",
       "version": "0.1.0",
-      "content_hash": "52e9e14a6712425c87dba8b1496064da3b418af1b6eaf2fb333de286c7b09519",
+      "content_hash": "f07565ace84c61829b7a24c1cfb9c445b65d58d0173ee381e45a639988a2a1b5",
       "default_branch": "main",
       "metadata_path": "metadata/opentitan-rv-timer.json",
       "manifest_url": "https://raw.githubusercontent.com/vyges-ip/opentitan-rv-timer/main/vyges-metadata.json",
@@ -3290,7 +3353,7 @@
       "repo": "vyges-ip/opentitan-spi-host",
       "name": "opentitan-spi-host",
       "version": "0.1.0",
-      "content_hash": "2d3e651a1501e74d97ecfd3a28ed4b17c31fd3b603daf7b3846684bc2400d960",
+      "content_hash": "18ddf72a328364b9059014c419a8cee06ed583340e6b809522b8d80fb101a0ab",
       "default_branch": "main",
       "metadata_path": "metadata/opentitan-spi-host.json",
       "manifest_url": "https://raw.githubusercontent.com/vyges-ip/opentitan-spi-host/main/vyges-metadata.json",
@@ -3410,7 +3473,7 @@
       "repo": "vyges-ip/opentitan-uart",
       "name": "opentitan-uart",
       "version": "0.1.0",
-      "content_hash": "09a181eea4789e4c6496fdbba9db5648729c4d44b8314cc79f2c89ec0bdb6991",
+      "content_hash": "e6b56e13c7087e25c7b5dba2402415d8bdcdecdbbd82a547fa0e81157dbdac7b",
       "default_branch": "main",
       "metadata_path": "metadata/opentitan-uart.json",
       "manifest_url": "https://raw.githubusercontent.com/vyges-ip/opentitan-uart/main/vyges-metadata.json",
@@ -4694,8 +4757,8 @@
     {
       "repo": "vyges-ip/vyges-rv-plic-lite",
       "name": "vyges-rv-plic-lite",
-      "version": "0.1.0",
-      "content_hash": "90e7d4ff99a0ed2542440af3b93eb965a3d305ee7bce31eb847a76ece73939b4",
+      "version": "0.2.0",
+      "content_hash": "fb16050cc1771c9705cdfe904f00366f8d905b197a4e7ab350d552965ac2634e",
       "default_branch": "main",
       "metadata_path": "metadata/vyges-rv-plic-lite.json",
       "manifest_url": "https://raw.githubusercontent.com/vyges-ip/vyges-rv-plic-lite/main/vyges-metadata.json",
@@ -4718,7 +4781,7 @@
         ],
         "maturity": "rtl_verified",
         "license": "Apache-2.0",
-        "summary": "Lightweight RISC-V Platform-Level Interrupt Controller (PLIC) with a native TL-UL slave interface, supporting up to 32 interrupt sources and a single hart targe"
+        "summary": "Lightweight RISC-V Platform-Level Interrupt Controller (PLIC) with a native TL-UL slave interface, supporting up to 64 interrupt sources and a single hart targe"
       }
     },
     {

@@ -1,0 +1,217 @@
+{
+  "$schema": "https://vyges.com/schema/v1/vyges-metadata.schema.json",
+  "x-version": "1.0.0",
+  "name": "mferuscomelo-tt-trng",
+  "version": "0.1.0",
+  "description": "Ring-oscillator true random number generator for sky130A (Tiny Tapeout 1x1 tile project, never submitted to a shuttle, NOT silicon-proven). Eight free-running rings of 5, 7, 11, 13, 17, 19, 23 and 29 stages, each one sky130_fd_sc_hd__nand2_1 enable gate plus sky130_fd_sc_hd__inv_1 cells instantiated by name with keep attributes; outputs XORed (or one selected), two-flop synchronised and decimated to one sample per 16/64/256/1024 clocks. The raw sampled stream is exposed unwhitened (WHITEN=0), with NIST SP 800-90B Repetition Count (cutoff 41) and Adaptive Proportion (793 of 1024) tests on it; optional XOR-decimation plus von Neumann debiasing, a known-answer LFSR test mode, 4-byte FIFO and SPI readout. No entropy measurement exists: the upstream cutoffs assume 0.5 bit per sample. For OpenTitan entropy_src only ring_osc and entropy_sampler are needed (entropy_src runs its own health tests and conditioner). Interfaces taken from the elaborated top tt_um_mferuscomelo_trng at the pinned commit.",
+  "license": "Apache-2.0",
+  "maturity": "experimental",
+  "target": [
+    "asic"
+  ],
+  "design_type": [
+    "digital",
+    "crypto"
+  ],
+  "created": "2026-12-11T06:04:05Z",
+  "updated": "2026-12-11T06:04:05Z",
+  "source": {
+    "type": "git",
+    "url": "https://github.com/mferuscomelo/tt-trng",
+    "commit": "330f4bdbaeb3142462d105ad36957a3940df599f",
+    "ip_path": ".",
+    "private": false,
+    "containsEncryptedPayload": false,
+    "indexing": true,
+    "rtl_files": [
+      "rtl/project.v",
+      "rtl/ring_osc.v",
+      "rtl/source_select.v",
+      "rtl/entropy_sampler.v",
+      "rtl/whiten.v",
+      "rtl/lfsr_test.v",
+      "rtl/byte_packer.v",
+      "rtl/fifo.v",
+      "rtl/spi_peripheral.v",
+      "rtl/health.v",
+      "rtl/ro_divider.v"
+    ]
+  },
+  "maintainers": [
+    {
+      "name": "Milan Ferus-Comelo",
+      "url": "https://github.com/mferuscomelo",
+      "github": "mferuscomelo"
+    },
+    {
+      "name": "Vyges",
+      "url": "https://vyges.com/contact",
+      "github": "vyges"
+    }
+  ],
+  "interfaces": [
+    {
+      "type": "clock",
+      "direction": "input",
+      "protocol": "standard",
+      "port": "clk",
+      "width": 1,
+      "description": "System clock (50 MHz in the upstream design); samples the rings"
+    },
+    {
+      "type": "reset",
+      "direction": "input",
+      "protocol": "standard",
+      "port": "rst_n",
+      "width": 1,
+      "description": "Active-low reset; also stops the rings"
+    },
+    {
+      "type": "control",
+      "direction": "input",
+      "protocol": "standard",
+      "port": "ena",
+      "width": 1,
+      "description": "Tiny Tapeout design enable; gates the rings with rst_n and RO_EN"
+    },
+    {
+      "type": "control",
+      "direction": "input",
+      "protocol": "standard",
+      "port": "ui_in",
+      "width": 8,
+      "description": "Config: [0] RO_EN, [1] WHITEN, [2] TEST (known-answer LFSR), [4:3] SAMPLE_DIV, [5] SINGLE_RO, [7:6] DECIM. Any change flushes partial data."
+    },
+    {
+      "type": "status",
+      "direction": "output",
+      "protocol": "standard",
+      "port": "uo_out",
+      "width": 8,
+      "description": "Status: [0] FIFO_READY, [1] HEALTH_FAIL (sticky), [2] UNDERRUN, [3] last raw sampled bit, [4] raw sample strobe, [5] selected ring divided by 64, [6] OVERFLOW, [7] 0"
+    },
+    {
+      "type": "io",
+      "direction": "input",
+      "protocol": "standard",
+      "port": "uio_in",
+      "width": 8,
+      "description": "[0] SPI CS_N, [1] MOSI (unused), [3] SPI SCK (<= clk/8), [6:4] RO_SEL, [7] DIV_EN"
+    },
+    {
+      "type": "io",
+      "direction": "output",
+      "protocol": "standard",
+      "port": "uio_out",
+      "width": 8,
+      "description": "[2] SPI MISO; others 0"
+    },
+    {
+      "type": "io",
+      "direction": "output",
+      "protocol": "standard",
+      "port": "uio_oe",
+      "width": 8,
+      "description": "Output enables: [2] MISO while CS_N low; others 0"
+    },
+    {
+      "type": "rng",
+      "direction": "output",
+      "protocol": "standard",
+      "port": "raw_bit/raw_valid (entropy_sampler)",
+      "width": 1,
+      "description": "Internal raw noise tap: entropy_sampler.raw_bit with one-clock raw_valid strobe; the point an OpenTitan entropy_src adapter would use"
+    }
+  ],
+  "categories": [
+    {
+      "main_category": "Security IP",
+      "sub_category": "TRNG / noise source"
+    }
+  ],
+  "keywords": [
+    "trng",
+    "entropy",
+    "ring-oscillator",
+    "noise-source",
+    "sp800-90b",
+    "sky130",
+    "root-of-trust",
+    "tiny-tapeout"
+  ],
+  "branding": {
+    "provider": "mferuscomelo",
+    "display_name": "Ring Oscillator TRNG (Tiny Tapeout)"
+  },
+  "test": {
+    "status": "pending",
+    "coverage": "none",
+    "notes": "2026-12-11 (Vyges): elaborates with iverilog -DSIM (top tt_um_mferuscomelo_trng); yosys synth against sky130_fd_sc_hd tt_025C_1v80 keeps all 8 nand2_1 and 116 inv_1 ring cells (= sum of STAGES-1), about 7,600 um2 of cells before placement. Upstream cocotb tests not re-run here. No silicon, no entropy assessment."
+  },
+  "trust": {
+    "verification_level": "unverified",
+    "tapeout_count": 0,
+    "fpga_validated": false,
+    "maintained": true,
+    "last_activity": "2026-10-17T12:26:37Z"
+  },
+  "meta": {
+    "template": {
+      "generator": "onboard_ip.py",
+      "template_version": "1.0.0",
+      "generated_at": "2026-12-11T06:04:05Z"
+    },
+    "schema": {
+      "version": "1.0.0"
+    }
+  },
+  "top_module": "tt_um_mferuscomelo_trng",
+  "delivery_pattern": "rtl_synthesizable",
+  "target_pdks": [
+    "sky130A"
+  ],
+  "parameters": [
+    {
+      "name": "STAGES",
+      "module": "ring_osc",
+      "default": 5,
+      "description": "Ring length, odd; one NAND2 plus STAGES-1 inverters",
+      "type": "int"
+    },
+    {
+      "name": "N_RO",
+      "module": "entropy_sampler",
+      "default": 8,
+      "description": "Number of rings sampled",
+      "type": "int"
+    }
+  ],
+  "filesets": {
+    "rtl": {
+      "type": "rtl",
+      "files": [
+        "rtl/project.v",
+        "rtl/ring_osc.v",
+        "rtl/source_select.v",
+        "rtl/entropy_sampler.v",
+        "rtl/whiten.v",
+        "rtl/lfsr_test.v",
+        "rtl/byte_packer.v",
+        "rtl/fifo.v",
+        "rtl/spi_peripheral.v",
+        "rtl/health.v",
+        "rtl/ro_divider.v"
+      ],
+      "description": "Synthesis: ring_osc instantiates sky130_fd_sc_hd cells; the flow must keep them (dont_touch) and allow the combinational loops"
+    },
+    "sim": {
+      "type": "sim",
+      "files": [
+        "tb/tb.v",
+        "tb/test.py",
+        "tb/gl_ring_cells.v"
+      ],
+      "description": "cocotb testbench; define SIM for RTL simulation (rings replaced by random bits); gl_ring_cells.v gives ring cells a 1 ns delay for gate-level runs"
+    }
+  }
+}

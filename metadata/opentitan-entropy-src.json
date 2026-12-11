@@ -2084,5 +2084,15 @@
       ]
     }
   },
-  "top_module": "entropy_src"
+  "top_module": "entropy_src",
+  "clock_domains": [
+    {
+      "name": "clk_i",
+      "clock": "clk_i",
+      "reset": "rst_ni",
+      "reset_polarity": "active_low",
+      "reset_style": "asynchronous",
+      "primary": true
+    }
+  ]
 }

@@ -1,10 +1,10 @@
 {
   "scorer_ref": "v1",
-  "ip_count": 159,
+  "ip_count": 161,
   "aggregate": 86,
   "tiers": {
     "Good": 128,
-    "Medium": 23,
+    "Medium": 25,
     "High-risk": 8
   },
   "ips": [
@@ -2147,6 +2147,24 @@
       ]
     },
     {
+      "ip": "mferuscomelo-tt-trng",
+      "score": 75,
+      "tier": "Medium",
+      "breakdown": {
+        "identity": 20,
+        "interfaces": 15,
+        "parameters": 10,
+        "implementation": 10,
+        "verification": 10,
+        "provenance": 10
+      },
+      "gaps": [
+        "interfaces: interfaces[].type=bus",
+        "implementation: asic{} or fpga{}",
+        "verification: test.testbenches"
+      ]
+    },
+    {
       "ip": "opentitan-prim-xilinx",
       "score": 75,
       "tier": "Medium",
@@ -2162,6 +2180,25 @@
         "interfaces: interfaces[].type=clock",
         "interfaces: interfaces[].type=reset",
         "interfaces: interfaces[].type=bus",
+        "verification: test.testbenches"
+      ]
+    },
+    {
+      "ip": "egorxe-gf180mcu-re-efuse",
+      "score": 73,
+      "tier": "Medium",
+      "breakdown": {
+        "identity": 20,
+        "interfaces": 23,
+        "parameters": 0,
+        "implementation": 10,
+        "verification": 10,
+        "provenance": 10
+      },
+      "gaps": [
+        "interfaces: interfaces[].bus.signals",
+        "parameters: parameters (none declared)",
+        "implementation: asic{} or fpga{}",
         "verification: test.testbenches"
       ]
     },

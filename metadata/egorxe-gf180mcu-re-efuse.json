@@ -1,0 +1,177 @@
+{
+  "$schema": "https://vyges.com/schema/v1/vyges-metadata.schema.json",
+  "x-version": "1.0.0",
+  "name": "egorxe-gf180mcu-re-efuse",
+  "version": "0.1.0",
+  "description": "Precompiled one-time-programmable eFuse memory macros for the gf180mcuD open PDK (poly eFuse device from gf180mcu_fd_pr, sense amplifier and programming switch per bit), produced by the open-source GF180MCU eFuse compiler. Seven macros: Wishbone 1024x32, 64x32, 128x8, 32x8; SPI EEPROM-like 256x8; asynchronous latch-on-reset 1x8; bare native-interface array 64x32. Each ships GDS, abstract LEF, Liberty (9 corners, 4.5-5.5 V), gate-level netlist and SPICE where available; the bare arrays ship a behavioural Verilog model. Single VDD of about 5 V for read and program (programming fails at 3.3 V per the author's silicon report). One test chip with these macros was measured on a gf180 community shuttle: all blocks except SPI worked at 5 V; no characterisation data (yield, retention, resistance distribution) is published. Interfaces and sizes in this file are taken from the LEF and the gate-level netlists at the pinned commit.",
+  "license": "Apache-2.0",
+  "maturity": "experimental",
+  "target": [
+    "asic"
+  ],
+  "design_type": [
+    "hard-ip",
+    "memory",
+    "mixed-signal"
+  ],
+  "created": "2026-12-11T06:04:05Z",
+  "updated": "2026-12-11T06:04:05Z",
+  "source": {
+    "type": "git",
+    "url": "https://github.com/egorxe/gf180mcu_re_efuse",
+    "commit": "9941e38e7670a12f3f3a744bea4f9d2f04e6a669",
+    "ip_path": ".",
+    "private": false,
+    "containsEncryptedPayload": false,
+    "indexing": true,
+    "rtl_files": [
+      "rtl/nl",
+      "rtl/pnl",
+      "rtl/sim",
+      "gds",
+      "lef",
+      "lib",
+      "spice"
+    ]
+  },
+  "maintainers": [
+    {
+      "name": "egorxe",
+      "url": "https://github.com/egorxe",
+      "github": "egorxe"
+    },
+    {
+      "name": "Vyges",
+      "url": "https://vyges.com/contact",
+      "github": "vyges"
+    }
+  ],
+  "interfaces": [
+    {
+      "type": "clock",
+      "direction": "input",
+      "protocol": "standard",
+      "port": "wb_clk_i",
+      "width": 1,
+      "description": "Wishbone clock, max 33 MHz"
+    },
+    {
+      "type": "reset",
+      "direction": "input",
+      "protocol": "standard",
+      "port": "wb_rst_i",
+      "width": 1,
+      "description": "Wishbone reset, active high"
+    },
+    {
+      "type": "bus",
+      "direction": "slave",
+      "protocol": "Wishbone-classic",
+      "port": "wb",
+      "width": 32,
+      "description": "Wishbone classic slave, per-word addressing: wb_stb_i, wb_cyc_i, wb_we_i, wb_adr_i[9:0], wb_dat_i[31:0], wb_sel_i[3:0], wb_dat_o[31:0], wb_ack_o (1024x32 macro; 64x32: adr[5:0]; 128x8: adr[6:0], dat[7:0], sel[0]; 32x8: adr[4:0], dat[7:0], sel[0])"
+    },
+    {
+      "type": "control",
+      "direction": "input",
+      "protocol": "standard",
+      "port": "write_enable_i",
+      "width": 1,
+      "description": "Asynchronous active-high programming enable; upstream recommends tying it to the active-low power-on reset so fuses cannot be blown during power-up"
+    },
+    {
+      "type": "power",
+      "direction": "inout",
+      "port": "VDD",
+      "width": 1,
+      "description": "Supply, about 5 V (Liberty corners 4.5/5.0/5.5 V); used for read and for programming. Metal4 pins."
+    },
+    {
+      "type": "ground",
+      "direction": "inout",
+      "port": "VSS",
+      "width": 1,
+      "description": "Ground. Metal4 pins."
+    }
+  ],
+  "categories": [
+    {
+      "main_category": "Memory Subsystems",
+      "sub_category": "OTP / eFuse"
+    }
+  ],
+  "keywords": [
+    "efuse",
+    "otp",
+    "one-time-programmable",
+    "non-volatile",
+    "gf180mcu",
+    "hard-macro",
+    "root-of-trust"
+  ],
+  "branding": {
+    "provider": "egorxe",
+    "display_name": "egorxe-gf180mcu-re-efuse"
+  },
+  "test": {
+    "status": "pending",
+    "coverage": "none",
+    "notes": "2026-12-11 (Vyges): all seven gate-level netlists and the bare-array models elaborate with iverilog against gf180mcu_fd_sc_mcu7t5v0; all GDS and LEF open in KLayout 0.30.4 (efuse_array_64x32.gds carries three unused efuse_cell top cells beside the array cell). Note: verilog/nl also has efuse_wb_mem_512x32 with no GDS/LEF."
+  },
+  "trust": {
+    "verification_level": "unverified",
+    "tapeout_count": 1,
+    "fpga_validated": false,
+    "maintained": true,
+    "last_activity": "2026-04-22T21:08:28Z"
+  },
+  "meta": {
+    "template": {
+      "generator": "onboard_ip.py",
+      "template_version": "1.0.0",
+      "generated_at": "2026-12-11T06:04:05Z"
+    },
+    "schema": {
+      "version": "1.0.0"
+    }
+  },
+  "top_module": "efuse_wb_mem_1024x32",
+  "delivery_pattern": "pre_hardened_macro",
+  "target_pdks": [
+    "gf180mcuD"
+  ],
+  "hardened_artifacts": {
+    "gds": "gds/efuse_wb_mem_1024x32.gds",
+    "lef": "lef/efuse_wb_mem_1024x32.lef",
+    "lib_corners": {
+      "tt_5v00_25C": "lib/efuse_wb_mem_1024x32__nom_tt_025C_5v00.lib",
+      "ss_4v50_125C": "lib/efuse_wb_mem_1024x32__nom_ss_125C_4v50.lib",
+      "ff_5v50_n40C": "lib/efuse_wb_mem_1024x32__nom_ff_n40C_5v50.lib"
+    },
+    "power_pins": {
+      "pwr": "VDD",
+      "gnd": "VSS"
+    }
+  },
+  "filesets": {
+    "gate": {
+      "type": "gate",
+      "files": [
+        "rtl/nl/efuse_wb_mem_1024x32.nl.v",
+        "rtl/sim/efuse_array_64x32.v"
+      ],
+      "description": "Gate-level netlist (gf180mcu_fd_sc_mcu7t5v0 cells) plus the behavioural eFuse array model; elaborates with the PDK cell models (iverilog, 2026-12-11)"
+    },
+    "sim": {
+      "type": "sim",
+      "files": [
+        "rtl/sim/efuse_array_32x8.v",
+        "rtl/sim/efuse_array_64x8.v",
+        "rtl/sim/efuse_array_64x32.v",
+        "rtl/sim/efuse_async_array_1x8.v",
+        "rtl/sim/efuse_async_mem_1x8.v"
+      ],
+      "description": "Behavioural models of the bare arrays (timing assertions: preset >= 5 ns, sense >= 10 ns, program >= 1 us). Simulation only, not synthesizable."
+    }
+  }
+}
