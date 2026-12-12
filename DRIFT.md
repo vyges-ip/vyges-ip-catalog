@@ -1,10 +1,10 @@
 # Metadata schema drift report
 
-- **Generated:** 2026-12-11T15:35:05+00:00
+- **Generated:** 2026-12-12T09:51:15+00:00
 - **Schema:** bundled Vyges metadata schema (vendored at `schema/vyges-metadata.schema.json`)
-- **Total IP metadata files:** 161
-- **Failing schema validation:** 56/161
-- **Passing:** 105/161
+- **Total IP metadata files:** 162
+- **Failing schema validation:** 57/162
+- **Passing:** 105/162
 
 > Report-only. This check never fails the build; it is a periodic drift signal.
 
@@ -14,7 +14,7 @@
 | --- | ---: |
 | additional_property | 753 |
 | enum_violation | 112 |
-| pattern_violation | 30 |
+| pattern_violation | 31 |
 | unknown_top_level_property | 17 |
 | type_violation | 7 |
 | missing_required | 4 |
@@ -72,6 +72,7 @@
 | `opentitan-prim-generic.json` | 1 |
 | `opentitan-prim-xilinx-ultrascale.json` | 1 |
 | `opentitan-prim.json` | 1 |
+| `opentitan-pulp-riscv-dbg.json` | 1 |
 | `opentitan-rv-core-ibex.json` | 1 |
 | `opentitan-rv-dm.json` | 1 |
 | `opentitan-soc-dbg-ctrl.json` | 1 |
@@ -1142,6 +1143,10 @@
 - [<root>] 'filesets' does not match any of the regexes: '^(architecture|artifacts|trust)$', '^\\$schema$', '^_', '^upstream$'
 
 ### `opentitan-prim.json` (1)
+
+- [<root>] 'filesets' does not match any of the regexes: '^(architecture|artifacts|trust)$', '^\\$schema$', '^_', '^upstream$'
+
+### `opentitan-pulp-riscv-dbg.json` (1)
 
 - [<root>] 'filesets' does not match any of the regexes: '^(architecture|artifacts|trust)$', '^\\$schema$', '^_', '^upstream$'
 
