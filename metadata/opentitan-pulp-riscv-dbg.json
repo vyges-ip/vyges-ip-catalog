@@ -1,0 +1,166 @@
+{
+  "$schema": "https://vyges.com/schema/v1/vyges-metadata.schema.json",
+  "name": "opentitan-pulp-riscv-dbg",
+  "x-version": "1.0.0",
+  "version": "0.1.0",
+  "description": "The PULP RISC-V debug module (riscv-dbg) as OpenTitan vendors it at 94d452a8: upstream riscv-dbg at 2bc55e1e with OpenTitan's patches (hw/vendor/patches/pulp_riscv_dbg), under hw/vendor/pulp_riscv_dbg. OpenTitan's rv_dm and lc_ctrl use it: rv_dm for the debug module, lc_ctrl for its JTAG TAP (dmi_jtag) and the dm package types.",
+  "license": "SHL-0.51",
+  "maturity": "draft",
+  "target": [
+    "asic",
+    "fpga"
+  ],
+  "design_type": [
+    "digital"
+  ],
+  "top_module": "dm_top",
+  "created": "2026-12-11T22:17:52Z",
+  "updated": "2026-12-11T22:19:52Z",
+  "parameters": [
+    {
+      "name": "ADDR_WIDTH",
+      "type": "int"
+    },
+    {
+      "name": "AW",
+      "type": "int"
+    },
+    {
+      "name": "BusWidth",
+      "type": "int"
+    },
+    {
+      "name": "CheriotSupport",
+      "type": "int"
+    },
+    {
+      "name": "DmBaseAddress",
+      "type": "int"
+    },
+    {
+      "name": "IdcodeValue",
+      "type": "int"
+    },
+    {
+      "name": "IrLength",
+      "type": "int"
+    },
+    {
+      "name": "NrHarts",
+      "type": "int"
+    },
+    {
+      "name": "NumDmiWordAbits",
+      "type": "int"
+    },
+    {
+      "name": "REQ_MAX_WAIT_CYCLES",
+      "type": "int"
+    },
+    {
+      "name": "REQ_MIN_WAIT_CYCLES",
+      "type": "int"
+    },
+    {
+      "name": "RSP_MAX_WAIT_CYCLES",
+      "type": "int"
+    },
+    {
+      "name": "RSP_MIN_WAIT_CYCLES",
+      "type": "int"
+    },
+    {
+      "name": "ReadByteEnable",
+      "type": "int"
+    },
+    {
+      "name": "SelectableHarts",
+      "type": "int"
+    },
+    {
+      "name": "TA",
+      "type": "int"
+    },
+    {
+      "name": "TT",
+      "type": "int"
+    }
+  ],
+  "interfaces": [
+    {
+      "type": "clock",
+      "signals": [
+        {
+          "name": "clk_i",
+          "direction": "input"
+        }
+      ]
+    },
+    {
+      "type": "reset",
+      "signals": [
+        {
+          "name": "dmi_rst_ni",
+          "direction": "input"
+        },
+        {
+          "name": "ndmreset_ack_i",
+          "direction": "input"
+        },
+        {
+          "name": "rst_ni",
+          "direction": "input"
+        }
+      ]
+    }
+  ],
+  "filesets": {
+    "pulp-platform:riscv-dbg:0.1": {
+      "type": "rtl",
+      "files": [
+        "pulp_riscv_dbg/debug_rom/debug_rom.sv",
+        "pulp_riscv_dbg/debug_rom/debug_rom_one_scratch.sv",
+        "pulp_riscv_dbg/debug_rom/debug_rom_cheriot.sv",
+        "pulp_riscv_dbg/src/dm_pkg.sv",
+        "pulp_riscv_dbg/src/dm_sba.sv",
+        "pulp_riscv_dbg/src/dm_csrs.sv",
+        "pulp_riscv_dbg/src/dm_mem.sv",
+        "pulp_riscv_dbg/src/dmi_cdc.sv",
+        "pulp_riscv_dbg/src/dmi_jtag.sv",
+        "pulp_riscv_dbg/src/dmi_jtag_tap.sv",
+        "pulp_riscv_dbg/src/dm_top.sv"
+      ],
+      "depends": [
+        "opentitan-prim",
+        "lowrisc:prim:clock_inv"
+      ]
+    }
+  },
+  "dependencies": [
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "rtl"
+    },
+    {
+      "name": "lowrisc:prim:clock_inv",
+      "type": "virtual"
+    }
+  ],
+  "source": {
+    "type": "git",
+    "url": "https://github.com/lowRISC/opentitan",
+    "commit": "94d452a8788c12872b391dbad29c6ee7a1dd631b",
+    "ip_path": "hw/vendor/pulp_riscv_dbg",
+    "private": false,
+    "containsEncryptedPayload": false,
+    "indexing": true
+  },
+  "maintainers": [
+    {
+      "name": "Vyges",
+      "url": "https://vyges.com/contact",
+      "github": "vyges"
+    }
+  ]
+}

@@ -1,10 +1,10 @@
 {
   "scorer_ref": "v1",
-  "ip_count": 161,
+  "ip_count": 162,
   "aggregate": 86,
   "tiers": {
     "Good": 128,
-    "Medium": 25,
+    "Medium": 26,
     "High-risk": 8
   },
   "ips": [
@@ -2555,6 +2555,25 @@
       "gaps": [
         "interfaces: interfaces[].bus.signals",
         "parameters: parameters (none declared)",
+        "implementation: asic{} or fpga{}",
+        "verification: test{}"
+      ]
+    },
+    {
+      "ip": "opentitan-pulp-riscv-dbg",
+      "score": 61,
+      "tier": "Medium",
+      "breakdown": {
+        "identity": 20,
+        "interfaces": 15,
+        "parameters": 6,
+        "implementation": 10,
+        "verification": 0,
+        "provenance": 10
+      },
+      "gaps": [
+        "interfaces: interfaces[].type=bus",
+        "parameters: parameters[].description",
         "implementation: asic{} or fpga{}",
         "verification: test{}"
       ]

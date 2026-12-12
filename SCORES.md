@@ -1,9 +1,9 @@
 # Vyges IP Catalog — Metadata Quality Scores
 
 - **Aggregate:** 86/100
-- **IPs scored:** 161
+- **IPs scored:** 162
 - **Good (≥80):** 128
-- **Medium (60–79):** 25
+- **Medium (60–79):** 26
 - **High-risk (<60):** 8
 - **Scorer:** [vyges/metadata-scorer-action@v1](https://github.com/vyges/metadata-scorer-action/tree/v1)
 
@@ -21,6 +21,7 @@
 | `usb-cdc` | 55 | High-risk | interfaces: interfaces[].type=bus |
 | `hardfloat` | 60 | Medium | interfaces: interfaces (none declared) |
 | `opentitan-racl-ctrl` | 60 | Medium | interfaces: interfaces (none declared) |
+| `opentitan-pulp-riscv-dbg` | 61 | Medium | interfaces: interfaces[].type=bus |
 | `cf-i2c` | 63 | Medium | interfaces: interfaces[].bus.signals |
 | `cf-spi` | 63 | Medium | interfaces: interfaces[].bus.signals |
 | `cf-tmr32` | 63 | Medium | interfaces: interfaces[].bus.signals |
@@ -30,7 +31,6 @@
 | `cf-i2s` | 65 | Medium | parameters: parameters (none declared) |
 | `dpretet-axi-crossbar` | 65 | Medium | interfaces: interfaces[].type=bus |
 | `fesens-opentpu` | 65 | Medium | interfaces: interfaces[].type=bus |
-| `mipi-csi2-rx` | 65 | Medium | interfaces: interfaces[].type=bus |
 
 ## Top 20 (highest scores)
 

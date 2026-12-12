@@ -1,11 +1,11 @@
 {
   "schema": "vyges-ip-catalog/index-v1",
-  "generated_at": "2026-12-11T13:29:26+00:00",
-  "generated_sha": "1f888ec9505d6c82ac8bedaf30ae5edd2e50401d",
+  "generated_at": "2026-12-12T09:07:51+00:00",
+  "generated_sha": "216b54b3abcc4f005ce9a2635c3bee6828a2e28f",
   "repo": "vyges-ip/vyges-ip-catalog",
   "org": "vyges-ip",
-  "repo_count": 172,
-  "with_metadata": 161,
+  "repo_count": 173,
+  "with_metadata": 162,
   "without_metadata": 8,
   "ips": [
     {
@@ -3137,6 +3137,26 @@
         "maturity": "production",
         "license": "Apache-2.0",
         "summary": "A clock division and control module designed for Xilinx Ultrascale FPGAs, supporting configurable division factors and step-down functionality with integrated c"
+      }
+    },
+    {
+      "repo": "vyges-ip/opentitan-pulp-riscv-dbg",
+      "name": "opentitan-pulp-riscv-dbg",
+      "version": "0.1.0",
+      "content_hash": "5692c7bb08f962b71dfcc5d1390732425694482dad6fe60d58855b8b30fa30c0",
+      "default_branch": "main",
+      "metadata_path": "metadata/opentitan-pulp-riscv-dbg.json",
+      "manifest_url": "https://raw.githubusercontent.com/vyges-ip/opentitan-pulp-riscv-dbg/main/vyges-metadata.json",
+      "search": {
+        "category": null,
+        "subcategories": [],
+        "keywords": [],
+        "design_type": [
+          "digital"
+        ],
+        "maturity": "draft",
+        "license": "SHL-0.51",
+        "summary": "The PULP RISC-V debug module (riscv-dbg) as OpenTitan vendors it at 94d452a8: upstream riscv-dbg at 2bc55e1e with OpenTitan's patches (hw/vendor/patches/pulp_ri"
       }
     },
     {
