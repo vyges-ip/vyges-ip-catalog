@@ -1,6 +1,6 @@
 # Metadata schema drift report
 
-- **Generated:** 2026-12-17T22:22:42+00:00
+- **Generated:** 2026-12-18T05:45:45+00:00
 - **Schema:** bundled Vyges metadata schema (vendored at `schema/vyges-metadata.schema.json`)
 - **Total IP metadata files:** 162
 - **Failing schema validation:** 57/162
