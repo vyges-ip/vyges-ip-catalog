@@ -1,7 +1,7 @@
 {
   "schema": "vyges-ip-catalog/index-v1",
-  "generated_at": "2026-12-20T21:02:38+00:00",
-  "generated_sha": "83eafb7c415fc271f26324bed93fdf296fe8dc93",
+  "generated_at": "2026-12-21T03:48:52+00:00",
+  "generated_sha": "e34c74dea68335c31740be161787e97e89fc1df7",
   "repo": "vyges-ip/vyges-ip-catalog",
   "org": "vyges-ip",
   "repo_count": 173,
@@ -2118,7 +2118,7 @@
       "repo": "vyges-ip/ibex",
       "name": "ibex",
       "version": "0.1.0",
-      "content_hash": "01d49f131516fb980646028654d44bd13d3bc97d034262e4193dd6fd25996f88",
+      "content_hash": "a8882b943b34e053263803eca92db72fa8930c7fd4ebf0140b5050c628885b16",
       "default_branch": "main",
       "metadata_path": "metadata/ibex.json",
       "manifest_url": "https://raw.githubusercontent.com/vyges-ip/ibex/main/vyges-metadata.json",

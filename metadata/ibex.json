@@ -339,6 +339,6 @@
   "defines": [],
   "upstream": {
     "repo": "https://github.com/lowRISC/ibex",
-    "commit": "9e035cd6f950fd7481bffec9ddc61727295c1fdf"
+    "commit": "b7dbf47a631d6b6485e3a06a8183d33dfc26c5d7"
   }
 }
