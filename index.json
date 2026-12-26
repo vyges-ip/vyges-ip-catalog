@@ -1,7 +1,7 @@
 {
   "schema": "vyges-ip-catalog/index-v1",
-  "generated_at": "2026-12-26T04:26:29+00:00",
-  "generated_sha": "b45bb27db9ae2385ca5420ac33fec567009313b5",
+  "generated_at": "2026-12-26T12:21:31+00:00",
+  "generated_sha": "4459f1d660e4da0437cb3f94223f40caeabee6fe",
   "repo": "vyges-ip/vyges-ip-catalog",
   "org": "vyges-ip",
   "repo_count": 173,
@@ -2663,7 +2663,7 @@
       "repo": "vyges-ip/opentitan-i2c",
       "name": "opentitan-i2c",
       "version": "0.1.0",
-      "content_hash": "069adb533bbdc51c2fa2216df15b78a3af34d3c8cb4ddb14fe2b1a614a8d7d26",
+      "content_hash": "c5b141ddf64b3fa0e379f310e54c2077fe015d5d089cace988ccbaead0722474",
       "default_branch": "main",
       "metadata_path": "metadata/opentitan-i2c.json",
       "manifest_url": "https://raw.githubusercontent.com/vyges-ip/opentitan-i2c/main/vyges-metadata.json",

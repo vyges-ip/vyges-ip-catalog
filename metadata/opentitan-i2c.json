@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-19T06:12:11Z",
-  "updated": "2026-12-06T22:09:23Z",
+  "updated": "2026-12-26T08:02:52Z",
   "source": {
     "type": "git",
     "url": "https://github.com/lowRISC/opentitan",
@@ -1804,5 +1804,15 @@
       ]
     }
   },
-  "top_module": "i2c"
+  "top_module": "i2c",
+  "clock_domains": [
+    {
+      "name": "clk_i",
+      "clock": "clk_i",
+      "reset": "rst_ni",
+      "reset_polarity": "active_low",
+      "reset_style": "asynchronous",
+      "primary": true
+    }
+  ]
 }
