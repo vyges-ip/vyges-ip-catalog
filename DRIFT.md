@@ -1,6 +1,6 @@
 # Metadata schema drift report
 
-- **Generated:** 2026-12-26T06:27:59+00:00
+- **Generated:** 2026-12-26T13:37:48+00:00
 - **Schema:** bundled Vyges metadata schema (vendored at `schema/vyges-metadata.schema.json`)
 - **Total IP metadata files:** 162
 - **Failing schema validation:** 57/162
@@ -14,8 +14,8 @@
 | --- | ---: |
 | additional_property | 753 |
 | enum_violation | 112 |
-| pattern_violation | 31 |
-| unknown_top_level_property | 17 |
+| pattern_violation | 30 |
+| unknown_top_level_property | 18 |
 | type_violation | 7 |
 | missing_required | 4 |
 
@@ -740,7 +740,7 @@
 
 ### `opentitan-i2c.json` (36)
 
-- [<root>] 'filesets' does not match any of the regexes: '^(architecture|artifacts|trust)$', '^\\$schema$', '^_', '^upstream$'
+- [<root>] 'clock_domains', 'filesets' do not match any of the regexes: '^(architecture|artifacts|trust)$', '^\\$schema$', '^_', '^upstream$'
 - [registers/0] Additional properties are not allowed ('fields', 'reset', 'width' were unexpected)
 - [registers/0/access] 'MIXED' is not one of ['RW', 'RO', 'WO', 'W1C', 'W1S', 'RC', 'RS', 'WC', 'WS', 'RW1C', 'RW1S']
 - [registers/1] Additional properties are not allowed ('fields', 'reset', 'width' were unexpected)
