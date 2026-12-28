@@ -1,10 +1,10 @@
 # Metadata schema drift report
 
-- **Generated:** 2026-12-28T07:13:34+00:00
+- **Generated:** 2026-12-28T22:51:51+00:00
 - **Schema:** bundled Vyges metadata schema (vendored at `schema/vyges-metadata.schema.json`)
 - **Total IP metadata files:** 162
-- **Failing schema validation:** 57/162
-- **Passing:** 105/162
+- **Failing schema validation:** 58/162
+- **Passing:** 104/162
 
 > Report-only. This check never fails the build; it is a periodic drift signal.
 
@@ -14,7 +14,7 @@
 | --- | ---: |
 | additional_property | 753 |
 | enum_violation | 112 |
-| pattern_violation | 30 |
+| pattern_violation | 31 |
 | unknown_top_level_property | 18 |
 | type_violation | 7 |
 | missing_required | 4 |
@@ -80,6 +80,7 @@
 | `pulp-riscv-dbg.json` | 1 |
 | `tech_cells_generic.json` | 1 |
 | `vyges-rv-plic-lite.json` | 1 |
+| `vyges-spi-host-lite.json` | 1 |
 
 <details><summary>Per-IP error detail</summary>
 
@@ -1175,6 +1176,10 @@
 - [categories/0/main_category] 'Building Blocks' is not one of ['Analog & Mixed-Signal', 'Arithmetic Units', 'Base Libraries', 'Chiplet Integration', 'Control Logic', 'Converters', 'Interface Controllers', 'Memory Subsystems', 'Miscellaneous', 'Processing Cores', 'Security IP', 'Signal Processing', 'Timing & Clocking', 'Verification & Testing']
 
 ### `vyges-rv-plic-lite.json` (1)
+
+- [<root>] 'clock_domains' does not match any of the regexes: '^(architecture|artifacts|trust)$', '^\\$schema$', '^_', '^upstream$'
+
+### `vyges-spi-host-lite.json` (1)
 
 - [<root>] 'clock_domains' does not match any of the regexes: '^(architecture|artifacts|trust)$', '^\\$schema$', '^_', '^upstream$'
 
