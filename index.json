@@ -1,7 +1,7 @@
 {
   "schema": "vyges-ip-catalog/index-v1",
-  "generated_at": "2026-12-28T04:35:09+00:00",
-  "generated_sha": "a572018f61b7af6a9e5231d053d1a3e9d2ef91c3",
+  "generated_at": "2026-12-28T15:29:14+00:00",
+  "generated_sha": "5440281e50bbf6b8e40acbcb99a0d6cd5686386e",
   "repo": "vyges-ip/vyges-ip-catalog",
   "org": "vyges-ip",
   "repo_count": 173,
@@ -4808,7 +4808,7 @@
       "repo": "vyges-ip/vyges-spi-host-lite",
       "name": "vyges-spi-host-lite",
       "version": "0.1.0",
-      "content_hash": "4cc2d0faaec069c493ea3cf5a3f77acff8d4ef7450d39ff5bf1f435360b5f8ad",
+      "content_hash": "5e6453601f2e6445fa518cac0c3717e861101a402430a6bd2b4dbae7275e493d",
       "default_branch": "main",
       "metadata_path": "metadata/vyges-spi-host-lite.json",
       "manifest_url": "https://raw.githubusercontent.com/vyges-ip/vyges-spi-host-lite/main/vyges-metadata.json",
