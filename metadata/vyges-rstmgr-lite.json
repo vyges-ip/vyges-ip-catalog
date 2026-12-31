@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-03-28T01:52:03Z",
-  "updated": "2026-03-28T01:52:03Z",
+  "updated": "2026-12-31T05:42:05Z",
   "source": {
     "type": "git",
     "url": "https://github.com/vyges/vyges-rstmgr-lite",
@@ -170,5 +170,6 @@
     "schema": {
       "version": "1.0.0"
     }
-  }
+  },
+  "top_module": "rstmgr_lite"
 }

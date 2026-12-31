@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-20T02:25:39Z",
-  "updated": "2026-12-31T05:23:06Z",
+  "updated": "2026-12-31T05:42:03Z",
   "source": {
     "type": "git",
     "url": "https://github.com/google-coral/coralnpu",
@@ -74,26 +74,7 @@
       "description": "Interrupt signal for external communication."
     }
   ],
-  "parameters": [
-    {
-      "name": "RV32IMF_Zve32x",
-      "type": "enum",
-      "default": "enabled",
-      "description": "RISC-V ISA extensions supported by the core."
-    },
-    {
-      "name": "L1_CACHE_SIZE",
-      "type": "int",
-      "default": 32,
-      "description": "Size of the L1 cache in kilobytes."
-    },
-    {
-      "name": "TCM_SIZE",
-      "type": "int",
-      "default": 64,
-      "description": "Size of the tightly coupled memory in kilobytes."
-    }
-  ],
+  "parameters": [],
   "architecture": {
     "type": "processor",
     "features": [
@@ -180,5 +161,6 @@
     "schema": {
       "version": "1.0.0"
     }
-  }
+  },
+  "top_module": "Core"
 }

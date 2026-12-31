@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-20T01:47:34Z",
-  "updated": "2026-04-20T01:47:34Z",
+  "updated": "2026-12-31T05:42:03Z",
   "source": {
     "type": "git",
     "url": "https://github.com/google-coral/coralnpu",
@@ -34,28 +34,22 @@
   ],
   "interfaces": [
     {
-      "type": "reset",
-      "direction": "input",
-      "protocol": "custom",
-      "port": "rst_in",
-      "width": 1,
-      "description": "Input reset signal to be synchronized."
-    },
-    {
-      "type": "reset",
-      "direction": "output",
-      "protocol": "custom",
-      "port": "rst_out",
-      "width": 1,
-      "description": "Synchronized reset signal output."
-    },
-    {
       "type": "clock",
-      "direction": "input",
-      "protocol": "custom",
-      "port": "clk",
-      "width": 1,
-      "description": "Clock signal for synchronization."
+      "signals": [
+        {
+          "name": "clk_i",
+          "direction": "input"
+        }
+      ]
+    },
+    {
+      "type": "reset",
+      "signals": [
+        {
+          "name": "rstn_i",
+          "direction": "input"
+        }
+      ]
     }
   ],
   "parameters": [
@@ -128,5 +122,6 @@
     "schema": {
       "version": "1.0.0"
     }
-  }
+  },
+  "top_module": "RstSync"
 }

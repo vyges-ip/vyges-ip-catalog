@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-03-27T21:42:58Z",
-  "updated": "2026-03-27T21:42:58Z",
+  "updated": "2026-12-31T05:43:16Z",
   "source": {
     "type": "git",
     "url": "https://github.com/openhwgroup/cve2",
@@ -312,5 +312,6 @@
     "schema": {
       "version": "1.0.0"
     }
-  }
+  },
+  "top_module": "cve2_top"
 }

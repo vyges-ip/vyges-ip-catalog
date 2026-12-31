@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-19T06:12:27Z",
-  "updated": "2026-12-31T05:08:23Z",
+  "updated": "2026-12-31T05:42:04Z",
   "source": {
     "type": "git",
     "url": "https://github.com/lowRISC/opentitan",
@@ -104,6 +104,15 @@
       "port": "intg_err_o",
       "width": 1,
       "description": "Integrity error output signal"
+    },
+    {
+      "type": "reset",
+      "signals": [
+        {
+          "name": "scan_rst_ni",
+          "direction": "input"
+        }
+      ]
     }
   ],
   "parameters": [
@@ -261,5 +270,6 @@
         "rtl/otp_macro_pkg.sv"
       ]
     }
-  }
+  },
+  "top_module": "otp_macro"
 }

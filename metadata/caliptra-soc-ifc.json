@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-19T06:10:48Z",
-  "updated": "2026-04-19T06:10:48Z",
+  "updated": "2026-12-31T05:42:03Z",
   "source": {
     "type": "git",
     "url": "https://github.com/chipsalliance/caliptra-rtl",
@@ -278,5 +278,6 @@
     "schema": {
       "version": "1.0.0"
     }
-  }
+  },
+  "top_module": "soc_ifc_top"
 }

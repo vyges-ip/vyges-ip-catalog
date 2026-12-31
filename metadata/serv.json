@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-13T03:28:54Z",
-  "updated": "2026-04-13T03:28:54Z",
+  "updated": "2026-12-31T05:43:16Z",
   "source": {
     "type": "git",
     "url": "https://github.com/olofk/serv",
@@ -34,14 +34,6 @@
   ],
   "interfaces": [
     {
-      "type": "clock",
-      "direction": "input",
-      "protocol": "custom",
-      "port": "i_clk",
-      "width": 1,
-      "description": "Clock input for the SERV core."
-    },
-    {
       "type": "reset",
       "direction": "input",
       "protocol": "custom",
@@ -50,60 +42,86 @@
       "description": "Active-high reset input for the SERV core."
     },
     {
-      "type": "bus",
-      "direction": "master",
-      "protocol": "Wishbone",
-      "port": "wb_adr_o",
-      "width": 32,
-      "description": "Wishbone address output."
+      "type": "clock",
+      "signals": [
+        {
+          "name": "clk",
+          "direction": "input"
+        }
+      ]
     },
     {
       "type": "bus",
       "direction": "master",
       "protocol": "Wishbone",
-      "port": "wb_dat_o",
-      "width": 32,
-      "description": "Wishbone data output."
+      "name": "ibus",
+      "description": "Instruction bus.",
+      "signals": [
+        {
+          "name": "o_ibus_adr",
+          "direction": "output",
+          "width": 32
+        },
+        {
+          "name": "o_ibus_cyc",
+          "direction": "output",
+          "width": 1
+        },
+        {
+          "name": "i_ibus_rdt",
+          "direction": "input",
+          "width": 32
+        },
+        {
+          "name": "i_ibus_ack",
+          "direction": "input",
+          "width": 1
+        }
+      ]
     },
     {
       "type": "bus",
       "direction": "master",
       "protocol": "Wishbone",
-      "port": "wb_dat_i",
-      "width": 32,
-      "description": "Wishbone data input."
-    },
-    {
-      "type": "bus",
-      "direction": "master",
-      "protocol": "Wishbone",
-      "port": "wb_we_o",
-      "width": 1,
-      "description": "Wishbone write enable output."
-    },
-    {
-      "type": "bus",
-      "direction": "master",
-      "protocol": "Wishbone",
-      "port": "wb_stb_o",
-      "width": 1,
-      "description": "Wishbone strobe output."
-    },
-    {
-      "type": "bus",
-      "direction": "master",
-      "protocol": "Wishbone",
-      "port": "wb_cyc_o",
-      "width": 1,
-      "description": "Wishbone cycle output."
-    },
-    {
-      "type": "bus",
-      "direction": "master",
-      "protocol": "Wishbone",
-      "port": "wb_ack_i",
-      "width": 1,
-      "description": "Wishbone acknowledge input."
+      "name": "dbus",
+      "description": "Data bus.",
+      "signals": [
+        {
+          "name": "o_dbus_adr",
+          "direction": "output",
+          "width": 32
+        },
+        {
+          "name": "o_dbus_dat",
+          "direction": "output",
+          "width": 32
+        },
+        {
+          "name": "o_dbus_sel",
+          "direction": "output",
+          "width": 4
+        },
+        {
+          "name": "o_dbus_we",
+          "direction": "output",
+          "width": 1
+        },
+        {
+          "name": "o_dbus_cyc",
+          "direction": "output",
+          "width": 1
+        },
+        {
+          "name": "i_dbus_rdt",
+          "direction": "input",
+          "width": 32
+        },
+        {
+          "name": "i_dbus_ack",
+          "direction": "input",
+          "width": 1
+        }
+      ]
     }
   ],
   "parameters": [
@@ -226,5 +244,6 @@
     "schema": {
       "version": "1.0.0"
     }
-  }
+  },
+  "top_module": "serv_rf_top"
 }

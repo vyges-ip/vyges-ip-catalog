@@ -16,7 +16,7 @@
     "harness-support"
   ],
   "created": "2026-05-20T21:41:53Z",
-  "updated": "2026-05-20T21:41:53Z",
+  "updated": "2026-12-31T05:42:03Z",
   "source": {
     "type": "git",
     "url": "https://github.com/chipfoundry/CF_gpio_config",
@@ -47,5 +47,6 @@
     "chipfoundry",
     "sky130",
     "harness-support"
-  ]
+  ],
+  "top_module": "CF_gpio_config"
 }

@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-19T06:10:37Z",
-  "updated": "2026-04-19T06:10:37Z",
+  "updated": "2026-12-31T05:43:16Z",
   "source": {
     "type": "git",
     "url": "https://github.com/chipsalliance/caliptra-rtl",
@@ -44,18 +44,14 @@
     {
       "type": "clock",
       "direction": "input",
-      "protocol": "standard",
-      "port": "clk",
-      "width": 1,
-      "description": "Clock signal for synchronous operations."
+      "port": "clk_i",
+      "width": 1
     },
     {
       "type": "reset",
       "direction": "input",
-      "protocol": "active_high",
-      "port": "rst_n",
-      "width": 1,
-      "description": "Active-high reset signal."
+      "port": "rst_ni",
+      "width": 1
     }
   ],
   "parameters": [

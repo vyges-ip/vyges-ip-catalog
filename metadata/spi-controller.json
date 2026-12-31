@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-03-27T21:43:19Z",
-  "updated": "2026-03-27T21:43:19Z",
+  "updated": "2026-12-31T05:42:04Z",
   "source": {
     "type": "git",
     "url": "https://github.com/vyges/spi-controller",
@@ -252,5 +252,6 @@
     "schema": {
       "version": "1.0.0"
     }
-  }
+  },
+  "top_module": "spi_controller"
 }

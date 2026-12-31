@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-19T06:12:42Z",
-  "updated": "2026-12-06T22:09:23Z",
+  "updated": "2026-12-31T05:43:16Z",
   "source": {
     "type": "git",
     "url": "https://github.com/lowRISC/opentitan",
@@ -88,6 +88,24 @@
       "port": "intg_err_o",
       "width": 1,
       "description": "Integrity check error signal"
+    },
+    {
+      "type": "clock",
+      "direction": "input",
+      "port": "clk_lc_i",
+      "width": 1
+    },
+    {
+      "type": "reset",
+      "direction": "input",
+      "port": "rst_lc_ni",
+      "width": 1
+    },
+    {
+      "type": "reset",
+      "direction": "input",
+      "port": "scan_rst_ni",
+      "width": 1
     }
   ],
   "parameters": [
@@ -282,5 +300,6 @@
         "lowrisc:virtual_constants:top_racl_pkg"
       ]
     }
-  }
+  },
+  "top_module": "rv_dm"
 }

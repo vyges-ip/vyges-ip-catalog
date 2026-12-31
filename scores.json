@@ -3,8 +3,8 @@
   "ip_count": 162,
   "aggregate": 86,
   "tiers": {
-    "Good": 125,
-    "Medium": 29,
+    "Good": 124,
+    "Medium": 30,
     "High-risk": 8
   },
   "ips": [
@@ -38,20 +38,6 @@
     },
     {
       "ip": "ibex",
-      "score": 100,
-      "tier": "Good",
-      "breakdown": {
-        "identity": 20,
-        "interfaces": 25,
-        "parameters": 10,
-        "implementation": 20,
-        "verification": 15,
-        "provenance": 10
-      },
-      "gaps": []
-    },
-    {
-      "ip": "openfasoc-temp-sensor",
       "score": 100,
       "tier": "Good",
       "breakdown": {
@@ -108,6 +94,20 @@
     },
     {
       "ip": "sd-card-controller",
+      "score": 100,
+      "tier": "Good",
+      "breakdown": {
+        "identity": 20,
+        "interfaces": 25,
+        "parameters": 10,
+        "implementation": 20,
+        "verification": 15,
+        "provenance": 10
+      },
+      "gaps": []
+    },
+    {
+      "ip": "serv",
       "score": 100,
       "tier": "Good",
       "breakdown": {
@@ -309,22 +309,6 @@
       ]
     },
     {
-      "ip": "coralnpu-core",
-      "score": 98,
-      "tier": "Good",
-      "breakdown": {
-        "identity": 20,
-        "interfaces": 23,
-        "parameters": 10,
-        "implementation": 20,
-        "verification": 15,
-        "provenance": 10
-      },
-      "gaps": [
-        "interfaces: interfaces[].bus.signals"
-      ]
-    },
-    {
       "ip": "coralnpu-l1-icache",
       "score": 98,
       "tier": "Good",
@@ -486,22 +470,6 @@
     },
     {
       "ip": "rocket-chip",
-      "score": 98,
-      "tier": "Good",
-      "breakdown": {
-        "identity": 20,
-        "interfaces": 23,
-        "parameters": 10,
-        "implementation": 20,
-        "verification": 15,
-        "provenance": 10
-      },
-      "gaps": [
-        "interfaces: interfaces[].bus.signals"
-      ]
-    },
-    {
-      "ip": "serv",
       "score": 98,
       "tier": "Good",
       "breakdown": {
@@ -839,6 +807,23 @@
     },
     {
       "ip": "caliptra-axi",
+      "score": 93,
+      "tier": "Good",
+      "breakdown": {
+        "identity": 20,
+        "interfaces": 23,
+        "parameters": 10,
+        "implementation": 20,
+        "verification": 10,
+        "provenance": 10
+      },
+      "gaps": [
+        "interfaces: interfaces[].bus.signals",
+        "verification: test.testbenches"
+      ]
+    },
+    {
+      "ip": "caliptra-datavault",
       "score": 93,
       "tier": "Good",
       "breakdown": {
@@ -1702,6 +1687,23 @@
       ]
     },
     {
+      "ip": "coralnpu-core",
+      "score": 88,
+      "tier": "Good",
+      "breakdown": {
+        "identity": 20,
+        "interfaces": 23,
+        "parameters": 0,
+        "implementation": 20,
+        "verification": 15,
+        "provenance": 10
+      },
+      "gaps": [
+        "interfaces: interfaces[].bus.signals",
+        "parameters: parameters (none declared)"
+      ]
+    },
+    {
       "ip": "coralnpu-rvv-backend",
       "score": 88,
       "tier": "Good",
@@ -1788,23 +1790,6 @@
       ]
     },
     {
-      "ip": "coralnpu-clock-gate",
-      "score": 85,
-      "tier": "Good",
-      "breakdown": {
-        "identity": 20,
-        "interfaces": 15,
-        "parameters": 10,
-        "implementation": 20,
-        "verification": 10,
-        "provenance": 10
-      },
-      "gaps": [
-        "interfaces: interfaces[].type=bus",
-        "verification: test.testbenches"
-      ]
-    },
-    {
       "ip": "coralnpu-rst-sync",
       "score": 85,
       "tier": "Good",
@@ -1874,25 +1859,6 @@
     },
     {
       "ip": "caliptra-ahb-lite-bus",
-      "score": 83,
-      "tier": "Good",
-      "breakdown": {
-        "identity": 20,
-        "interfaces": 13,
-        "parameters": 10,
-        "implementation": 20,
-        "verification": 10,
-        "provenance": 10
-      },
-      "gaps": [
-        "interfaces: interfaces[].type=clock",
-        "interfaces: interfaces[].type=reset",
-        "interfaces: interfaces[].bus.signals",
-        "verification: test.testbenches"
-      ]
-    },
-    {
-      "ip": "caliptra-datavault",
       "score": 83,
       "tier": "Good",
       "breakdown": {
@@ -2001,6 +1967,24 @@
         "interfaces: interfaces[].type=clock",
         "interfaces: interfaces[].type=reset",
         "interfaces: interfaces[].bus.signals",
+        "verification: test.testbenches"
+      ]
+    },
+    {
+      "ip": "coralnpu-clock-gate",
+      "score": 80,
+      "tier": "Good",
+      "breakdown": {
+        "identity": 20,
+        "interfaces": 10,
+        "parameters": 10,
+        "implementation": 20,
+        "verification": 10,
+        "provenance": 10
+      },
+      "gaps": [
+        "interfaces: interfaces[].type=reset",
+        "interfaces: interfaces[].type=bus",
         "verification: test.testbenches"
       ]
     },
@@ -2239,6 +2223,25 @@
         "parameters: parameters (none declared)",
         "implementation: asic{} or fpga{}",
         "verification: test.testbenches"
+      ]
+    },
+    {
+      "ip": "openfasoc-temp-sensor",
+      "score": 70,
+      "tier": "Medium",
+      "breakdown": {
+        "identity": 20,
+        "interfaces": 5,
+        "parameters": 0,
+        "implementation": 20,
+        "verification": 15,
+        "provenance": 10
+      },
+      "gaps": [
+        "interfaces: interfaces[].type=clock",
+        "interfaces: interfaces[].type=reset",
+        "interfaces: interfaces[].type=bus",
+        "parameters: parameters (none declared)"
       ]
     },
     {
@@ -2617,6 +2620,25 @@
       ]
     },
     {
+      "ip": "caliptra-uart",
+      "score": 55,
+      "tier": "High-risk",
+      "breakdown": {
+        "identity": 20,
+        "interfaces": 15,
+        "parameters": 0,
+        "implementation": 10,
+        "verification": 0,
+        "provenance": 10
+      },
+      "gaps": [
+        "interfaces: interfaces[].type=bus",
+        "parameters: parameters (none declared)",
+        "implementation: asic{} or fpga{}",
+        "verification: test{}"
+      ]
+    },
+    {
       "ip": "secworks-aes",
       "score": 55,
       "tier": "High-risk",
@@ -2717,25 +2739,6 @@
     },
     {
       "ip": "caliptra-libs",
-      "score": 40,
-      "tier": "High-risk",
-      "breakdown": {
-        "identity": 20,
-        "interfaces": 0,
-        "parameters": 0,
-        "implementation": 10,
-        "verification": 0,
-        "provenance": 10
-      },
-      "gaps": [
-        "interfaces: interfaces (none declared)",
-        "parameters: parameters (none declared)",
-        "implementation: asic{} or fpga{}",
-        "verification: test{}"
-      ]
-    },
-    {
-      "ip": "caliptra-uart",
       "score": 40,
       "tier": "High-risk",
       "breakdown": {

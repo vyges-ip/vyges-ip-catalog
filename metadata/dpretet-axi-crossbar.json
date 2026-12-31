@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-06-24T04:56:11Z",
-  "updated": "2026-06-24T04:56:11Z",
+  "updated": "2026-12-31T05:43:16Z",
   "source": {
     "type": "git",
     "url": "https://github.com/dpretet/axi-crossbar",
@@ -40,26 +40,119 @@
   "interfaces": [
     {
       "type": "clock",
-      "name": "clock",
       "signals": [
         {
-          "name": "clk",
-          "direction": "input",
-          "type": "clock",
-          "width": 1
+          "name": "aclk",
+          "direction": "input"
+        },
+        {
+          "name": "mst0_aclk",
+          "direction": "input"
+        },
+        {
+          "name": "mst1_aclk",
+          "direction": "input"
+        },
+        {
+          "name": "mst2_aclk",
+          "direction": "input"
+        },
+        {
+          "name": "mst3_aclk",
+          "direction": "input"
+        },
+        {
+          "name": "slv0_aclk",
+          "direction": "input"
+        },
+        {
+          "name": "slv1_aclk",
+          "direction": "input"
+        },
+        {
+          "name": "slv2_aclk",
+          "direction": "input"
+        },
+        {
+          "name": "slv3_aclk",
+          "direction": "input"
         }
       ]
     },
     {
       "type": "reset",
-      "name": "reset",
       "signals": [
         {
-          "name": "rst_n",
-          "direction": "input",
-          "type": "reset",
-          "width": 1,
-          "active_level": "low"
+          "name": "aresetn",
+          "direction": "input"
+        },
+        {
+          "name": "mst0_aresetn",
+          "direction": "input"
+        },
+        {
+          "name": "mst0_srst",
+          "direction": "input"
+        },
+        {
+          "name": "mst1_aresetn",
+          "direction": "input"
+        },
+        {
+          "name": "mst1_srst",
+          "direction": "input"
+        },
+        {
+          "name": "mst2_aresetn",
+          "direction": "input"
+        },
+        {
+          "name": "mst2_srst",
+          "direction": "input"
+        },
+        {
+          "name": "mst3_aresetn",
+          "direction": "input"
+        },
+        {
+          "name": "mst3_srst",
+          "direction": "input"
+        },
+        {
+          "name": "slv0_aresetn",
+          "direction": "input"
+        },
+        {
+          "name": "slv0_srst",
+          "direction": "input"
+        },
+        {
+          "name": "slv1_aresetn",
+          "direction": "input"
+        },
+        {
+          "name": "slv1_srst",
+          "direction": "input"
+        },
+        {
+          "name": "slv2_aresetn",
+          "direction": "input"
+        },
+        {
+          "name": "slv2_srst",
+          "direction": "input"
+        },
+        {
+          "name": "slv3_aresetn",
+          "direction": "input"
+        },
+        {
+          "name": "slv3_srst",
+          "direction": "input"
+        },
+        {
+          "name": "srst",
+          "direction": "input"
         }
       ]
     }
@@ -102,5 +195,6 @@
       "version": "1.0.0"
     }
   },
-  "_note": "Upstream dpretet/axi-crossbar mirror (MIT). Onboarded as an alternative AXI crossbar (kept for later); the data-plane currently uses pulp-platform-axi (which also ships the width converters dpretet lacks). RTL in rtl/."
+  "_note": "Upstream dpretet/axi-crossbar mirror (MIT). Onboarded as an alternative AXI crossbar (kept for later); the data-plane currently uses pulp-platform-axi (which also ships the width converters dpretet lacks). RTL in rtl/.",
+  "top_module": "axicb_crossbar_top"
 }

@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-19T06:12:19Z",
-  "updated": "2026-12-06T22:09:23Z",
+  "updated": "2026-12-31T05:43:16Z",
   "source": {
     "type": "git",
     "url": "https://github.com/lowRISC/opentitan",
@@ -88,6 +88,24 @@
       "port": "hw2reg",
       "width": 32,
       "description": "Hardware-to-register input signal for read operations."
+    },
+    {
+      "type": "clock",
+      "direction": "input",
+      "port": "clk_kmac_i",
+      "width": 1
+    },
+    {
+      "type": "reset",
+      "direction": "input",
+      "port": "rst_kmac_ni",
+      "width": 1
+    },
+    {
+      "type": "reset",
+      "direction": "input",
+      "port": "scan_rst_ni",
+      "width": 1
     }
   ],
   "parameters": [
@@ -308,5 +326,6 @@
         "lowrisc:prim:util"
       ]
     }
-  }
+  },
+  "top_module": "lc_ctrl"
 }

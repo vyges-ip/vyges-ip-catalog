@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-06-04T00:53:17Z",
-  "updated": "2026-06-04T00:53:17Z",
+  "updated": "2026-12-31T05:43:16Z",
   "source": {
     "type": "git",
     "url": "https://github.com/MichaelBell/tinyQV",
@@ -51,19 +51,6 @@
       ]
     },
     {
-      "type": "reset",
-      "name": "reset",
-      "signals": [
-        {
-          "name": "rst_n",
-          "direction": "input",
-          "type": "reset",
-          "width": 1,
-          "active_level": "low"
-        }
-      ]
-    },
-    {
       "type": "bus",
       "direction": "master",
       "protocol": "QSPI",
@@ -94,6 +81,12 @@
       "port": "gpio",
       "width": 8,
       "description": "8 GPIO; PWM available on selected pins."
+    },
+    {
+      "type": "reset",
+      "direction": "input",
+      "port": "rstn",
+      "width": 1
     }
   ],
   "architecture": {
@@ -195,5 +188,6 @@
     "schema": {
       "version": "1.0.0"
     }
-  }
+  },
+  "top_module": "tinyQV"
 }

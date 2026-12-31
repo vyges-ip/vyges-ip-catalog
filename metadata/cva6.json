@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-19T06:11:33Z",
-  "updated": "2026-12-31T05:23:06Z",
+  "updated": "2026-12-31T05:42:04Z",
   "source": {
     "type": "git",
     "url": "https://github.com/openhwgroup/cva6",
@@ -75,24 +75,6 @@
     }
   ],
   "parameters": [
-    {
-      "name": "CORE_ID",
-      "type": "int",
-      "default": 0,
-      "description": "Unique identifier for the processor core."
-    },
-    {
-      "name": "NUM_CORES",
-      "type": "int",
-      "default": 1,
-      "description": "Number of cores in the processor."
-    },
-    {
-      "name": "CACHE_SIZE",
-      "type": "int",
-      "default": 64,
-      "description": "Size of the L1 cache in kilobytes."
-    },
     {
       "name": "TLB_ENTRIES",
       "type": "int",

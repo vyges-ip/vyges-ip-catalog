@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-16T04:22:21Z",
-  "updated": "2026-12-31T05:08:23Z",
+  "updated": "2026-12-31T05:43:16Z",
   "source": {
     "type": "git",
     "url": "https://github.com/pulp-platform/riscv-dbg",
@@ -341,5 +341,6 @@
     "width_clean": false,
     "no_sv_keyword_conflicts": true
   },
-  "defines": []
+  "defines": [],
+  "top_module": "dm_top"
 }

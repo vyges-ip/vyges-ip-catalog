@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-03-27T21:42:44Z",
-  "updated": "2026-03-27T21:42:44Z",
+  "updated": "2026-12-31T05:42:04Z",
   "source": {
     "type": "git",
     "url": "https://github.com/alexforencich/verilog-i2c",
@@ -102,12 +102,6 @@
       "type": "int",
       "default": 8,
       "description": "Width of the I2C data bus"
-    },
-    {
-      "name": "CLOCK_DIVIDER",
-      "type": "int",
-      "default": 4,
-      "description": "Clock divider for generating the I2C clock"
     }
   ],
   "performance": {},

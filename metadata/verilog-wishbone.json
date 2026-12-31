@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-03-27T21:42:50Z",
-  "updated": "2026-03-27T21:42:50Z",
+  "updated": "2026-12-31T05:42:05Z",
   "source": {
     "type": "git",
     "url": "https://github.com/alexforencich/verilog-wishbone",
@@ -78,12 +78,6 @@
       "type": "int",
       "default": 16,
       "description": "Width of the address bus in bits."
-    },
-    {
-      "name": "NUM_PORTS",
-      "type": "int",
-      "default": 2,
-      "description": "Number of ports for multiplexers or arbiters."
     }
   ],
   "performance": {},

@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-06-24T05:08:49Z",
-  "updated": "2026-06-24T05:08:49Z",
+  "updated": "2026-12-31T05:43:16Z",
   "source": {
     "type": "git",
     "url": "https://github.com/pulp-platform/axi",
@@ -40,26 +40,19 @@
   "interfaces": [
     {
       "type": "clock",
-      "name": "clock",
       "signals": [
         {
-          "name": "clk",
-          "direction": "input",
-          "type": "clock",
-          "width": 1
+          "name": "clk_i",
+          "direction": "input"
         }
       ]
     },
     {
       "type": "reset",
-      "name": "reset",
       "signals": [
         {
-          "name": "rst_n",
-          "direction": "input",
-          "type": "reset",
-          "width": 1,
-          "active_level": "low"
+          "name": "rst_ni",
+          "direction": "input"
         }
       ]
     }

@@ -15,7 +15,7 @@
     "analog"
   ],
   "created": "2026-04-01T05:15:12Z",
-  "updated": "2026-04-02T04:30:00Z",
+  "updated": "2026-12-31T05:43:16Z",
   "source": {
     "type": "git",
     "url": "https://github.com/idea-fasoc/OpenFASOC",
@@ -34,31 +34,6 @@
     }
   ],
   "interfaces": [
-    {
-      "type": "clock",
-      "name": "clock",
-      "signals": [
-        {
-          "name": "clk_i",
-          "direction": "input",
-          "type": "clock",
-          "width": 1
-        }
-      ]
-    },
-    {
-      "type": "reset",
-      "name": "reset",
-      "signals": [
-        {
-          "name": "rst_ni",
-          "direction": "input",
-          "type": "reset",
-          "width": 1,
-          "active_level": "low"
-        }
-      ]
-    },
     {
       "type": "analog",
       "direction": "input",
@@ -82,72 +57,9 @@
       "port": "counter",
       "width": 16,
       "description": "Digital counter output for temperature measurement."
-    },
-    {
-      "type": "bus",
-      "name": "ctrl",
-      "protocol": "apb",
-      "description": "Default control bus added by metadata fix pass \u2014 verify against RTL.",
-      "signals": [
-        {
-          "name": "psel_i",
-          "direction": "input",
-          "type": "control",
-          "width": 1
-        },
-        {
-          "name": "penable_i",
-          "direction": "input",
-          "type": "control",
-          "width": 1
-        },
-        {
-          "name": "pwrite_i",
-          "direction": "input",
-          "type": "control",
-          "width": 1
-        },
-        {
-          "name": "paddr_i",
-          "direction": "input",
-          "type": "address",
-          "width": 32
-        },
-        {
-          "name": "pwdata_i",
-          "direction": "input",
-          "type": "data",
-          "width": 32
-        },
-        {
-          "name": "prdata_o",
-          "direction": "output",
-          "type": "data",
-          "width": 32
-        },
-        {
-          "name": "pready_o",
-          "direction": "output",
-          "type": "control",
-          "width": 1
-        },
-        {
-          "name": "pslverr_o",
-          "direction": "output",
-          "type": "control",
-          "width": 1
-        }
-      ]
     }
   ],
-  "parameters": [
-    {
-      "name": "TEMP_AUTO_def",
-      "type": "bit",
-      "default": 0,
-      "description": "Automatic temperature sensing mode enable."
-    }
-  ],
+  "parameters": [],
   "performance": {},
   "architecture": {
     "type": "peripheral",

@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-19T06:10:16Z",
-  "updated": "2026-04-19T06:10:16Z",
+  "updated": "2026-12-31T05:42:02Z",
   "source": {
     "type": "git",
     "url": "https://github.com/chipsalliance/caliptra-rtl",
@@ -144,6 +144,28 @@
       "port": "hwif_out",
       "width": "struct",
       "description": "Hardware interface output structure"
+    },
+    {
+      "type": "clock",
+      "signals": [
+        {
+          "name": "clk",
+          "direction": "input"
+        }
+      ]
+    },
+    {
+      "type": "reset",
+      "signals": [
+        {
+          "name": "core_only_rst_b",
+          "direction": "input"
+        },
+        {
+          "name": "rst_b",
+          "direction": "input"
+        }
+      ]
     }
   ],
   "parameters": [
@@ -237,5 +259,6 @@
     "schema": {
       "version": "1.0.0"
     }
-  }
+  },
+  "top_module": "dv"
 }

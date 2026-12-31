@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-20T02:10:46Z",
-  "updated": "2026-04-20T02:10:46Z",
+  "updated": "2026-12-31T05:42:03Z",
   "source": {
     "type": "git",
     "url": "https://github.com/google-coral/coralnpu",
@@ -34,22 +34,6 @@
   ],
   "interfaces": [
     {
-      "type": "clock",
-      "direction": "input",
-      "protocol": "generic",
-      "port": "clk_in",
-      "width": 1,
-      "description": "Input clock signal to be gated."
-    },
-    {
-      "type": "reset",
-      "direction": "input",
-      "protocol": "generic",
-      "port": "reset_n",
-      "width": 1,
-      "description": "Active-low reset signal for the clock gate."
-    },
-    {
       "type": "control",
       "direction": "input",
       "protocol": "generic",
@@ -59,11 +43,12 @@
     },
     {
       "type": "clock",
-      "direction": "output",
-      "protocol": "generic",
-      "port": "clk_out",
-      "width": 1,
-      "description": "Gated clock output signal."
+      "signals": [
+        {
+          "name": "clk_i",
+          "direction": "input"
+        }
+      ]
     }
   ],
   "parameters": [
@@ -138,5 +123,6 @@
     "schema": {
       "version": "1.0.0"
     }
-  }
+  },
+  "top_module": "ClockGate"
 }

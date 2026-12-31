@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-02-19T06:12:02Z",
-  "updated": "2026-12-18T20:55:32Z",
+  "updated": "2026-12-31T05:43:16Z",
   "source": {
     "type": "git",
     "url": "https://github.com/lowRISC/ibex",
@@ -58,55 +58,92 @@
       "type": "bus",
       "direction": "master",
       "protocol": "OBI-like",
-      "description": "Instruction fetch (instr_req_o/instr_gnt_i/instr_rvalid_i/instr_rdata_i) and data access (data_req_o/data_gnt_i/data_rvalid_i/data_rdata_i) ports. Adapted to TL-UL via tlul_adapter_host in SoC integration.",
+      "name": "instr",
+      "description": "Instruction memory interface.",
       "signals": [
         {
-          "name": "req_o",
+          "name": "instr_req_o",
           "direction": "output",
-          "type": "control",
           "width": 1
         },
         {
-          "name": "gnt_i",
+          "name": "instr_gnt_i",
           "direction": "input",
-          "type": "control",
           "width": 1
         },
         {
-          "name": "addr_o",
+          "name": "instr_rvalid_i",
+          "direction": "input",
+          "width": 1
+        },
+        {
+          "name": "instr_addr_o",
           "direction": "output",
-          "type": "address",
           "width": 32
         },
         {
-          "name": "we_o",
+          "name": "instr_rdata_i",
+          "direction": "input",
+          "width": 32
+        },
+        {
+          "name": "instr_err_i",
+          "direction": "input",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "type": "bus",
+      "direction": "master",
+      "protocol": "OBI-like",
+      "name": "data",
+      "description": "Data memory interface.",
+      "signals": [
+        {
+          "name": "data_req_o",
           "direction": "output",
-          "type": "control",
           "width": 1
         },
         {
-          "name": "be_o",
+          "name": "data_gnt_i",
+          "direction": "input",
+          "width": 1
+        },
+        {
+          "name": "data_rvalid_i",
+          "direction": "input",
+          "width": 1
+        },
+        {
+          "name": "data_we_o",
           "direction": "output",
-          "type": "control",
+          "width": 1
+        },
+        {
+          "name": "data_be_o",
+          "direction": "output",
           "width": 4
         },
         {
-          "name": "wdata_o",
+          "name": "data_addr_o",
           "direction": "output",
-          "type": "data",
           "width": 32
         },
         {
-          "name": "rvalid_i",
+          "name": "data_wdata_o",
+          "direction": "output",
+          "width": 32
+        },
+        {
+          "name": "data_rdata_i",
           "direction": "input",
-          "type": "control",
+          "width": 32
+        },
+        {
+          "name": "data_err_i",
+          "direction": "input",
           "width": 1
-        },
-        {
-          "name": "rdata_i",
-          "direction": "input",
-          "type": "data",
-          "width": 32
         }
       ]
     },
@@ -120,6 +157,15 @@
       "type": "debug",
       "direction": "input",
       "description": "debug_req_i for JTAG halt/resume"
+    },
+    {
+      "type": "reset",
+      "signals": [
+        {
+          "name": "scan_rst_ni",
+          "direction": "input"
+        }
+      ]
     }
   ],
   "parameters": [
@@ -340,5 +386,6 @@
   "upstream": {
     "repo": "https://github.com/lowRISC/ibex",
     "commit": "35c95d7a1324bcb6cd0a89c4276949301e8b4823"
-  }
+  },
+  "top_module": "ibex_top"
 }

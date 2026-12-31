@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-03-30T02:03:17Z",
-  "updated": "2026-04-02T04:30:00Z",
+  "updated": "2026-12-31T05:42:04Z",
   "source": {
     "type": "git",
     "url": "https://github.com/vyges/uart-controller",
@@ -294,5 +294,6 @@
     "width_clean": false,
     "no_sv_keyword_conflicts": true
   },
-  "defines": []
+  "defines": [],
+  "top_module": "uart_controller"
 }

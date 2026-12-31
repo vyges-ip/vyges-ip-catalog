@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-19T06:12:16Z",
-  "updated": "2026-12-06T22:09:23Z",
+  "updated": "2026-12-31T05:42:04Z",
   "source": {
     "type": "git",
     "url": "https://github.com/lowRISC/opentitan",
@@ -397,18 +397,6 @@
     }
   ],
   "parameters": [
-    {
-      "name": "DpeNumSlots",
-      "type": "int",
-      "default": 8,
-      "description": "Number of key slots available in the DPE"
-    },
-    {
-      "name": "DpeNumSlotsWidth",
-      "type": "int",
-      "default": null,
-      "description": "Bit width for addressing key slots"
-    },
     {
       "name": "DpeAdvDataWidth",
       "type": "int",

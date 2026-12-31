@@ -15,7 +15,7 @@
   ],
   "maturity": "prototype",
   "created": "2026-06-24T05:30:00Z",
-  "updated": "2026-06-24T16:55:34Z",
+  "updated": "2026-12-31T05:43:16Z",
   "source": {
     "type": "git",
     "url": "https://github.com/vyges-ip/vyges-axi-dram-xbar",
@@ -315,85 +315,85 @@
           "name": "wide_awaddr",
           "direction": "input",
           "type": "address",
-          "width": 32
+          "width": "NumWide*AddrWidth"
         },
         {
           "name": "wide_awvalid",
           "direction": "input",
           "type": "control",
-          "width": 1
+          "width": "NumWide"
         },
         {
           "name": "wide_awready",
           "direction": "output",
           "type": "control",
-          "width": 1
+          "width": "NumWide"
         },
         {
           "name": "wide_wdata",
           "direction": "input",
           "type": "data",
-          "width": 256
+          "width": "NumWide*WideDataWidth"
         },
         {
           "name": "wide_wvalid",
           "direction": "input",
           "type": "control",
-          "width": 1
+          "width": "NumWide"
         },
         {
           "name": "wide_wready",
           "direction": "output",
           "type": "control",
-          "width": 1
+          "width": "NumWide"
         },
         {
           "name": "wide_bvalid",
           "direction": "output",
           "type": "control",
-          "width": 1
+          "width": "NumWide"
         },
         {
           "name": "wide_bready",
           "direction": "input",
           "type": "control",
-          "width": 1
+          "width": "NumWide"
         },
         {
           "name": "wide_araddr",
           "direction": "input",
           "type": "address",
-          "width": 32
+          "width": "NumWide*AddrWidth"
         },
         {
           "name": "wide_arvalid",
           "direction": "input",
           "type": "control",
-          "width": 1
+          "width": "NumWide"
         },
         {
           "name": "wide_arready",
           "direction": "output",
           "type": "control",
-          "width": 1
+          "width": "NumWide"
         },
         {
           "name": "wide_rdata",
           "direction": "output",
           "type": "data",
-          "width": 256
+          "width": "NumWide*WideDataWidth"
         },
         {
           "name": "wide_rvalid",
           "direction": "output",
           "type": "control",
-          "width": 1
+          "width": "NumWide"
         },
         {
           "name": "wide_rready",
           "direction": "input",
           "type": "control",
-          "width": 1
+          "width": "NumWide"
         }
       ]
     },
@@ -511,5 +511,6 @@
   "test": {
     "status": "passing",
     "note": "FUNCTIONAL: cocotb AXI-traffic test (tests/, cocotbext-axi) PASSES 4/4 on cocotb 1.9.2 + cocotbext-axi 0.1.28 + Verilator 5.040 \u2014 wide(256b) & narrow(64b) write/read integrity, cross-path coherence (wide write -> narrow read same addr through the xbar), and DRAM backing-store contents. Also lint-clean (Verilator --lint-only) at default params (NumWide 10 @256b, NumNarrow 1 @64b, Xbar 128b). Build deps under DATAPLANE_IP_ROOT (vyges-ip/pulp-platform-{axi,common_cells} clones); see tests/README.md + tests/Makefile."
-  }
+  },
+  "top_module": "vyges_axi_dram_xbar"
 }

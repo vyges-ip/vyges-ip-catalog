@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-19T06:12:13Z",
-  "updated": "2026-04-19T06:12:13Z",
+  "updated": "2026-12-31T05:42:04Z",
   "source": {
     "type": "git",
     "url": "https://github.com/lowRISC/opentitan",
@@ -96,6 +96,28 @@
       "port": "key_o",
       "width": 256,
       "description": "Generated cryptographic key output."
+    },
+    {
+      "type": "clock",
+      "signals": [
+        {
+          "name": "clk_edn_i",
+          "direction": "input"
+        }
+      ]
+    },
+    {
+      "type": "reset",
+      "signals": [
+        {
+          "name": "rst_edn_ni",
+          "direction": "input"
+        },
+        {
+          "name": "rst_shadowed_ni",
+          "direction": "input"
+        }
+      ]
     }
   ],
   "parameters": [
@@ -221,5 +243,6 @@
     "schema": {
       "version": "1.0.0"
     }
-  }
+  },
+  "top_module": "keymgr"
 }

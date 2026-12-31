@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-20T01:48:52Z",
-  "updated": "2026-04-20T01:48:52Z",
+  "updated": "2026-12-31T05:42:03Z",
   "source": {
     "type": "git",
     "url": "https://github.com/google-coral/coralnpu",
@@ -94,6 +94,15 @@
       "port": "reset",
       "width": 1,
       "description": "Reset signal input."
+    },
+    {
+      "type": "clock",
+      "signals": [
+        {
+          "name": "io_spi_clk",
+          "direction": "input"
+        }
+      ]
     }
   ],
   "parameters": [
@@ -191,5 +200,6 @@
     "schema": {
       "version": "1.0.0"
     }
-  }
+  },
+  "top_module": "Spi2TLUL"
 }

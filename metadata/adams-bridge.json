@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-03-30T01:23:41Z",
-  "updated": "2026-12-05T05:59:28Z",
+  "updated": "2026-12-31T05:42:02Z",
   "source": {
     "type": "git",
     "url": "https://github.com/chipsalliance/adams-bridge",
@@ -142,12 +142,6 @@
       "type": "int",
       "default": 32,
       "description": "Width of the address bus"
-    },
-    {
-      "name": "BURST_SUPPORT",
-      "type": "bit",
-      "default": 1,
-      "description": "Enable or disable burst support"
     }
   ],
   "performance": {},

@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-19T06:12:20Z",
-  "updated": "2026-12-06T22:33:39Z",
+  "updated": "2026-12-31T05:43:16Z",
   "source": {
     "type": "git",
     "url": "https://github.com/lowRISC/opentitan",
@@ -104,6 +104,15 @@
       "port": "irq_external_i",
       "width": 1,
       "description": "External interrupt input."
+    },
+    {
+      "type": "reset",
+      "signals": [
+        {
+          "name": "scan_rst_ni",
+          "direction": "input"
+        }
+      ]
     }
   ],
   "parameters": [
@@ -410,5 +419,6 @@
         "lowrisc:ibex:ibex_pkg"
       ]
     }
-  }
+  },
+  "top_module": "ibex_top"
 }
