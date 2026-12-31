@@ -14,7 +14,7 @@
     "memory"
   ],
   "created": "2026-05-20T01:56:56Z",
-  "updated": "2026-05-20T01:56:56Z",
+  "updated": "2026-12-31T05:08:23Z",
   "source": {
     "type": "git",
     "url": "https://github.com/embelon/wrapped_wb_hyperram",
@@ -56,14 +56,14 @@
       "description": "Wishbone B4 classic slave port (cyc/stb/we/sel/adr/dat_i/dat_o/ack)"
     },
     {
-      "type": "interface",
+      "type": "memory",
       "direction": "master",
       "protocol": "hyperram",
       "port": "hyperram_*",
       "description": "External HyperRAM memory interface (clk, cs_n, rwds, dq[7:0])"
     }
   ],
-  "platforms": {
+  "_platforms": {
     "asic": {
       "pdk": "sky130A",
       "hardened": true,
@@ -75,8 +75,10 @@
     }
   },
   "categories": [
-    "memory-controller",
-    "external-interface"
+    {
+      "main_category": "Memory Subsystems",
+      "sub_category": "DRAM Controllers"
+    }
   ],
   "tags": [
     "hyperram",
@@ -85,5 +87,10 @@
     "sky130",
     "memory-expansion"
   ],
-  "notes": "Mirror of github.com/embelon/wrapped_wb_hyperram (upstream abandoned 2021-11-12). Vyges owns bugfix forward. Original repo built on the Zero-To-ASIC group submission template (mattvenn/wrapped_project_template) and wraps embelon/wb_hyperram driver."
+  "_notes": "Mirror of github.com/embelon/wrapped_wb_hyperram (upstream abandoned 2021-11-12). Vyges owns bugfix forward. Original repo built on the Zero-To-ASIC group submission template (mattvenn/wrapped_project_template) and wraps embelon/wb_hyperram driver.",
+  "keywords": [
+    "memory-controller",
+    "external-interface",
+    "hyperram"
+  ]
 }

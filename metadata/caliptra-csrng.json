@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-03-27T20:52:56Z",
-  "updated": "2026-03-27T20:52:56Z",
+  "updated": "2026-12-31T05:08:23Z",
   "source": {
     "type": "git",
     "url": "https://github.com/chipsalliance/caliptra-rtl",
@@ -49,7 +49,7 @@
       "description": "Hardware entropy source interface for seeding DRBG."
     },
     {
-      "type": "application",
+      "type": "entropy",
       "direction": "both",
       "protocol": "csrng_req/rsp",
       "port": "csrng_cmd",

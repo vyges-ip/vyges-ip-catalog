@@ -1,7 +1,7 @@
 {
   "schema": "vyges-ip-catalog/index-v1",
-  "generated_at": "2026-12-31T04:53:00+00:00",
-  "generated_sha": "5ae7b3f9066d804d378e6fc8d66f3cdd603715e7",
+  "generated_at": "2026-12-31T05:10:36+00:00",
+  "generated_sha": "850974dc9f43de8a52b2cce92580f3537ec44eb0",
   "repo": "vyges-ip/vyges-ip-catalog",
   "org": "vyges-ip",
   "repo_count": 173,
@@ -200,7 +200,7 @@
       "repo": "vyges-ip/caliptra-csrng",
       "name": "caliptra-csrng",
       "version": "0.1.0",
-      "content_hash": "ff52b290b7f3707811a6006d8fd1260b66b99e6571b4c72bfb04d26e45a789a3",
+      "content_hash": "9e169e313e1be9c6fa9adeb4754f7f30246d494253c240357bb235d97345abb2",
       "default_branch": "main",
       "metadata_path": "metadata/caliptra-csrng.json",
       "manifest_url": "https://raw.githubusercontent.com/vyges-ip/caliptra-csrng/main/vyges-metadata.json",
@@ -1035,7 +1035,7 @@
       "repo": "vyges-ip/cf-ip-util",
       "name": "cf-ip-util",
       "version": "1.0.0",
-      "content_hash": "2d0d5c670a70d2156ba55c438dae4553aebf1b3b5f1154e11ab86fce46a47833",
+      "content_hash": "de4f573421ecde92af290289d755bf25c8f04e2217239f193cc69d606a70b29e",
       "default_branch": "main",
       "metadata_path": "metadata/cf-ip-util.json",
       "manifest_url": "https://raw.githubusercontent.com/vyges-ip/cf-ip-util/main/vyges-metadata.json",
@@ -1094,7 +1094,7 @@
       "repo": "vyges-ip/cf-sram-1024x32",
       "name": "cf-sram-1024x32",
       "version": "1.0.0",
-      "content_hash": "929b6e262372be5414429d5f740dc42db4d9d7c1378a76dc42f0ebd08f77cf5a",
+      "content_hash": "fa1204a59f000de180ccbf6ca1f28c6628447014877f34eae2300215effb4808",
       "default_branch": "main",
       "metadata_path": "metadata/cf-sram-1024x32.json",
       "manifest_url": "https://raw.githubusercontent.com/vyges-ip/cf-sram-1024x32/main/vyges-metadata.json",
@@ -1102,14 +1102,14 @@
         "category": null,
         "subcategories": [
           {
-            "main_category": "Memory",
-            "sub_category": "SRAM"
+            "main_category": "Memory Subsystems",
+            "sub_category": "SRAM Macros"
           }
         ],
         "keywords": [
           {
-            "main_category": "Memory",
-            "sub_category": "SRAM"
+            "main_category": "Memory Subsystems",
+            "sub_category": "SRAM Macros"
           }
         ],
         "design_type": [
@@ -1125,7 +1125,7 @@
       "repo": "vyges-ip/cf-sram-4096x32",
       "name": "cf-sram-4096x32",
       "version": "1.0.0",
-      "content_hash": "ac58ea3e4f6879a943c4a1dead1fc2fd9a0558643339b1a6a3bf0efeebe00941",
+      "content_hash": "3a624372e296392010056f554679fdab52db94ca48452d51108adf25c44dd6bd",
       "default_branch": "main",
       "metadata_path": "metadata/cf-sram-4096x32.json",
       "manifest_url": "https://raw.githubusercontent.com/vyges-ip/cf-sram-4096x32/main/vyges-metadata.json",
@@ -1133,14 +1133,14 @@
         "category": null,
         "subcategories": [
           {
-            "main_category": "Memory",
-            "sub_category": "SRAM"
+            "main_category": "Memory Subsystems",
+            "sub_category": "SRAM Macros"
           }
         ],
         "keywords": [
           {
-            "main_category": "Memory",
-            "sub_category": "SRAM"
+            "main_category": "Memory Subsystems",
+            "sub_category": "SRAM Macros"
           }
         ],
         "design_type": [
@@ -1303,7 +1303,7 @@
       "repo": "vyges-ip/coralnpu-core",
       "name": "coralnpu-core",
       "version": "0.1.0",
-      "content_hash": "77e66f5cdb75a6f9547c0cf0b1bf82a0de0b6c5156906d1bfb075903ca925bd7",
+      "content_hash": "e804ecfc7945eace85c4fac1b83cf37cdd51dfe05495384b42a416faacf2be2b",
       "default_branch": "main",
       "metadata_path": "metadata/coralnpu-core.json",
       "manifest_url": "https://raw.githubusercontent.com/vyges-ip/coralnpu-core/main/vyges-metadata.json",
@@ -1788,7 +1788,7 @@
       "repo": "vyges-ip/cva6",
       "name": "cva6",
       "version": "0.1.0",
-      "content_hash": "88ba470855ee6f14e512d2e39ab90db3dbd5b690982425ddd204f46fc89a0568",
+      "content_hash": "35f8dbb162f758e81a4a213f5a63b0f84992d80aceb3d9919658e1ad19d199c2",
       "default_branch": "main",
       "metadata_path": "metadata/cva6.json",
       "manifest_url": "https://raw.githubusercontent.com/vyges-ip/cva6/main/vyges-metadata.json",
@@ -2933,7 +2933,7 @@
       "repo": "vyges-ip/opentitan-otp-macro",
       "name": "opentitan-otp-macro",
       "version": "0.1.0",
-      "content_hash": "244aa7df4ccdd2bbf5ebc6850e59fa53bc895ff8e20282f8c782453c5756b2ee",
+      "content_hash": "621f9839a9cc9527cd00812017806aa2e70f35d1be7f76d4610d6724af810c6c",
       "default_branch": "main",
       "metadata_path": "metadata/opentitan-otp-macro.json",
       "manifest_url": "https://raw.githubusercontent.com/vyges-ip/opentitan-otp-macro/main/vyges-metadata.json",
@@ -3083,7 +3083,7 @@
       "repo": "vyges-ip/opentitan-prim-xilinx",
       "name": "opentitan-prim-xilinx",
       "version": "0.1.0",
-      "content_hash": "7ec062910377692bee2d8d2c0a1c76aa59317bdca2d57d75ec915f185ddd9944",
+      "content_hash": "6181eec2842a479b5ee07e83b9ff41cb68508446767929661fe5a2c475412fdf",
       "default_branch": "main",
       "metadata_path": "metadata/opentitan-prim-xilinx.json",
       "manifest_url": "https://raw.githubusercontent.com/vyges-ip/opentitan-prim-xilinx/main/vyges-metadata.json",
@@ -3343,7 +3343,7 @@
       "repo": "vyges-ip/opentitan-spi-device",
       "name": "opentitan-spi-device",
       "version": "0.1.0",
-      "content_hash": "47384e767dd6ab01a3a9e22252cab7d43dfefa86d10aff2d1c5155d4da18d075",
+      "content_hash": "2eb87f0297f01a23d01c950098ed005cbd169d23a85b9604dabdaae3e0b51a37",
       "default_branch": "main",
       "metadata_path": "metadata/opentitan-spi-device.json",
       "manifest_url": "https://raw.githubusercontent.com/vyges-ip/opentitan-spi-device/main/vyges-metadata.json",
@@ -3642,7 +3642,7 @@
       "repo": "vyges-ip/pulp-riscv-dbg",
       "name": "pulp-riscv-dbg",
       "version": "0.1.0",
-      "content_hash": "80a9df25ade63eab090aada55a217e8ad8c45d068a45a1ee52cec7bd1ec7b7fa",
+      "content_hash": "7c8c001864b8ad461efc1da71a280c40cbd8ce2ff7fa27c039d17cf35c33b4e7",
       "default_branch": "main",
       "metadata_path": "metadata/pulp-riscv-dbg.json",
       "manifest_url": "https://raw.githubusercontent.com/vyges-ip/pulp-riscv-dbg/main/vyges-metadata.json",
@@ -3672,7 +3672,7 @@
       "repo": "vyges-ip/pwm-controller",
       "name": "pwm-controller",
       "version": "0.1.0",
-      "content_hash": "faa96a58168e6bcffc88c45b4984c844ab3760ab7511145f52d59dfba58e05f8",
+      "content_hash": "99f1e477215dd70fdf3c3f7a7308ee037629c2e244c15730035b07dbb7a2698c",
       "default_branch": "main",
       "metadata_path": "metadata/pwm-controller.json",
       "manifest_url": "https://raw.githubusercontent.com/vyges-ip/pwm-controller/main/vyges-metadata.json",
@@ -3704,7 +3704,7 @@
       "repo": "vyges-ip/riscduino-pwm",
       "name": "riscduino-pwm",
       "version": "0.1.0",
-      "content_hash": "13f8126fdb24d17cf93e9dc17282304585df475d6de97dc308e1eddb3c0f2470",
+      "content_hash": "d9d5881c4461ce7d71a9e5fb7c9dceb0d75d30023ebdd9243ee49b40d386f606",
       "default_branch": "main",
       "metadata_path": "metadata/riscduino-pwm.json",
       "manifest_url": "https://raw.githubusercontent.com/vyges-ip/riscduino-pwm/main/vyges-metadata.json",
@@ -4162,7 +4162,7 @@
       "repo": "vyges-ip/tech_cells_generic",
       "name": "tech_cells_generic",
       "version": "0.2.3",
-      "content_hash": "78fffcfcd73c35720ddbc01c953ee35f76e2e524caac82c4155649ca9cff374e",
+      "content_hash": "8df5c51d9fadb3eed8dbe7e616162643ea30026bdc6bc4b64f9a13f34fe9a67a",
       "default_branch": "main",
       "metadata_path": "metadata/tech_cells_generic.json",
       "manifest_url": "https://raw.githubusercontent.com/vyges-ip/tech_cells_generic/main/vyges-metadata.json",
@@ -4170,13 +4170,13 @@
         "category": null,
         "subcategories": [
           {
-            "main_category": "Building Blocks",
+            "main_category": "Base Libraries",
             "sub_category": "Tech-Abstract Cells"
           }
         ],
         "keywords": [
           {
-            "main_category": "Building Blocks",
+            "main_category": "Base Libraries",
             "sub_category": "Tech-Abstract Cells"
           }
         ],
@@ -4253,19 +4253,23 @@
       "repo": "vyges-ip/usb-cdc",
       "name": "usb-cdc",
       "version": "0.1.0",
-      "content_hash": "c5e7ffff284bc3d891c726f8284a9ee702ba9d92f9bddff03fd078638dd721d3",
+      "content_hash": "14818471cfaa6373f1d7877fe0ca0a895f208f31f23c11ffbf36aae715d6ab5f",
       "default_branch": "main",
       "metadata_path": "metadata/usb-cdc.json",
       "manifest_url": "https://raw.githubusercontent.com/vyges-ip/usb-cdc/main/vyges-metadata.json",
       "search": {
         "category": null,
         "subcategories": [
-          "communication",
-          "usb"
+          {
+            "main_category": "Interface Controllers",
+            "sub_category": "Serial Interfaces"
+          }
         ],
         "keywords": [
-          "communication",
-          "usb"
+          {
+            "main_category": "Interface Controllers",
+            "sub_category": "Serial Interfaces"
+          }
         ],
         "design_type": [
           "digital",
@@ -4578,7 +4582,7 @@
       "repo": "vyges-ip/vexriscv",
       "name": "vexriscv",
       "version": "0.1.0",
-      "content_hash": "298e37b8b5f853381cb5363aeeeea4c3830930b9aad6638d50698102d57987e9",
+      "content_hash": "958b4e888116a58370fe84647882968b9d1df1158b6c46ff991e4f7257e7b868",
       "default_branch": "main",
       "metadata_path": "metadata/vexriscv.json",
       "manifest_url": "https://raw.githubusercontent.com/vyges-ip/vexriscv/main/vyges-metadata.json",
@@ -4698,7 +4702,7 @@
       "repo": "vyges-ip/vyges-pinmux-lite",
       "name": "vyges-pinmux-lite",
       "version": "0.1.0",
-      "content_hash": "259f51df47799fed7e1c53e691c4253a461cda183837fdcc87dd7d9a115808c7",
+      "content_hash": "f862e8686b768429596d6d93c4eb19a2fe9c5f9339559bf9189d8b5eb027e7a9",
       "default_branch": "main",
       "metadata_path": "metadata/vyges-pinmux-lite.json",
       "manifest_url": "https://raw.githubusercontent.com/vyges-ip/vyges-pinmux-lite/main/vyges-metadata.json",
@@ -4748,7 +4752,7 @@
       "repo": "vyges-ip/vyges-rv-dbg-tlul",
       "name": "vyges-rv-dbg-tlul",
       "version": "0.1.0",
-      "content_hash": "702aa70bb5d719d66afb2161fc7ed2b1dd111d02e49893f2cdc79440ff6a5f20",
+      "content_hash": "91c7b8848df8a67a2fc218b874f1398e63ead35544dc2c714f269e2950336ae3",
       "default_branch": "main",
       "metadata_path": "metadata/vyges-rv-dbg-tlul.json",
       "manifest_url": "https://raw.githubusercontent.com/vyges-ip/vyges-rv-dbg-tlul/main/vyges-metadata.json",
@@ -4838,19 +4842,23 @@
       "repo": "vyges-ip/wrapped-wb-hyperram",
       "name": "wrapped-wb-hyperram",
       "version": "0.1.0",
-      "content_hash": "dffcf41a4e8f3c169c96ad3027d1c71ad9fc41176b63ae1aafbb0ce93ece3883",
+      "content_hash": "1466f7312cdec963ac9cb9d919acc6e27c2ca7071116513bc0f6801141ec5c07",
       "default_branch": "main",
       "metadata_path": "metadata/wrapped-wb-hyperram.json",
       "manifest_url": "https://raw.githubusercontent.com/vyges-ip/wrapped-wb-hyperram/main/vyges-metadata.json",
       "search": {
         "category": null,
         "subcategories": [
-          "memory-controller",
-          "external-interface"
+          {
+            "main_category": "Memory Subsystems",
+            "sub_category": "DRAM Controllers"
+          }
         ],
         "keywords": [
-          "memory-controller",
-          "external-interface"
+          {
+            "main_category": "Memory Subsystems",
+            "sub_category": "DRAM Controllers"
+          }
         ],
         "design_type": [
           "digital",

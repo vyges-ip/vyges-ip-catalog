@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-20T02:25:39Z",
-  "updated": "2026-04-20T02:25:39Z",
+  "updated": "2026-12-31T05:08:23Z",
   "source": {
     "type": "git",
     "url": "https://github.com/google-coral/coralnpu",
@@ -96,8 +96,18 @@
   ],
   "performance": {
     "frequency": "500MHz",
-    "power": "1.2W",
-    "area": "1.5mm^2"
+    "power": {
+      "value": 1.2,
+      "unit": "W",
+      "description": "Estimate; its source is not recorded.",
+      "measurement_type": "estimate"
+    },
+    "area": {
+      "value": 1.5,
+      "unit": "mm\u00b2",
+      "description": "Estimate; its source is not recorded.",
+      "measurement_type": "estimate"
+    }
   },
   "architecture": {
     "type": "processor",

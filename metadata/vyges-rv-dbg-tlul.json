@@ -17,7 +17,7 @@
     "digital"
   ],
   "created": "2026-04-16T04:22:21Z",
-  "updated": "2026-04-16T21:03:47Z",
+  "updated": "2026-12-31T05:08:23Z",
   "source": {
     "type": "git",
     "url": "https://github.com/vyges-ip/vyges-rv-dbg-tlul",
@@ -195,9 +195,9 @@
     },
     {
       "name": "IdcodeValue",
-      "type": "logic [31:0]",
+      "type": "logic",
       "default": "32'h1000_0001",
-      "description": "32-bit IDCODE reported on JTAG TAP"
+      "description": "32-bit IDCODE reported on JTAG TAP. Declared as logic [31:0]."
     }
   ],
   "performance": {},
@@ -333,7 +333,7 @@
     "no_sv_keyword_conflicts": true
   },
   "defines": [],
-  "memory_regions": [
+  "_memory_regions": [
     {
       "name": "dm_regs",
       "offset": "0x0000",
@@ -360,7 +360,7 @@
     }
   ],
   "registers": [],
-  "soc_integration": {
+  "_soc_integration": {
     "xbar_slave_slots_consumed": 2,
     "xbar_slave_slots_note": "Two TL-UL slave subregions at base+0x000 (dm_regs) and base+0x800 (dm_mem). soc-generator emits both slots in the generated xbar.",
     "xbar_host_slots_consumed": 1,
@@ -400,7 +400,7 @@
     "clock_domain": "sys_clk",
     "clock_note": "JTAG TAP is clocked by jtag_tck (asynchronous to sys_clk); dmi_cdc inside pulp core handles the CDC."
   },
-  "firmware_integration": {
+  "_firmware_integration": {
     "firmware_visible_registers": false,
     "firmware_visible_registers_note": "The debug module is accessed exclusively by an external debugger over JTAG. It does not expose any firmware-programmable registers.",
     "linker_script_reserved_regions": [
@@ -423,7 +423,7 @@
       "gdb_target_remote": "openocd -f <openocd_cfg> -c 'init; target remote :3333' (BSCANE2 or external JTAG probe; cfg sets IDCODE + IR opcodes for the integrating SoC)"
     }
   },
-  "debug_spec": {
+  "_debug_spec": {
     "version": "0.13",
     "dmi_transport": [
       "jtag_tap",
@@ -446,7 +446,7 @@
     "authentication": "none",
     "authentication_note": "No authentication \u2014 debug is unconditionally enabled. For lifecycle-gated debug use opentitan-rv-dm with full OpenTitan lc_ctrl stack."
   },
-  "schema_integration": {
+  "_schema_integration": {
     "soc_spec_key": "debug_module",
     "soc_spec_ip_value": "vyges-rv-dbg-tlul",
     "required_schema_fields": [

@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-19T06:12:34Z",
-  "updated": "2026-12-06T22:09:23Z",
+  "updated": "2026-12-31T05:08:23Z",
   "source": {
     "type": "git",
     "url": "https://github.com/lowRISC/opentitan",
@@ -34,7 +34,7 @@
   ],
   "interfaces": [
     {
-      "type": "inout",
+      "type": "io",
       "direction": "both",
       "protocol": "custom",
       "port": "inout_io",
@@ -42,7 +42,7 @@
       "description": "Bidirectional pad for IO operations."
     },
     {
-      "type": "output",
+      "type": "data",
       "direction": "output",
       "protocol": "custom",
       "port": "in_o",
@@ -50,7 +50,7 @@
       "description": "Processed input data from the pad."
     },
     {
-      "type": "output",
+      "type": "data",
       "direction": "output",
       "protocol": "custom",
       "port": "in_raw_o",
@@ -58,7 +58,7 @@
       "description": "Raw, uninverted input data from the pad."
     },
     {
-      "type": "input",
+      "type": "control",
       "direction": "input",
       "protocol": "custom",
       "port": "ie_i",
@@ -66,7 +66,7 @@
       "description": "Input enable signal for the pad."
     },
     {
-      "type": "input",
+      "type": "data",
       "direction": "input",
       "protocol": "custom",
       "port": "out_i",
@@ -74,7 +74,7 @@
       "description": "Output data to drive the pad."
     },
     {
-      "type": "input",
+      "type": "control",
       "direction": "input",
       "protocol": "custom",
       "port": "oe_i",
@@ -82,7 +82,7 @@
       "description": "Output enable signal for the pad."
     },
     {
-      "type": "input",
+      "type": "control",
       "direction": "input",
       "protocol": "custom",
       "port": "attr_i",

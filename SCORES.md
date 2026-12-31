@@ -2,8 +2,8 @@
 
 - **Aggregate:** 86/100
 - **IPs scored:** 162
-- **Good (≥80):** 128
-- **Medium (60–79):** 26
+- **Good (≥80):** 127
+- **Medium (60–79):** 27
 - **High-risk (<60):** 8
 - **Scorer:** [vyges/metadata-scorer-action@v1](https://github.com/vyges/metadata-scorer-action/tree/v1)
 

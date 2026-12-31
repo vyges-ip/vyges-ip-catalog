@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-01T06:17:20Z",
-  "updated": "2026-04-01T06:17:20Z",
+  "updated": "2026-12-31T05:08:23Z",
   "source": {
     "type": "git",
     "url": "https://github.com/SpinalHDL/VexRiscv",
@@ -161,35 +161,29 @@
       "description": "Optional JTAG debug interface via plugin"
     }
   ],
-  "parameters": [
+  "_plugins": [
     {
       "name": "IBusCachedPlugin",
-      "type": "plugin",
       "description": "Instruction cache plugin (size, ways, line size configurable)"
     },
     {
       "name": "DBusCachedPlugin",
-      "type": "plugin",
       "description": "Data cache plugin (size, ways, line size configurable)"
     },
     {
       "name": "MmuPlugin",
-      "type": "plugin",
       "description": "MMU with TLB for Linux support"
     },
     {
       "name": "FpuPlugin",
-      "type": "plugin",
       "description": "IEEE 754 single/double precision FPU"
     },
     {
       "name": "CsrPlugin",
-      "type": "plugin",
       "description": "Machine/Supervisor/User mode CSR support"
     },
     {
       "name": "DecoderSimplePlugin",
-      "type": "plugin",
       "description": "Instruction decoder (RV32I/M/A/F/D/C extensions)"
     }
   ],
@@ -234,6 +228,7 @@
         "description": "Upstream project's testbench harness \u2014 see source repo."
       }
     ],
-    "coverage": "functional"
+    "coverage": "functional",
+    "status": "untested"
   }
 }

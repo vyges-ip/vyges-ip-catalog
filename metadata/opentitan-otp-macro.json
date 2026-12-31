@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-19T06:12:27Z",
-  "updated": "2026-12-06T22:09:23Z",
+  "updated": "2026-12-31T05:08:23Z",
   "source": {
     "type": "git",
     "url": "https://github.com/lowRISC/opentitan",
@@ -121,9 +121,9 @@
     },
     {
       "name": "RaclPolicySelVec",
-      "type": "top_racl_pkg::racl_policy_sel_t",
+      "type": "logic",
       "default": "'{otp_macro_reg_pkg::NumRegsPrim{0}}",
-      "description": "Vector of RACL policy selectors"
+      "description": "Vector of RACL policy selectors. Array of top_racl_pkg::racl_policy_sel_t."
     }
   ],
   "performance": {},

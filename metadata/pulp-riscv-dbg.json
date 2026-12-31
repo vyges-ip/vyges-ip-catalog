@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-16T04:22:21Z",
-  "updated": "2026-04-16T21:03:47Z",
+  "updated": "2026-12-31T05:08:23Z",
   "source": {
     "type": "git",
     "url": "https://github.com/pulp-platform/riscv-dbg",
@@ -175,9 +175,9 @@
     },
     {
       "name": "SelectableHarts",
-      "type": "logic [NrHarts-1:0]",
+      "type": "logic",
       "default": "{NrHarts{1'b1}}",
-      "description": "Bitmask of physically available harts \u2014 useful for systems that don't use contiguous hart numbers"
+      "description": "Bitmask of physically available harts \u2014 useful for systems that don't use contiguous hart numbers. Declared as logic [NrHarts-1:0]."
     },
     {
       "name": "ReadByteEnable",

@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-16T04:22:21Z",
-  "updated": "2026-04-16T04:22:21Z",
+  "updated": "2026-12-31T05:08:23Z",
   "source": {
     "type": "git",
     "url": "https://github.com/pulp-platform/tech_cells_generic",
@@ -81,7 +81,7 @@
   },
   "categories": [
     {
-      "main_category": "Building Blocks",
+      "main_category": "Base Libraries",
       "sub_category": "Tech-Abstract Cells"
     }
   ],

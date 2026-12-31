@@ -14,13 +14,14 @@
     "memory"
   ],
   "created": "2026-04-16T15:00:00Z",
-  "updated": "2026-07-01T20:49:38Z",
+  "updated": "2026-12-31T05:08:23Z",
   "source": {
-    "type": "bundle",
-    "url": "https://github.com/vyges-ip/cf-sram",
+    "type": "git",
+    "url": "https://github.com/chipfoundry/CF_SRAM_1024x32",
     "private": false,
     "containsEncryptedPayload": false,
-    "indexing": true
+    "indexing": true,
+    "commit": "fc50e6372dff66492cf8d066cb8b6cedcca30f67"
   },
   "maintainers": [
     {
@@ -205,8 +206,8 @@
   },
   "categories": [
     {
-      "main_category": "Memory",
-      "sub_category": "SRAM"
+      "main_category": "Memory Subsystems",
+      "sub_category": "SRAM Macros"
     }
   ],
   "keywords": [
@@ -240,13 +241,16 @@
     "hdl/CF_SRAM_1024x32_stub.v",
     "hdl/CF_SRAM_1024x32.tt_180V_25C.v"
   ],
-  "hardened_files": [
-    "gds/CF_SRAM_1024x32.gds",
-    "lef/CF_SRAM_1024x32.lef",
-    "lib/CF_SRAM_1024x32_tt_180V_25C.lib",
-    "lib/CF_SRAM_1024x32_ff_195V_100C.lib",
-    "lib/CF_SRAM_1024x32_ss_160V_100C.lib"
-  ],
+  "hardened_artifacts": {
+    "gds": "gds/CF_SRAM_1024x32.gds",
+    "lef": "lef/CF_SRAM_1024x32.lef",
+    "lib_corners": {
+      "tt_180V_25C": "lib/CF_SRAM_1024x32_tt_180V_25C.lib",
+      "ff_195V_100C": "lib/CF_SRAM_1024x32_ff_195V_100C.lib",
+      "ss_160V_100C": "lib/CF_SRAM_1024x32_ss_160V_100C.lib"
+    },
+    "hdl_stub": "hdl/CF_SRAM_1024x32_stub.v"
+  },
   "rtl_quality": {
     "module_prefixed": true,
     "defines_prefixed": true,
@@ -260,7 +264,7 @@
     "no_sv_keyword_conflicts": true
   },
   "defines": [],
-  "soc_integration": {
+  "_soc_integration": {
     "openlane_extra_lefs": [
       "lef/CF_SRAM_1024x32.lef"
     ],

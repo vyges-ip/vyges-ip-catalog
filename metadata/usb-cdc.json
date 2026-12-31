@@ -15,7 +15,7 @@
     "interface"
   ],
   "created": "2026-05-20T01:59:00Z",
-  "updated": "2026-05-20T01:59:00Z",
+  "updated": "2026-12-31T05:08:23Z",
   "source": {
     "type": "git",
     "url": "https://github.com/ulixxe/usb_cdc",
@@ -50,7 +50,7 @@
       "description": "Active-low reset"
     },
     {
-      "type": "interface",
+      "type": "io",
       "direction": "bidirectional",
       "protocol": "usb-2.0-fs",
       "port": "dp_io / dn_io",
@@ -71,7 +71,7 @@
       "description": "Per-channel RX byte stream from host to device"
     }
   ],
-  "platforms": {
+  "_platforms": {
     "fpga": {
       "validated": [
         "fomu",
@@ -85,8 +85,10 @@
     }
   },
   "categories": [
-    "communication",
-    "usb"
+    {
+      "main_category": "Interface Controllers",
+      "sub_category": "Serial Interfaces"
+    }
   ],
   "tags": [
     "usb",
@@ -95,5 +97,9 @@
     "full-speed",
     "serial"
   ],
-  "notes": "Mirror of github.com/ulixxe/usb_cdc. Complements opentitan-usbdev (device-mode controller without CDC class). CDC is the canonical USB class for /dev/ttyUSB0-style serial communication."
+  "_notes": "Mirror of github.com/ulixxe/usb_cdc. Complements opentitan-usbdev (device-mode controller without CDC class). CDC is the canonical USB class for /dev/ttyUSB0-style serial communication.",
+  "keywords": [
+    "usb",
+    "communication"
+  ]
 }

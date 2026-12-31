@@ -3,8 +3,8 @@
   "ip_count": 162,
   "aggregate": 86,
   "tiers": {
-    "Good": 128,
-    "Medium": 26,
+    "Good": 127,
+    "Medium": 27,
     "High-risk": 8
   },
   "ips": [
@@ -1720,22 +1720,6 @@
       ]
     },
     {
-      "ip": "vexriscv",
-      "score": 90,
-      "tier": "Good",
-      "breakdown": {
-        "identity": 20,
-        "interfaces": 25,
-        "parameters": 10,
-        "implementation": 10,
-        "verification": 15,
-        "provenance": 10
-      },
-      "gaps": [
-        "implementation: asic{} or fpga{}"
-      ]
-    },
-    {
       "ip": "coralnpu-rvv-backend",
       "score": 88,
       "tier": "Good",
@@ -2020,24 +2004,6 @@
       ]
     },
     {
-      "ip": "riscduino-pwm",
-      "score": 83,
-      "tier": "Good",
-      "breakdown": {
-        "identity": 20,
-        "interfaces": 25,
-        "parameters": 6,
-        "implementation": 10,
-        "verification": 15,
-        "provenance": 7
-      },
-      "gaps": [
-        "parameters: parameters[].description",
-        "implementation: asic{} or fpga{}",
-        "provenance: maintainers[]"
-      ]
-    },
-    {
       "ip": "sky130-potentiometric-dac",
       "score": 83,
       "tier": "Good",
@@ -2112,6 +2078,23 @@
       ]
     },
     {
+      "ip": "vexriscv",
+      "score": 80,
+      "tier": "Good",
+      "breakdown": {
+        "identity": 20,
+        "interfaces": 25,
+        "parameters": 0,
+        "implementation": 10,
+        "verification": 15,
+        "provenance": 10
+      },
+      "gaps": [
+        "parameters: parameters (none declared)",
+        "implementation: asic{} or fpga{}"
+      ]
+    },
+    {
       "ip": "vyges-axi-dram-xbar",
       "score": 80,
       "tier": "Good",
@@ -2127,6 +2110,24 @@
         "implementation: asic{} or fpga{}",
         "verification: test.coverage",
         "verification: test.testbenches"
+      ]
+    },
+    {
+      "ip": "riscduino-pwm",
+      "score": 77,
+      "tier": "Medium",
+      "breakdown": {
+        "identity": 20,
+        "interfaces": 25,
+        "parameters": 0,
+        "implementation": 10,
+        "verification": 15,
+        "provenance": 7
+      },
+      "gaps": [
+        "parameters: parameters (none declared)",
+        "implementation: asic{} or fpga{}",
+        "provenance: maintainers[]"
       ]
     },
     {

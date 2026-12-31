@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-05-29T16:46:39Z",
-  "updated": "2026-05-29T16:46:39Z",
+  "updated": "2026-12-31T05:08:23Z",
   "source": {
     "type": "git",
     "url": "https://github.com/chipfoundry/CF_IP_UTIL",
@@ -39,7 +39,7 @@
       "description": "Utility-library primitives are clocked combinational/sequential cells; clock/reset ports are per-module (see rtl/cf_util_lib.v)."
     }
   ],
-  "modules": [
+  "_modules": [
     {
       "name": "cf_util_fifo",
       "description": "Synchronous FIFO (parameterized depth/width)."

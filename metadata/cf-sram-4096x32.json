@@ -14,13 +14,14 @@
     "memory"
   ],
   "created": "2026-07-01T20:48:57Z",
-  "updated": "2026-07-01T20:48:57Z",
+  "updated": "2026-12-31T05:08:23Z",
   "source": {
-    "type": "bundle",
-    "url": "https://github.com/vyges-ip/cf-sram-4096x32",
+    "type": "git",
+    "url": "https://github.com/chipfoundry/CF_SRAM_4096x32",
     "private": false,
     "containsEncryptedPayload": false,
-    "indexing": true
+    "indexing": true,
+    "commit": "e7650dc5e7ce4382066f54e817a8732672ae8276"
   },
   "maintainers": [
     {
@@ -203,8 +204,8 @@
   },
   "categories": [
     {
-      "main_category": "Memory",
-      "sub_category": "SRAM"
+      "main_category": "Memory Subsystems",
+      "sub_category": "SRAM Macros"
     }
   ],
   "keywords": [
@@ -239,11 +240,13 @@
     "hdl/bus_wrapper/CF_SRAM_4096x32_wb_wrapper.v",
     "hdl/controllers/ram_controller_wb.v"
   ],
-  "hardened_files": [
-    "gds/CF_SRAM_4096x32.gds",
-    "lef/CF_SRAM_4096x32.lef",
-    "lib/CF_SRAM_4096x32.lib"
-  ],
+  "hardened_artifacts": {
+    "gds": "gds/CF_SRAM_4096x32.gds",
+    "lef": "lef/CF_SRAM_4096x32.lef",
+    "lib_corners": {
+      "tt_180V_25C": "lib/CF_SRAM_4096x32.lib"
+    }
+  },
   "rtl_quality": {
     "module_prefixed": true,
     "defines_prefixed": true,
@@ -257,7 +260,7 @@
     "no_sv_keyword_conflicts": true
   },
   "defines": [],
-  "soc_integration": {
+  "_soc_integration": {
     "openlane_extra_lefs": [
       "lef/CF_SRAM_4096x32.lef"
     ],
