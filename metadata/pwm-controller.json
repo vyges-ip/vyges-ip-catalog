@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-03-27T21:43:25Z",
-  "updated": "2026-12-31T05:08:23Z",
+  "updated": "2026-12-31T05:35:18Z",
   "source": {
     "type": "git",
     "url": "https://github.com/vyges/pwm-controller",
@@ -210,11 +210,6 @@
       "description": "Bit-width for APB address bus."
     }
   ],
-  "performance": {
-    "frequency_range": "0.1Hz to 100MHz",
-    "duty_cycle_resolution": "0.001%",
-    "phase_resolution": "0.01\u00b0"
-  },
   "architecture": {
     "type": "peripheral",
     "features": [
@@ -320,5 +315,6 @@
     "schema": {
       "version": "1.0.0"
     }
-  }
+  },
+  "top_module": "pwm_controller"
 }

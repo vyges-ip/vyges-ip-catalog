@@ -3,8 +3,8 @@
   "ip_count": 162,
   "aggregate": 86,
   "tiers": {
-    "Good": 127,
-    "Medium": 27,
+    "Good": 125,
+    "Medium": 29,
     "High-risk": 8
   },
   "ips": [
@@ -94,6 +94,20 @@
     },
     {
       "ip": "picorv32",
+      "score": 100,
+      "tier": "Good",
+      "breakdown": {
+        "identity": 20,
+        "interfaces": 25,
+        "parameters": 10,
+        "implementation": 20,
+        "verification": 15,
+        "provenance": 10
+      },
+      "gaps": []
+    },
+    {
+      "ip": "sd-card-controller",
       "score": 100,
       "tier": "Good",
       "breakdown": {
@@ -1672,22 +1686,6 @@
       ]
     },
     {
-      "ip": "sd-card-controller",
-      "score": 90,
-      "tier": "Good",
-      "breakdown": {
-        "identity": 20,
-        "interfaces": 15,
-        "parameters": 10,
-        "implementation": 20,
-        "verification": 15,
-        "provenance": 10
-      },
-      "gaps": [
-        "interfaces: interfaces[].type=bus"
-      ]
-    },
-    {
       "ip": "sky130-comparator",
       "score": 90,
       "tier": "Good",
@@ -1701,22 +1699,6 @@
       },
       "gaps": [
         "parameters: parameters (none declared)"
-      ]
-    },
-    {
-      "ip": "sky130-sar-adc",
-      "score": 90,
-      "tier": "Good",
-      "breakdown": {
-        "identity": 20,
-        "interfaces": 15,
-        "parameters": 10,
-        "implementation": 20,
-        "verification": 15,
-        "provenance": 10
-      },
-      "gaps": [
-        "interfaces: interfaces[].type=bus"
       ]
     },
     {
@@ -2023,39 +2005,20 @@
       ]
     },
     {
-      "ip": "sky130-bandgap-reference",
+      "ip": "sky130-sar-adc",
       "score": 80,
       "tier": "Good",
       "breakdown": {
         "identity": 20,
-        "interfaces": 5,
-        "parameters": 10,
+        "interfaces": 15,
+        "parameters": 0,
         "implementation": 20,
         "verification": 15,
         "provenance": 10
       },
       "gaps": [
-        "interfaces: interfaces[].type=clock",
-        "interfaces: interfaces[].type=reset",
-        "interfaces: interfaces[].type=bus"
-      ]
-    },
-    {
-      "ip": "sky130-opamp",
-      "score": 80,
-      "tier": "Good",
-      "breakdown": {
-        "identity": 20,
-        "interfaces": 5,
-        "parameters": 10,
-        "implementation": 20,
-        "verification": 15,
-        "provenance": 10
-      },
-      "gaps": [
-        "interfaces: interfaces[].type=clock",
-        "interfaces: interfaces[].type=reset",
-        "interfaces: interfaces[].type=bus"
+        "interfaces: interfaces[].type=bus",
+        "parameters: parameters (none declared)"
       ]
     },
     {
@@ -2276,6 +2239,44 @@
         "parameters: parameters (none declared)",
         "implementation: asic{} or fpga{}",
         "verification: test.testbenches"
+      ]
+    },
+    {
+      "ip": "sky130-bandgap-reference",
+      "score": 70,
+      "tier": "Medium",
+      "breakdown": {
+        "identity": 20,
+        "interfaces": 5,
+        "parameters": 0,
+        "implementation": 20,
+        "verification": 15,
+        "provenance": 10
+      },
+      "gaps": [
+        "interfaces: interfaces[].type=clock",
+        "interfaces: interfaces[].type=reset",
+        "interfaces: interfaces[].type=bus",
+        "parameters: parameters (none declared)"
+      ]
+    },
+    {
+      "ip": "sky130-opamp",
+      "score": 70,
+      "tier": "Medium",
+      "breakdown": {
+        "identity": 20,
+        "interfaces": 5,
+        "parameters": 0,
+        "implementation": 20,
+        "verification": 15,
+        "provenance": 10
+      },
+      "gaps": [
+        "interfaces: interfaces[].type=clock",
+        "interfaces: interfaces[].type=reset",
+        "interfaces: interfaces[].type=bus",
+        "parameters: parameters (none declared)"
       ]
     },
     {

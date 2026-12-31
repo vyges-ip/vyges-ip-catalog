@@ -13,7 +13,7 @@
     "digital"
   ],
   "created": "2026-04-01T05:14:44Z",
-  "updated": "2026-04-02T04:30:00Z",
+  "updated": "2026-12-31T05:35:18Z",
   "source": {
     "type": "git",
     "url": "https://github.com/iic-jku/SKY130_SAR-ADC1",
@@ -32,14 +32,6 @@
     }
   ],
   "interfaces": [
-    {
-      "type": "clock",
-      "direction": "input",
-      "protocol": "generic",
-      "port": "clk",
-      "width": 1,
-      "description": "Clock input for the ADC."
-    },
     {
       "type": "reset",
       "direction": "input",
@@ -79,34 +71,42 @@
       "port": "data_valid",
       "width": 1,
       "description": "Indicates when the output data is valid."
-    }
-  ],
-  "parameters": [
-    {
-      "name": "RESOLUTION",
-      "type": "int",
-      "default": 12,
-      "description": "Resolution of the ADC in bits."
     },
     {
-      "name": "VREF",
-      "type": "int",
-      "default": 3300,
-      "description": "Reference voltage for the ADC in millivolts."
-    },
-    {
-      "name": "CLK_FREQ",
-      "type": "int",
-      "default": 50000000,
-      "description": "Clock frequency in Hz."
+      "type": "clock",
+      "signals": [
+        {
+          "name": "clk_dig_dummy",
+          "direction": "input"
+        },
+        {
+          "name": "clk_vcm",
+          "direction": "input"
+        }
+      ]
     }
   ],
+  "parameters": [],
   "performance": {
     "resolution_bits": 12,
-    "sampling_rate_sps": 1000000,
-    "power_consumption_mw": 1.2,
-    "snr_db": 72.5,
-    "enob_bits": 11.8
+    "sampling_rate_ksps": {
+      "min": 7.36,
+      "typical": 824,
+      "max": 1203
+    },
+    "power": {
+      "value": 335,
+      "unit": "\u00b5W",
+      "description": "Typical-power test case; 68 \u00b5W in the low-power test case.",
+      "measurement_type": "other"
+    },
+    "area": {
+      "value": 0.178,
+      "unit": "mm\u00b2",
+      "description": "With the common-mode voltage generator; 0.124 mm\u00b2 without.",
+      "measurement_type": "other"
+    },
+    "source": "rtl/README.md"
   },
   "architecture": {
     "type": "peripheral",
@@ -383,5 +383,6 @@
     "width_clean": false,
     "no_sv_keyword_conflicts": true
   },
-  "defines": []
+  "defines": [],
+  "top_module": "adc_top"
 }

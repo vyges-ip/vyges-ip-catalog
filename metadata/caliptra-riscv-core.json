@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-19T06:10:39Z",
-  "updated": "2026-04-19T06:10:39Z",
+  "updated": "2026-12-31T05:35:18Z",
   "source": {
     "type": "git",
     "url": "https://github.com/chipsalliance/caliptra-rtl",
@@ -156,11 +156,6 @@
       "description": "Width of the AXI bus priority."
     }
   ],
-  "performance": {
-    "frequency": "500MHz",
-    "throughput": "1.5 DMIPS/MHz",
-    "latency": "1 cycle for single-cycle instructions"
-  },
   "architecture": {
     "type": "processor",
     "features": [

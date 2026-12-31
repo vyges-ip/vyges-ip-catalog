@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-19T06:11:19Z",
-  "updated": "2026-04-19T06:11:19Z",
+  "updated": "2026-12-31T05:35:18Z",
   "source": {
     "type": "git",
     "url": "https://github.com/openhwgroup/cv32e40p",
@@ -42,28 +42,30 @@
       "description": "Open Bus Interface (OBI) master interface for memory and peripheral access."
     },
     {
-      "type": "clock",
-      "direction": "input",
-      "protocol": "Clock",
-      "port": "clk",
-      "width": 1,
-      "description": "System clock input."
-    },
-    {
-      "type": "reset",
-      "direction": "input",
-      "protocol": "Reset",
-      "port": "rst_n",
-      "width": 1,
-      "description": "Active-low reset signal."
-    },
-    {
       "type": "interrupt",
       "direction": "input",
       "protocol": "Interrupt",
       "port": "irq",
       "width": 15,
       "description": "Interrupt request lines."
+    },
+    {
+      "type": "clock",
+      "signals": [
+        {
+          "name": "clk_i",
+          "direction": "input"
+        }
+      ]
+    },
+    {
+      "type": "reset",
+      "signals": [
+        {
+          "name": "rst_ni",
+          "direction": "input"
+        }
+      ]
     }
   ],
   "parameters": [
@@ -98,11 +100,6 @@
       "description": "Number of pipeline registers for other Floating-Point operations."
     }
   ],
-  "performance": {
-    "frequency": "500MHz",
-    "dmips": 2.85,
-    "coremark": 3.2
-  },
   "architecture": {
     "type": "processor",
     "features": [
@@ -184,5 +181,6 @@
     "schema": {
       "version": "1.0.0"
     }
-  }
+  },
+  "top_module": "cv32e40p_top"
 }

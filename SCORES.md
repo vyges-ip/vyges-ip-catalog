@@ -2,8 +2,8 @@
 
 - **Aggregate:** 86/100
 - **IPs scored:** 162
-- **Good (≥80):** 127
-- **Medium (60–79):** 27
+- **Good (≥80):** 125
+- **Medium (60–79):** 29
 - **High-risk (<60):** 8
 - **Scorer:** [vyges/metadata-scorer-action@v1](https://github.com/vyges/metadata-scorer-action/tree/v1)
 
@@ -43,6 +43,7 @@
 | `opentitan-rv-core-ibex` | 100 |
 | `opentitan-uart` | 100 |
 | `picorv32` | 100 |
+| `sd-card-controller` | 100 |
 | `vyges-rv-plic-lite` | 100 |
 | `vyges-spi-host-lite` | 100 |
 | `32bit-risc-core` | 98 |
@@ -55,4 +56,3 @@
 | `caliptra-prim` | 98 |
 | `caliptra-sha256` | 98 |
 | `caliptra-sha512` | 98 |
-| `coralnpu-core` | 98 |

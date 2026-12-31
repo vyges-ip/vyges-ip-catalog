@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-03-27T21:42:40Z",
-  "updated": "2026-03-27T21:42:40Z",
+  "updated": "2026-12-31T05:35:18Z",
   "source": {
     "type": "git",
     "url": "https://github.com/alexforencich/verilog-pcie",
@@ -104,12 +104,6 @@
       "description": "Width of the address bus for AXI and PCIe interfaces."
     },
     {
-      "name": "ID_WIDTH",
-      "type": "int",
-      "default": 8,
-      "description": "Width of the ID field for AXI transactions."
-    },
-    {
       "name": "AXIS_DATA_WIDTH",
       "type": "int",
       "default": 64,
@@ -122,11 +116,6 @@
       "description": "Width of the AXI Stream keep signal."
     }
   ],
-  "performance": {
-    "max_data_rate": "16 GT/s",
-    "latency": "Low",
-    "throughput": "High"
-  },
   "architecture": {
     "type": "peripheral",
     "features": [

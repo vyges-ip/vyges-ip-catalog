@@ -14,7 +14,7 @@
     "mixed-signal"
   ],
   "created": "2026-04-01T05:14:48Z",
-  "updated": "2026-04-02T04:30:00Z",
+  "updated": "2026-12-31T05:35:18Z",
   "source": {
     "type": "git",
     "url": "https://github.com/vsdip/avsdbgp_3v3_sky130_v2",
@@ -58,24 +58,16 @@
       "description": "Stable reference voltage output"
     }
   ],
-  "parameters": [
-    {
-      "name": "temperature_coefficient",
-      "type": "float",
-      "default": 0.0,
-      "description": "Temperature coefficient of the reference voltage in ppm/\u00b0C"
-    },
-    {
-      "name": "output_voltage",
-      "type": "float",
-      "default": 1.2,
-      "description": "Nominal output reference voltage in volts"
-    }
-  ],
+  "parameters": [],
   "performance": {
-    "temperature_range": "-40\u00b0C to 125\u00b0C",
-    "supply_voltage_range": "3.0V to 3.6V",
-    "output_voltage_accuracy": "\u00b11%"
+    "output_voltage_v": {
+      "min": 1.1949,
+      "typical": 1.19756,
+      "max": 1.19764,
+      "condition": "-40 to 140 \u00b0C, supply 3.3 V"
+    },
+    "supply_current_ua": 21.9636,
+    "source": "rtl/README.md (performance parameters)"
   },
   "architecture": {
     "type": "peripheral",

@@ -14,7 +14,7 @@
     "mixed-signal"
   ],
   "created": "2026-04-19T06:12:54Z",
-  "updated": "2026-04-19T06:12:54Z",
+  "updated": "2026-12-31T05:35:18Z",
   "source": {
     "type": "git",
     "url": "https://github.com/michaelk99/SKY130_CT-DSM",
@@ -89,9 +89,10 @@
     }
   ],
   "performance": {
-    "sampling_rate": "up to 1 MSPS",
-    "resolution": "16 bits",
-    "power_consumption": "low-power optimized"
+    "signal_bandwidth_hz": 128,
+    "max_oversampling_ratio": 256,
+    "target_snr_db": 130,
+    "source": "rtl/README.md: system-level design targets, not measured"
   },
   "architecture": {
     "type": "peripheral",

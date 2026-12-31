@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-03-27T21:43:23Z",
-  "updated": "2026-03-27T21:43:23Z",
+  "updated": "2026-12-31T05:35:18Z",
   "source": {
     "type": "git",
     "url": "https://github.com/vyges/sd-card-controller-ip",
@@ -120,6 +120,45 @@
       "port": "trace_data_o",
       "width": 32,
       "description": "Trace data output"
+    },
+    {
+      "type": "bus",
+      "direction": "slave",
+      "protocol": "APB",
+      "signals": [
+        {
+          "name": "PSEL_i",
+          "direction": "input"
+        },
+        {
+          "name": "PENABLE_i",
+          "direction": "input"
+        },
+        {
+          "name": "PWRITE_i",
+          "direction": "input"
+        },
+        {
+          "name": "PADDR_i",
+          "direction": "input"
+        },
+        {
+          "name": "PWDATA_i",
+          "direction": "input"
+        },
+        {
+          "name": "PRDATA_o",
+          "direction": "output"
+        },
+        {
+          "name": "PREADY_o",
+          "direction": "output"
+        },
+        {
+          "name": "PSLVERR_o",
+          "direction": "output"
+        }
+      ]
     }
   ],
   "parameters": [
@@ -137,9 +176,17 @@
     }
   ],
   "performance": {
-    "max_clock_frequency_mhz": 208,
-    "max_data_rate_mbps": 104,
-    "latency_ns": 10
+    "clock_frequency": {
+      "value": 50,
+      "unit": "MHz",
+      "description": "SD mode; 25 MHz in SPI mode, up to 100 MHz on the APB side. Design target, not measured.",
+      "measurement_type": "estimate"
+    },
+    "max_data_rate_mbytes_per_s": {
+      "sd_mode": 25,
+      "spi_mode": 12.5
+    },
+    "source": "README.md; design targets, not measured"
   },
   "architecture": {
     "type": "peripheral",
@@ -223,5 +270,6 @@
     "schema": {
       "version": "1.0.0"
     }
-  }
+  },
+  "top_module": "sdcard_controller"
 }

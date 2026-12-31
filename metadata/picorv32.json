@@ -15,7 +15,7 @@
     "digital"
   ],
   "created": "2026-03-27T21:42:55Z",
-  "updated": "2026-05-08T16:08:45Z",
+  "updated": "2026-12-31T05:35:18Z",
   "source": {
     "type": "git",
     "url": "https://github.com/YosysHQ/picorv32",
@@ -158,56 +158,56 @@
       "description": "Wishbone master interface (picorv32_wb variant; not used by Vyges TL-UL wrapper).",
       "signals": [
         {
-          "name": "wb_cyc_o",
+          "name": "wbm_cyc_o",
           "direction": "output",
           "type": "control",
           "width": 1,
           "description": "Wishbone bus cycle"
         },
         {
-          "name": "wb_stb_o",
+          "name": "wbm_stb_o",
           "direction": "output",
           "type": "control",
           "width": 1,
           "description": "Wishbone strobe"
         },
         {
-          "name": "wb_we_o",
+          "name": "wbm_we_o",
           "direction": "output",
           "type": "control",
           "width": 1,
           "description": "Wishbone write-enable"
         },
         {
-          "name": "wb_adr_o",
+          "name": "wbm_adr_o",
           "direction": "output",
           "type": "data",
           "width": 32,
           "description": "Wishbone address"
         },
         {
-          "name": "wb_dat_o",
+          "name": "wbm_dat_o",
           "direction": "output",
           "type": "data",
           "width": 32,
           "description": "Wishbone master-to-slave data"
         },
         {
-          "name": "wb_sel_o",
+          "name": "wbm_sel_o",
           "direction": "output",
           "type": "control",
           "width": 4,
           "description": "Wishbone byte-select"
         },
         {
-          "name": "wb_ack_i",
+          "name": "wbm_ack_i",
           "direction": "input",
           "type": "control",
           "width": 1,
           "description": "Wishbone slave acknowledge"
         },
         {
-          "name": "wb_dat_i",
+          "name": "wbm_dat_i",
           "direction": "input",
           "type": "data",
           "width": 32,
@@ -346,7 +346,8 @@
       "min": 750,
       "max": 2000,
       "unit": "LUTs"
-    }
+    },
+    "source": "README.md: 7-series Xilinx FPGAs"
   },
   "architecture": {
     "type": "processor",

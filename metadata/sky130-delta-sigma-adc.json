@@ -13,7 +13,7 @@
     "digital"
   ],
   "created": "2026-04-01T05:16:28Z",
-  "updated": "2026-04-02T04:30:00Z",
+  "updated": "2026-12-31T05:35:18Z",
   "source": {
     "type": "git",
     "url": "https://github.com/r09g/iadc",
@@ -73,14 +73,6 @@
       "description": "System clock input"
     },
     {
-      "type": "reset",
-      "direction": "input",
-      "protocol": "generic",
-      "port": "reset_n",
-      "width": 1,
-      "description": "Active-low reset input"
-    },
-    {
       "type": "analog",
       "direction": "input",
       "protocol": "generic",
@@ -103,6 +95,14 @@
       "port": "adc_out",
       "width": 12,
       "description": "12-bit digital output of the ADC"
+    },
+    {
+      "type": "reset",
+      "direction": "input",
+      "protocol": "generic",
+      "port": "rst_n",
+      "width": 1,
+      "description": "Active-low reset input"
     }
   ],
   "parameters": [
@@ -111,24 +111,12 @@
       "type": "int",
       "default": 12,
       "description": "Width of the ADC output data"
-    },
-    {
-      "name": "SAMPLE_RATE",
-      "type": "int",
-      "default": 10000,
-      "description": "Sampling rate of the ADC in samples per second"
-    },
-    {
-      "name": "SPI_MODE",
-      "type": "int",
-      "default": 0,
-      "description": "SPI mode configuration (0-3)"
     }
   ],
   "performance": {
     "resolution_bits": 12,
     "sampling_rate_ksps": 10,
-    "power_consumption_mw": null
+    "source": "README.md"
   },
   "architecture": {
     "type": "peripheral",

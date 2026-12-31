@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-03-27T21:42:37Z",
-  "updated": "2026-03-27T21:42:37Z",
+  "updated": "2026-12-31T05:35:18Z",
   "source": {
     "type": "git",
     "url": "https://github.com/alexforencich/verilog-ethernet",
@@ -78,24 +78,11 @@
       "type": "int",
       "default": 8,
       "description": "Width of the keep signal for AXI-Stream interface."
-    },
-    {
-      "name": "FRAME_FIFO_DEPTH",
-      "type": "int",
-      "default": 4096,
-      "description": "Depth of the frame FIFO in words."
-    },
-    {
-      "name": "PTP_ENABLE",
-      "type": "bit",
-      "default": 1,
-      "description": "Enable or disable Precision Time Protocol (PTP) support."
     }
   ],
   "performance": {
     "max_data_rate": "25 Gbps",
-    "latency": "Low",
-    "throughput": "High"
+    "source": "README.md"
   },
   "architecture": {
     "type": "peripheral",

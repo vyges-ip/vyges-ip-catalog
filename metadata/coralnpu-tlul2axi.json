@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-20T01:54:56Z",
-  "updated": "2026-04-20T01:54:56Z",
+  "updated": "2026-12-31T05:35:18Z",
   "source": {
     "type": "git",
     "url": "https://github.com/google-coral/coralnpu",
@@ -90,11 +90,6 @@
       "description": "Width of the user-defined field in bits."
     }
   ],
-  "performance": {
-    "max_frequency_mhz": 500,
-    "latency_cycles": 2,
-    "throughput_gbps": 16
-  },
   "architecture": {
     "type": "peripheral",
     "features": [
@@ -173,5 +168,6 @@
     "schema": {
       "version": "1.0.0"
     }
-  }
+  },
+  "top_module": "TLUL2Axi"
 }

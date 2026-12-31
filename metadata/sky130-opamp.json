@@ -13,7 +13,7 @@
     "analog"
   ],
   "created": "2026-04-01T05:17:08Z",
-  "updated": "2026-04-02T04:30:00Z",
+  "updated": "2026-12-31T05:35:18Z",
   "source": {
     "type": "git",
     "url": "https://github.com/JuliaAlva/caravel_fulgor_opamp",
@@ -73,31 +73,7 @@
       "description": "Ground terminal for the operational amplifier."
     }
   ],
-  "parameters": [
-    {
-      "name": "gain",
-      "type": "int",
-      "default": 100000,
-      "description": "Open-loop gain of the operational amplifier."
-    },
-    {
-      "name": "bandwidth",
-      "type": "int",
-      "default": 1000000,
-      "description": "Unity-gain bandwidth of the operational amplifier in Hz."
-    },
-    {
-      "name": "slew_rate",
-      "type": "int",
-      "default": 10,
-      "description": "Slew rate of the operational amplifier in V/\u00b5s."
-    }
-  ],
-  "performance": {
-    "gain": "100000",
-    "bandwidth": "1 MHz",
-    "slew_rate": "10 V/\u00b5s"
-  },
+  "parameters": [],
   "architecture": {
     "type": "peripheral",
     "features": [
