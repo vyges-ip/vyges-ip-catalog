@@ -1,7 +1,7 @@
 {
   "schema": "vyges-ip-catalog/index-v1",
-  "generated_at": "2026-12-31T23:05:55+00:00",
-  "generated_sha": "4bae0bdae2e97a4c524ce4fa1362e87c8574931c",
+  "generated_at": "2027-01-01T05:11:38+00:00",
+  "generated_sha": "58dad850f5fae7769efee33cc3868e6af72a0a13",
   "repo": "vyges-ip/vyges-ip-catalog",
   "org": "vyges-ip",
   "repo_count": 173,
@@ -3523,7 +3523,7 @@
       "repo": "vyges-ip/opentitan-usbdev",
       "name": "opentitan-usbdev",
       "version": "0.1.0",
-      "content_hash": "1d0d187aa6f04c690634df83dcd2f3c7b0a9a48c1073928ab71f9515bbec3910",
+      "content_hash": "988924acc1523d8dd9bf4d218ca8c7eff6c898dd8c9b23cd740a5323959243c9",
       "default_branch": "main",
       "metadata_path": "metadata/opentitan-usbdev.json",
       "manifest_url": "https://raw.githubusercontent.com/vyges-ip/opentitan-usbdev/main/vyges-metadata.json",
