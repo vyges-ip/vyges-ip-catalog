@@ -1,11 +1,11 @@
 # vyges-ip-catalog — sync summary
 
-- **Generated:** 2027-01-02T04:42:46+00:00
+- **Generated:** 2027-01-02T12:57:46+00:00
 - **Org:** `vyges-ip`
 - **Total repos:** 173
 - **With metadata:** 162
 - **Without metadata:** 8
-- **Per-IP files written this run:** 1
+- **Per-IP files written this run:** 0
 - **Per-IP files pruned this run:** 0
 - **index.json changed:** yes
 - **legacy catalog.json removed:** no
