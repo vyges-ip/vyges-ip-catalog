@@ -2,7 +2,7 @@
   "$schema": "https://vyges.com/schema/v1/vyges-metadata.schema.json",
   "x-version": "1.0.0",
   "name": "vyges-rv-plic-lite",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Lightweight RISC-V Platform-Level Interrupt Controller (PLIC) with a native TL-UL slave interface, supporting up to 64 interrupt sources and a single hart target.",
   "license": "Apache-2.0",
   "maturity": "rtl_verified",
@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-03-28T01:51:59Z",
-  "updated": "2026-12-11T05:50:53Z",
+  "updated": "2027-01-02T02:26:55Z",
   "source": {
     "type": "git",
     "url": "https://github.com/vyges/vyges-rv-plic-lite",
@@ -103,16 +103,6 @@
       "port": "irq_o",
       "width": 1,
       "description": "Interrupt output to hart"
-    }
-  ],
-  "clock_domains": [
-    {
-      "name": "clk_i",
-      "clock": "clk_i",
-      "reset": "rst_ni",
-      "reset_polarity": "active_low",
-      "reset_style": "asynchronous",
-      "primary": true
     }
   ],
   "parameters": [
@@ -276,5 +266,15 @@
   "branding": {
     "display_name": "RV PLIC"
   },
-  "top_module": "rv_plic_lite"
+  "top_module": "rv_plic_lite",
+  "clock_domains": [
+    {
+      "name": "clk_i",
+      "clock": "clk_i",
+      "reset": "rst_ni",
+      "reset_polarity": "active_low",
+      "reset_style": "asynchronous",
+      "primary": true
+    }
+  ]
 }

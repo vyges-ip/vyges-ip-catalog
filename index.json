@@ -1,7 +1,7 @@
 {
   "schema": "vyges-ip-catalog/index-v1",
-  "generated_at": "2027-01-01T23:13:23+00:00",
-  "generated_sha": "6137946c3b3b0cfffa42f2047c233c8437c60d75",
+  "generated_at": "2027-01-02T04:42:46+00:00",
+  "generated_sha": "954d65670aa21c4acd1b85c9c130219d580a251b",
   "repo": "vyges-ip/vyges-ip-catalog",
   "org": "vyges-ip",
   "repo_count": 173,
@@ -4781,8 +4781,8 @@
     {
       "repo": "vyges-ip/vyges-rv-plic-lite",
       "name": "vyges-rv-plic-lite",
-      "version": "0.2.0",
-      "content_hash": "fb16050cc1771c9705cdfe904f00366f8d905b197a4e7ab350d552965ac2634e",
+      "version": "0.2.1",
+      "content_hash": "4ec00e261b8c5b1b738a653168db3744fc5aa19989f20ca3dc46e03a5219e5d9",
       "default_branch": "main",
       "metadata_path": "metadata/vyges-rv-plic-lite.json",
       "manifest_url": "https://raw.githubusercontent.com/vyges-ip/vyges-rv-plic-lite/main/vyges-metadata.json",
